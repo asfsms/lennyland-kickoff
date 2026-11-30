@@ -117,10 +117,24 @@
       "riddle": "a balloon",
       "golden": "5 x 9",
       "pw": "c2RyaWJnbmltbXVIIG11aWxlSCBnbmlsd29yRyBkZXJkbnVI"
+    },
+    {
+      "n": 10,
+      "code": "LDK-010",
+      "date": "2026-11-30",
+      "week": "2026-W49",
+      "title": "The Boy Who Read With His Fingers",
+      "path": "e/010/",
+      "theme": "Amazing people",
+      "topic": "How Louis Braille, a blind schoolboy in Paris, shrank a 12-dot code to six dots that fit under one fingertip (1821 to 1824), how braille letters are built, and where to find braille in New York",
+      "riddle": "a glove",
+      "golden": "6 x 5",
+      "pw": "c3BpdHJlZ25pRiB5cG11QiBnbmlsZ2dpRyB4aVM="
     }
   ],
   "weeks": {
     "2026-W47": "ZWRhcmFQIGVsa2NpUCB5bGJib1c=",
-    "2026-W48": "ZW5vYm1vclQgZWxkb29OIGduaXplZW5T"
+    "2026-W48": "ZW5vYm1vclQgZWxkb29OIGduaXplZW5T",
+    "2026-W49": "b296YUsgZWxmZmFXIGduaWxnZ3VK"
   }
 }

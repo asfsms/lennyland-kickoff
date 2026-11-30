@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #10 · The Boy Who Read With His Fingers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 10: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 10, code: 'LDK-010', date: '2026-11-30', week: '2026-W49',
+  title: 'The Boy Who Read With His Fingers',
+  theme: 'Amazing people',
+  pw: 'c3BpdHJlZ25pRiB5cG11QiBnbmlsZ2dpRyB4aVM=',
+  lede: 'Louis is ten. He is {blind|Not able to see.}, and he wants to read SO badly. But his school in Paris has only a few books he can read. And they are GIANT.',
+  guess: { q: 'Louis was still a kid when he finished a whole new alphabet that you read with your fingers. How many years old do you think he was?', answer: 15, close: 2 },
+  pages: [
+    { scene: 'bigbook', text: 'The year is 1819. In these books, every letter is a big {raised|Sticking up a little, so you can feel it.} shape. Louis must trace each letter with his finger, one by one. Reading a single page takes forever!' },
+    { scene: 'barbier', text: 'First try: in 1821, a man named Charles Barbier brings the school a {code|A way to write with signs in place of letters.}. No letters at all! Just little bumps called dots, pressed into paper. Each group of dots stands for a sound.' },
+    { toy: 'twelve',    text: 'But one group can be six dots tall and two dots wide. That is a LOT of dots to feel. Your turn: count them by 2s.' },
+    { scene: 'finger',  text: 'A group that tall does not fit under a fingertip! A reader has to slide a finger up and down to feel it all. Still slow. So Louis, age 12, starts pressing dots of his own.' },
+    { toy: 'fit',       text: 'Second try: Louis makes his groups of dots smaller. And smaller. Your turn: put three kinds of writing under a fingertip. Which one fits?' },
+    { scene: 'cell',    text: 'Six dots! Two across, three down. The whole group fits under ONE fingertip. Each pattern of dots is one letter. The first 10 letters use the top four dots. The next 10 add one more dot.',
+      quick: { q: 'The first 10 letters use the top four dots. The next 10 letters add one more dot. How many letters is that so far?', expr: '10 + 10 =', answer: 20,
+               hint: 'One ten and one more ten. Count the tens.', fb: '[[10 + 10 = 20]] letters. Only six more to go for the whole alphabet!' } },
+    { scene: 'age',     text: 'In 1824, Louis shows his dot alphabet to the school. He has worked on it for about three years. And he is only **15 years old**! A kid made it.', guessBack: true },
+    { toy: 'spell',     text: 'Today the dots are named after him: {braille|Writing made of raised dots that you read with your fingers.}. Your turn: press the dots and spell a word!' },
+    { scene: 'music',   text: 'Louis was a musician, too. He played the cello and the organ. So he made dot patterns for music notes! Today people read braille in many, many languages.' },
+    { scene: 'elevator', text: '**Spot it in New York!** Look next to the buttons in an elevator. See the tiny bumps? That is braille! Close your eyes and feel them. Check the signs next to doors, too.',
+      bonus: 'Bonus fact: Six dots can make 63 different patterns. That is enough for letters, numbers and music.' }
+  ],
+  riddle: { q: 'I have five fingers, but I am not alive. I keep your hand warm in the snow. What am I?', accept: ['glove', 'glov', 'gluv', 'golve', 'gluve', 'glouve'], answer: 'a glove',
+            hint: 'You put me on in winter, one for each hand.', explain: 'A glove! It has five fingers, just like the hand that reads braille. But a glove is not alive.' },
+  shots: {
+    1: { q: 'Why was the code with tall groups of dots still slow to read?',
+         opts: ['Because the dots kept rolling off the page', 'Because a tall group did not fit under one fingertip', 'Because the paper was too cold to touch', 'Because the dots were hiding'], a: 1,
+         hint: 'Think about the finger sliding up and down.', fb: 'A group could be six dots tall. That did not fit under a fingertip, so the finger had to slide up and down.' },
+    2: { q: 'How does a person read braille?',
+         opts: ['By smelling the paper', 'By shaking the book', 'By holding the page up to a lamp', 'By feeling patterns of raised dots with the fingertips'], a: 3,
+         hint: 'What did Louis use in place of his eyes?', fb: 'Each letter is a pattern of raised dots. A reader feels the patterns with the fingertips.' },
+    order: { q: 'How did reading by touch get better? Tap the cards in order, from first to last.',
+             cards: ['Giant books with big raised letters.', 'A code with tall groups of up to 12 dots.', 'Louis makes a small group of just six dots.', 'Braille is on signs and elevator buttons.'],
+             hint: 'Which came first: big letters or little dots? Which one can you find today?', fb: 'First came big raised letters. Then tall groups of dots. Then Louis made six dots work. Today braille is all around you.' },
+    math: { q: 'Louis grew up in a village about 22 miles from Paris. Imagine a trip from the village to Paris and back again. How many miles is that?',
+            stack: ['22', '+ 22'], answer: 44,
+            hint: 'Add the ones first ([[2 + 2]]). Then add the tens ([[2 + 2]]).',
+            fb: '[[22 + 22 = 44]] miles. Long ago, that was a long ride!' },
+    coach: { q: 'You are the coach! Tell your team: Why did six dots work better than big raised letters or tall groups of 12 dots?', starter: 'Six dots are small enough to...',
+             ideas: ['a group of six dots is small enough to fit under one fingertip, so a reader feels a whole letter in one touch', 'big raised letters and tall groups of 12 dots were too big, so the finger had to move around and reading was slow'],
+             rubric: ['I said six dots fit under one fingertip.', 'I said the big letters or the 12 dots were too big for a finger.', 'I said one touch can feel a whole letter, so reading is faster.'],
+             model: 'Six dots are small enough to fit under one fingertip. So you can feel a whole letter in one touch. The big letters and the 12 dots were too big, so reading them was slow.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! One way to write braille is to press dots into paper through a small metal frame. One line of the frame holds 28 letters. How many letters fit on two lines?', stack: ['28', '+ 28'], answer: 56,
+        hint: 'Start with the ones: [[8 + 8 = 16]]. Write the 6 and carry 1 ten.', fb: '[[28 + 28 = 56]] letters on two lines.' },
+      { kind: 'tap', q: 'Brain teaser! In braille, **a** has 1 dot and **k** has 2 dots. **b** has 2 dots and **l** has 3 dots. **c** has 2 dots. How many dots does **m** have?', opts: ['2 dots', '3 dots', '4 dots', '6 dots'], a: 1,
+        hint: 'Look at the pairs: a and k, b and l. What happens to the number of dots each time?', fb: '3 dots! The letters k, l and m are a, b and c with one more dot. So **m** is **c** plus one dot.' }
+    ],
+    golden: { q: 'A braille sign says HELLO. That is 5 letters. Each letter has room for 6 dots. How many dot spots is that in all?', expr: '6 × 5 =', answer: 30,
+              hint: 'Count by 5s, six times. Or count by 6s, five times: 6, 12, 18...', fb: '[[6 × 5 = 30]] dot spots for one little word.' }
+  },
+  lesson: 'Today\'s story, "The Boy Who Read With His Fingers": Louis Braille was born in 1809 in Coupvray, a village in France about 22 miles from Paris. He was blind. In 1819, at age ten, he went to a school for blind children in Paris. Its few books had big raised letters that had to be traced with a finger one by one, which was very slow. In 1821 a man named Charles Barbier brought the school a code made of raised dots pressed into paper. Each group of dots stood for a sound. A group could be six dots tall and two wide, so up to 12 dots. That was too tall to fit under a fingertip. Louis, age 12, started making his own code. He made the group smaller: six dots, two across and three down. It fits under one fingertip, and each pattern is one letter. He showed it to the school in 1824, when he was 15. The writing is now called braille. Louis played the cello and the organ and made dot patterns for music too. Six dots can make 63 patterns. Today braille is used in many languages and is on elevator buttons and signs.',
+  chips: ['Who was Louis Braille?', 'Why six dots?', 'How do you read braille?', 'Where can I find braille?', 'Tell me a braille fact'],
+  helperQA: [
+    { q: 'Why six dots?', a: 'A group of six dots is small enough to fit under one fingertip. So a reader can feel a whole letter in one touch.' },
+    { q: 'Where can I find braille?', a: 'Look next to elevator buttons and on signs next to doors. The tiny bumps are braille.' }
+  ],
+  dinner: [
+    'Braille, the dot writing that blind people read with their fingers, was made by a boy named Louis Braille, who showed it to his school when he was 15.',
+    'Each braille letter is a pattern made from just six dots, small enough to fit under one fingertip.',
+    'You can find braille next to the buttons in most elevators.'
+  ],
+  notes: [
+    'Exact: Louis Braille was born on January 4, 1809, in Coupvray, which National Geographic puts 22 miles east of Paris (some sources say about 20 miles). In 1819, at age 10, he entered the Royal Institute for Blind Youth in Paris. Its books used embossed (raised) print letters. In 1821 Charles Barbier showed the school his raised-dot system, based on a cell two dots wide and six dots high (12 positions) that stood for sounds, not spelling. Braille presented his six-dot alphabet at the school in the fall of 1824, aged 15, and published it in 1829 together with a code for music. He won the school\'s cello prize and worked as a church organist. Six dots give 63 patterns (64 if the blank cell is counted). In the braille alphabet, a to j use only the top four dots, and k to t are the same shapes with dot 3 added. A pocket braille slate has lines of 28 cells; that number is real but is not in the story text. US accessibility standards call for braille on elevator car controls, on the floor signs at elevator doors and on signs that label permanent rooms.',
+    'Where sources disagree: (1) How many books the school had. History.com says three; other accounts give more. The story says "only a few". (2) When Barbier came and how long Louis worked. History.com and National Geographic say 1821, when Louis was 12; the American Foundation for the Blind says 1820. History.com and Duxbury say he worked for three years, National Geographic says four. The story says 1821, "age 12" and "about three years". (3) Barbier himself. He is usually called an army captain whose "night writing" was meant for soldiers reading in the dark; some historians doubt that part, so the story calls him only "a man named Charles Barbier" and does not mention soldiers. (4) The school\'s name is given as Royal Institute or Royal Institution for Blind Youth; the story says "his school in Paris". (5) "A kid made it": Louis had the idea of working with Barbier\'s dots and kept improving his alphabet for years after 1824.',
+    'Simplified: the first toy shows a full Barbier cell with all 12 dots raised; real signs used some of the 12 positions. The second toy draws the three kinds of writing next to one fingertip at roughly true proportions, not exact sizes: a real braille cell is about a quarter of an inch tall. The third toy presses the dots for c, a, t from the front, left to right; with a real slate and stylus the writer presses from the back of the paper, working right to left, then turns the page over. The brain teaser\'s rule (one more dot) holds for k to t. The math shot\'s round trip and the two lines in the hard-numbers shot are made-up situations with real numbers. HELLO is spelled letter by letter in the Golden Goal; everyday braille also has short forms.',
+    'Left out: how Louis became blind (an accident with a sharp tool in his father\'s workshop when he was three, followed by an infection), his long illness and his death at 43, two years before France adopted his alphabet. Also left out: the school at first resisted the new dots. The pictures use plain stand-in people, not likenesses.'
+  ],
+  sources: [
+    { t: 'History.com: How Louis Braille invented a reading system', u: 'https://www.history.com/articles/louis-braille-reading-writing-system-blind' },
+    { t: 'National Geographic: How Louis Braille revolutionized a writing system', u: 'https://www.nationalgeographic.com/history/article/louis-braille-writing-system-creator' },
+    { t: 'American Foundation for the Blind: The Unseen Minority, chapter 8, "Language of the Fingers"', u: 'https://afb.org/node/16635' },
+    { t: 'Braille Bug (American Printing House for the Blind): The pattern in the braille code', u: 'https://braillebug.org/?p=427' },
+    { t: 'US Access Board: Guide to the ADA Standards, chapter 7, Signs', u: 'https://www.access-board.gov/ada/guides/chapter-7-signs' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', PAPER = '#FFF8E7', WALL = '#F3E3C3', FLOOR = '#B58A5A', SKIN = '#F1C9A5', GREY = '#C9CFDA';
+  function line(x1, y1, x2, y2, w, color){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function room(){ return '<rect width="640" height="300" fill="'+WALL+'"/><rect y="250" width="640" height="50" fill="'+FLOOR+'"/>'; }
+  function sheet(x, y, w, h){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3"/>'; }
+  /* a group of dots, 2 wide and `rows` tall. on = list of raised dots, numbered down the left column, then down the right */
+  function dots(x, y, rows, on, r, gap, color){
+    let s = '';
+    for(let c=0;c<2;c++) for(let i=0;i<rows;i++){
+      const n = c*rows + i + 1, up = on.indexOf(n) >= 0;
+      s += '<circle cx="'+(x+c*gap)+'" cy="'+(y+i*gap)+'" r="'+r+'" fill="'+(up ? (color||INK) : '#fff')+'" stroke="'+(up ? INK : GREY)+'" stroke-width="'+(up?2:1.5)+'"/>';
+    }
+    return s;
+  }
+  /* a fingertip seen from above, pointing up; (x, y) = middle of the soft pad; w = width */
+  function tip(x, y, w){
+    const h = w*1.15;
+    return '<g opacity="0.72"><path d="M'+(x-w/2)+' '+(y+h*1.6)+'V'+(y-h/2+w/2)+'a'+(w/2)+' '+(w/2)+' 0 0 1 '+w+' 0V'+(y+h*1.6)+'z" fill="'+SKIN+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/></g>';
+  }
+  function note(x, y, color){ return '<ellipse cx="'+x+'" cy="'+y+'" rx="11" ry="8" fill="'+color+'"/><path d="M'+(x+10)+' '+y+'v-44l18 8" fill="none" stroke="'+color+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  const LET = { a:[1], b:[1,2], c:[1,4], t:[2,3,4,5] };
+
+  /* toy 1: count Barbier's dots by 2s; n = 0 to 12 */
+  function twelvePic(n){
+    const on = []; for(let i=0;i<n/2;i++){ on.push(i+1); on.push(i+7); }
+    let s = room() + sheet(220, 20, 130, 262) + dots(264, 48, 6, on, 13, 41, RED);
+    s += A.text(500, 110, 24, 'Dots', INK) + A.text(500, 176, 62, String(n), RED);
+    s += A.tag(30, 30, 160, n>=12 ? '12 dots. So tall!' : 'One group of dots');
+    if(n>=12) s += line(380, 40, 380, 262, 4, RED) + line(370, 40, 390, 40, 4, RED) + line(370, 262, 390, 262, 4, RED) + A.tag(400, 220, 150, '6 dots tall');
+    return s;
+  }
+  /* toy 2: which kind of writing fits under a fingertip? */
+  function fitPic(kind){
+    let s = room() + sheet(170, 20, 300, 262);
+    if(!kind){ return s + A.text(320, 140, 24, 'Pick a kind', INK) + A.text(320, 172, 24, 'of writing.', INK); }
+    if(kind==='letter'){
+      s += '<path d="M236 240L320 50L404 240M270 170H370" fill="none" stroke="'+RED+'" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'
+        + tip(320, 150, 62) + A.text(555, 130, 24, 'Too big!', RED) + A.tag(472, 150, 160, 'Trace all of it.');
+    } else if(kind==='twelve'){
+      s += dots(301, 52, 6, [1,2,3,4,5,6,7,8,9,10,11,12], 11, 38, RED)
+        + tip(320, 166, 62) + line(110, 90, 110, 230, 5, RED) + line(98, 104, 110, 90, 5, RED) + line(122, 104, 110, 90, 5, RED) + line(98, 216, 110, 230, 5, RED) + line(122, 216, 110, 230, 5, RED)
+        + A.text(555, 130, 24, 'Too tall!', RED) + A.tag(468, 150, 168, 'Slide up and down.');
+    } else {
+      s += dots(309, 116, 3, [1,2,3,4,5,6], 8, 22, RED)
+        + tip(320, 138, 62) + A.text(555, 130, 26, 'It fits!', GREEN) + A.tag(480, 150, 150, 'One touch.');
+    }
+    return s;
+  }
+  /* toy 3: press the dots for c, a, t; k = dots pressed so far (0 to 7) */
+  const WORD = [['c', LET.c], ['a', LET.a], ['t', LET.t]];
+  function spellPic(k){
+    let s = room() + sheet(60, 40, 520, 220), left = k;
+    WORD.forEach((w, i)=>{
+      const x = 140 + i*160, on = w[1].slice(0, Math.max(0, Math.min(left, w[1].length))), full = left >= w[1].length;
+      left -= w[1].length;
+      s += '<rect x="'+(x-26)+'" y="60" width="92" height="134" rx="12" fill="none" stroke="'+(full?GREEN:GREY)+'" stroke-width="3" stroke-dasharray="'+(full?'0':'6 6')+'"/>';
+      s += dots(x, 86, 3, on, 14, 40, RED);
+      s += A.text(x+20, 240, 34, w[0], full ? GREEN : GREY);
+    });
+    s += A.tag(230, 6, 180, k>=7 ? 'You wrote: cat' : 'Spell: c a t');
+    return s;
+  }
+
+  window.SCENES = {
+    bigbook(){
+      let s = room() + '<rect x="60" y="210" width="520" height="24" rx="6" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/>' + line(100, 234, 100, 262, 10, BROWN) + line(540, 234, 540, 262, 10, BROWN);
+      s += '<path d="M150 210V70q85 -22 170 0V210z" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M320 210V70q85 -22 170 0V210z" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += A.text(235, 170, 104, 'A', RED) + A.text(405, 170, 104, 'B', RED);
+      s += A.person(96, 210, BLUE) + line(104, 192, 180, 150, 5, BLUE);
+      return A.frame(s + A.tag(20, 14, 60, '1819') + A.tag(380, 14, 240, 'Big raised letters. So slow!'));
+    },
+    barbier(){
+      let s = room() + sheet(230, 50, 250, 190);
+      s += dots(262, 84, 6, [1,2,7], 7, 22, RED) + dots(332, 84, 6, [1,2,3,4,7,8], 7, 22, RED) + dots(402, 84, 6, [1,7,8,9], 7, 22, RED);
+      s += A.person(120, 250, '#7B2CBF') + line(128, 232, 226, 190, 5, '#7B2CBF');
+      s += A.person(560, 250, BLUE, false, true);
+      return A.frame(s + A.tag(20, 14, 60, '1821') + A.tag(250, 252, 210, 'Dots stand for sounds.') + A.tag(400, 14, 220, 'No letters. Just bumps!'));
+    },
+    finger(){
+      let s = room() + sheet(200, 14, 150, 276);
+      s += dots(255, 44, 6, [1,2,3,4,5,6,7,8,9,10,11,12], 12, 42, RED) + tip(276, 150, 70);
+      s += line(120, 70, 120, 240, 6, RED) + line(106, 88, 120, 70, 6, RED) + line(134, 88, 120, 70, 6, RED) + line(106, 222, 120, 240, 6, RED) + line(134, 222, 120, 240, 6, RED);
+      return A.frame(s + A.text(500, 110, 34, 'Too tall!', RED) + A.tag(400, 130, 210, 'The finger must slide.') + A.tag(400, 230, 150, 'one fingertip'));
+    },
+    cell(){
+      let s = room() + sheet(40, 30, 220, 240);
+      s += dots(118, 92, 3, [1,2,3,4,5,6], 16, 56, RED) + tip(146, 150, 150);
+      s += A.tag(60, 236, 180, 'Fits under a fingertip!');
+      [['a', LET.a], ['b', LET.b], ['c', LET.c]].forEach((w, i)=>{
+        const x = 330 + i*100;
+        s += sheet(x-22, 70, 76, 150) + dots(x, 98, 3, w[1], 10, 32, RED) + A.text(x+16, 206, 30, w[0], INK);
+      });
+      return A.frame(s + A.text(460, 50, 34, 'Six dots!', RED) + A.tag(350, 236, 220, 'One pattern, one letter'));
+    },
+    age(){
+      let s = room() + '<rect x="330" y="200" width="250" height="20" rx="6" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/>' + line(360, 220, 360, 250, 10, BROWN) + line(550, 220, 550, 250, 10, BROWN);
+      s += sheet(380, 110, 150, 90) + dots(400, 132, 3, LET.a, 6, 18, RED) + dots(446, 132, 3, LET.b, 6, 18, RED) + dots(492, 132, 3, LET.c, 6, 18, RED);
+      s += A.person(300, 250, BLUE, true) + A.person(596, 250, '#7B2CBF') + A.person(620, 250, GREEN);
+      return A.frame(s + A.tag(20, 14, 60, '1824') + A.text(140, 150, 96, '15', RED) + A.tag(60, 170, 160, 'years old!') + A.tag(380, 60, 150, 'his dot alphabet'));
+    },
+    music(){
+      let s = room();
+      /* a cello made of simple shapes */
+      s += line(150, 40, 150, 250, 8, INK) + '<ellipse cx="150" cy="130" rx="38" ry="34" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/><ellipse cx="150" cy="196" rx="50" ry="44" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/>'
+        + line(142, 70, 142, 226, 2, PAPER) + line(150, 70, 150, 226, 2, PAPER) + line(158, 70, 158, 226, 2, PAPER) + '<rect x="134" y="222" width="32" height="8" fill="'+INK+'"/>';
+      s += note(290, 110, BLUE) + note(350, 80, GREEN) + note(250, 190, RED);
+      s += sheet(410, 70, 200, 150) + dots(432, 100, 3, [1,4,5], 8, 24, RED) + dots(496, 100, 3, [1,5], 8, 24, RED) + dots(560, 100, 3, [1,2,4], 8, 24, RED);
+      return A.frame(s + A.tag(100, 262, 100, 'a cello') + A.tag(420, 230, 180, 'dots for music notes'));
+    },
+    elevator(){
+      let s = '<rect width="640" height="300" fill="#D8DEE9"/><rect x="180" y="10" width="280" height="280" rx="14" fill="#AEB7C6" stroke="'+INK+'" stroke-width="3"/>';
+      [['3', LET.c], ['2', LET.b], ['1', LET.a]].forEach((w, i)=>{
+        const y = 60 + i*82;
+        s += '<circle cx="250" cy="'+y+'" r="30" fill="#fff" stroke="'+INK+'" stroke-width="3"/>' + A.text(250, y+11, 32, w[0], INK);
+        s += '<rect x="310" y="'+(y-32)+'" width="80" height="64" rx="8" fill="#EEF1F6" stroke="'+INK+'" stroke-width="2"/>' + dots(322, y-16, 3, [3,4,5,6], 5, 16, INK) + dots(362, y-16, 3, w[1], 5, 16, INK);
+      });
+      s += '<g transform="rotate(-90 440 142)">' + tip(440, 142, 54) + '</g>';
+      return A.frame(s + A.tag(476, 30, 150, 'Feel the bumps!') + A.tag(10, 128, 160, 'braille by buttons'));
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  window.TOYS = {
+    twelve: {
+      title: 'Your turn: count the dots by 2s', cap: 'Tap the button to press two more dots into the paper.', hint: 'Count all the way up to 12 first.',
+      init(box, api){
+        let n=0;
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">2 more dots</button><div class="readout">Dots: <b class="num out">0</b></div></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), out=box.querySelector('.out'), msg=box.querySelector('.msg');
+        function draw(){
+          pic.innerHTML=A.frame(twelvePic(n)); out.textContent=String(n);
+          msg.textContent = n===0 ? 'An empty group. Press the dots in, two at a time!' : n<12 ? n+' dots. Keep counting by 2s!' : '12 dots in ONE group. That is a lot for a finger to feel.';
+        }
+        btn.onclick=()=>{ if(n>=12) return; n+=2; draw(); if(n>=12){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    },
+    fit: {
+      title: 'Your turn: which one fits under a fingertip?', cap: 'Pick a kind of writing and put a fingertip on it. Try all three!', hint: 'Try the big letter, the 12 dots and the 6 dots first.',
+      init(box, api){
+        let kind=null; const tried={};
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn" data-m="letter">Big letter</button><button class="btn small toybtn" data-m="twelve">12 dots</button><button class="btn small toybtn" data-m="six">6 dots</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+        function draw(){
+          pic.innerHTML=A.frame(fitPic(kind));
+          bs.forEach(b=>{ b.disabled = !!tried[b.dataset.m]; });
+          msg.textContent = !kind ? 'Three kinds of writing. Which one fits under one fingertip?'
+            : kind==='letter' ? 'Too big! The fingertip covers only a small part. It has to trace the whole shape.'
+            : kind==='twelve' ? 'Too tall! The fingertip covers only the middle dots. It has to slide up and down.'
+            : 'It fits! All six dots are under the fingertip. One touch, one letter.';
+        }
+        bs.forEach(b=>{ b.onclick=()=>{
+          if(tried[b.dataset.m]) return;
+          kind=b.dataset.m; tried[kind]=true; draw();
+          if(tried.letter && tried.twelve && tried.six) api.done();
+        }; });
+        draw();
+      }
+    },
+    spell: {
+      title: 'Your turn: spell a word in braille!', cap: 'Tap the button to press one dot at a time.', hint: 'Press all the dots for c, a and t first.',
+      init(box, api){
+        let k=0;
+        const LINES = ['Three empty groups. Press the first dot!', 'One dot for c...', 'c is done: two dots at the top. Now a.', 'a is done: just ONE dot. Now t.', 't needs four dots. One...', 'Two...', 'Three...', 'You wrote "cat" in braille! Each letter is its own pattern.'];
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Press a dot</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), msg=box.querySelector('.msg');
+        function draw(){ pic.innerHTML=A.frame(spellPic(k)); msg.textContent=LINES[k]; if(k>=7) btn.textContent='Done!'; }
+        btn.onclick=()=>{ if(k>=7) return; k++; draw(); if(k>=7){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
