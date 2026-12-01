@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #11 · The Spring That Walked Off a Shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 11: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 11, code: 'LDK-011', date: '2026-12-01', week: '2026-W49',
+  title: 'The Spring That Walked Off a Shelf',
+  theme: 'Physics you can feel',
+  pw: 'c2xpb0MgeWxiYm9XIGduaWxnZ2lHIHRoZ2lFLXl0ZW5pTg==',
+  lede: 'It is 1943. Ships rock on the waves, and the {instruments|Tools that measure things, like a compass or a dial.} on board shake like jelly. Richard James has a job: make a spring that holds them still.',
+  guess: { q: 'Richard turned a spring into a toy and took a batch to a big store. The toys sold out fast! How many do you think he sold that evening?', answer: 400, close: 60 },
+  pages: [
+    { scene: 'ship',  text: 'Richard is an {engineer|A person who plans and builds machines.} in Philadelphia. He tests spring after spring. Fat ones. Skinny ones. None is quite right. Then one day, OOPS! He bumps a spring off a shelf.' },
+    { scene: 'fall',  text: 'The spring does not just drop. It flips, end over end, all the way down, as if it is WALKING! Now Richard has a new plan: turn the spring into a toy.' },
+    { toy: 'walk',    text: 'How does it walk? {Gravity|The pull that brings everything down toward the ground.} pulls the top end down to the next step. Then the other coils follow, one after another, and flip over. Your turn: walk it down the stairs!' },
+    { scene: 'wires', text: 'But most springs just flop. So Richard tries a new steel wire. Then another. For about two years he tests and tests, until one spring walks every time.' },
+    { scene: 'name',  text: 'The toy needs a name. Richard\'s wife, Betty, looks in the dictionary and finds a good word: **Slinky**. It means smooth and {graceful|Moving in a soft, easy way, like a dancer.}.' },
+    { scene: 'shelf', text: 'They get a batch of springs made. But on a store shelf, a spring just sits there like a lump of wire. Shoppers walk right past. Almost nobody buys one!' },
+    { toy: 'slope',   text: 'New idea: SHOW it! In late 1945, Richard sets up a sloped board in a big Philadelphia store. Your turn: test three boards. What does the spring do on each one?' },
+    { scene: 'sold',  text: 'The spring walks down the board, and shoppers crowd around. In just an hour and a half, every spring is gone. All **400** of them!', guessBack: true,
+      quick: { q: 'One hour is 60 minutes. Half an hour is 30 minutes. How many minutes did it take to sell every spring?', expr: '60 + 30 =', answer: 90,
+               hint: 'Count the tens: 6 tens and 3 more tens.', fb: '[[60 + 30 = 90]] minutes. That is one fast sale!' } },
+    { toy: 'unroll',  text: 'What is inside the toy? Just ONE long steel wire, looped around 98 times. Your turn: unroll it and count by 10s. How long is the wire?' },
+    { scene: 'home',  text: '**Try it at home!** Got a spring toy? Set it at the top of the stairs, or on a board that leans on a pile of books. Tip the top end over and let go. Count the flips!',
+      bonus: 'Bonus fact: About 300 million of these springs have been sold. Richard built a machine that could coil one in about 10 seconds.' }
+  ],
+  riddle: { q: 'I go up and I go down, but I never move. A walking spring loves me. What am I?', accept: ['stair', 'stiar', 'stare', 'stayr', 'staris', 'satir', 'step'], answer: 'the stairs',
+            hint: 'You climb me to get to the next floor.', explain: 'The stairs! They lead up and they lead down, but they stay right where they are.' },
+  shots: {
+    1: { q: 'Why did almost nobody buy the springs at first?',
+         opts: ['Because the springs were hiding under the shelf', 'Because the springs kept hopping out the door', 'Because a spring on a shelf just sat there, and nobody saw it walk', 'Because the springs were too loud'], a: 2,
+         hint: 'What does a spring do when it sits on a flat shelf?', fb: 'On a flat shelf the spring looked like a lump of wire. People had to SEE it walk.' },
+    2: { q: 'How does the spring walk down the stairs?',
+         opts: ['Gravity pulls the top end down a step, and the other coils follow', 'Tiny feet push it along', 'A fan blows it from behind', 'It has a motor inside'], a: 0,
+         hint: 'Think about the pull that brings everything down.', fb: 'Gravity pulls the top end down to the next step. The other coils follow and flip over. Then it starts again.' },
+    order: { q: 'How did a spring become a toy? Tap the cards in order, from first to last.',
+             cards: ['A spring gets bumped off a shelf.', 'Richard starts testing new wires.', 'Betty finds a name in the dictionary.', 'A spring walks down a board in a store.', 'Every spring is sold.'],
+             hint: 'The toy needed a name before it went to the store. What started it all?', fb: 'First the spring fell. Then came the tests, the name, the show at the store, and the big sale.' },
+    math: { q: 'The wire in one spring toy is about 80 feet long. A basketball court is 94 feet long. How many feet longer is the court?',
+            stack: ['94', '− 80'], answer: 14,
+            hint: 'Take away the ones first ([[4 − 0]]). Then the tens ([[9 − 8]]).',
+            fb: '[[94 − 80 = 14]] feet. The wire would reach almost all the way down the court!' },
+    coach: { q: 'You are the coach! Tell your team: How does a spring toy walk down the stairs? And why does it just sit on a flat floor?', starter: 'Gravity pulls the top end...',
+             ideas: ['gravity pulls the top end of the spring down to the next step, and the other coils follow and flip over', 'on a flat floor there is no lower place for the spring to go, so it just sits there'],
+             rubric: ['I said gravity pulls the top end down to the next step.', 'I said the other coils follow and flip over.', 'I said a flat floor has no lower step, so the spring stays put.'],
+             model: 'Gravity pulls the top end of the spring down to the next step. Then the other coils follow and flip over. On a flat floor there is no lower step, so the spring just sits there.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! The wire in one spring toy is looped around 98 times. You have two spring toys. How many loops is that in all?', stack: ['98', '+ 98'], answer: 196,
+        hint: 'Start with the ones: [[8 + 8 = 16]]. Write the 6 and carry 1 ten.', fb: '[[98 + 98 = 196]] loops of wire.' },
+      { kind: 'tap', q: 'Brain teaser! Three springs race down the stairs. The red spring gets to the bottom before the blue one. The green spring gets there after the blue one. Which spring is last?', opts: ['The red spring', 'The blue spring', 'The green spring', 'Nobody can tell'], a: 2,
+        hint: 'Put them in a line: who is in front of blue, and who is behind blue?', fb: 'Green! Red is ahead of blue, and green is behind blue. So the order is red, blue, green.' }
+    ],
+    golden: { q: 'A stoop has 6 steps. Four friends each send a spring down all 6 steps. One flip for each step. How many flips is that in all?', expr: '6 × 4 =', answer: 24,
+              hint: 'Count by 6s, four times: 6, 12...', fb: '[[6 × 4 = 24]] flips down the stoop.' }
+  },
+  lesson: 'Today\'s story, "The Spring That Walked Off a Shelf": In 1943 Richard James was an engineer in Philadelphia. His job was to make springs that could hold the instruments on a ship steady while the ship rocked on the waves. One day he bumped a spring off a shelf. It did not just drop. It flipped end over end, as if it was walking. He decided to turn it into a toy. For about two years he tested different steel wires until one spring walked every time. His wife, Betty James, found the name Slinky in the dictionary. It means smooth and graceful. They had a batch of 400 made, but on a store shelf the springs just sat there and almost nobody bought one. In late 1945 Richard showed the spring walking down a sloped board in a big store in Philadelphia. All 400 sold in 90 minutes. How it walks: gravity pulls the top end down to the next step, and the other coils follow and flip over. On a flat floor it just sits. One toy is a single steel wire about 80 feet long, looped around 98 times. About 300 million have been sold.',
+  chips: ['How does the spring walk?', 'Who was Richard James?', 'Why did nobody buy it at first?', 'How long is the wire?', 'Tell me a spring fact'],
+  helperQA: [
+    { q: 'How does the spring walk?', a: 'Gravity pulls the top end down to the next step. Then the other coils follow and flip over, again and again.' },
+    { q: 'How long is the wire?', a: 'About 80 feet! It is one long steel wire, looped around 98 times.' }
+  ],
+  dinner: [
+    'The walking spring toy was found by accident in 1943, when an engineer bumped a spring off a shelf and it flipped end over end.',
+    'Almost nobody bought the toy until shoppers saw it walk down a sloped board, and then 400 sold in 90 minutes.',
+    'One spring toy is a single steel wire about 80 feet long, looped around 98 times.'
+  ],
+  notes: [
+    'Exact: Richard T. James was a mechanical engineer working in Philadelphia in 1943 on springs meant to keep sensitive ship instruments steady in rough seas. A spring knocked off a shelf "walked" instead of dropping. Betty James picked the name Slinky from a dictionary (Smithsonian Magazine dates this to 1944). With a $500 loan the couple had 400 made. Early sales were poor. The toy was shown walking down a sloped board at the Gimbels department store in Philadelphia in the 1945 holiday season (TIME gives the evening of November 27, 1945), and all 400 sold in 90 minutes at $1 each. The original toy had 98 coils and stood about 2.5 inches tall. It joined the National Toy Hall of Fame in 2000. A basketball court in the NBA and in US college play is 94 feet long.',
+    'Where sources disagree: (1) The fall. The Lemelson-MIT profile says the spring stepped from the shelf to a stack of books, to a tabletop, to the floor and stood upright; PBS says it walked along his desk and dropped to the floor; Smithsonian Magazine says he dropped it. The story says only that it flipped end over end on its way down, and the picture shows a shelf, a desk and the floor. (2) Where he worked: most accounts say a Philadelphia shipyard, Lemelson-MIT says his home laboratory. The story says only "in Philadelphia". (3) How long he tested: PBS and TIME say two years, Wikipedia says the next year. The story says "about two years". (4) The wire: PBS, Lemelson-MIT and Smithsonian say 80 feet, TIME says 75 feet. The story says "about 80 feet". (5) What "slinky" means: PBS says "sleek and graceful", Smithsonian "sleek and sinuous". The story says "smooth and graceful". (6) Total sold: figures run from 250 million (by 2000) to about 300 million or more; the story says "about 300 million". Smithsonian says the 400 were gone "in less than two hours"; four other sources say 90 minutes.',
+    'Simplified: the story says gravity pulls the top end down and the other coils follow. Physicists add that the spring\'s own motion (momentum) carries the tail end over, and that the pull travels along the coils as a wave. The stairs toy shows four neat flips, one per step; a real spring needs steps of the right size. The board toy follows a Science Buddies activity: on a steeper board the spring flips fewer times and gets down faster, on a gentler one it flips more; the counts shown (6 and 3 flips) are examples, not measurements, and a real board that is too steep makes the spring tumble. The unrolling toy draws the wire as a straight line that is not to scale. Its last line compares 80 feet with a city bus: a standard New York City bus is about 40 feet long and a long bendy one about 60 feet. The Golden Goal and the brain teaser are made-up situations, and the two toys in the hard-numbers shot are imagined. The toy\'s name is used once because the true story needs it; this is not an ad.',
+    'Left out: the price and the loan, the patent, and the later family story (Richard James left the company and the family in 1960, and Betty James ran the business for decades). The pictures use plain stand-in people, not likenesses.'
+  ],
+  sources: [
+    { t: 'PBS American Experience: Slinky', u: 'https://www.pbs.org/wgbh/americanexperience/features/slinky' },
+    { t: 'Smithsonian Magazine: The accidental invention of the Slinky', u: 'https://www.smithsonianmag.com/innovation/accidental-invention-slinky-180973016/' },
+    { t: 'Lemelson-MIT: Richard James', u: 'https://lemelson.mit.edu/resources/richard-james' },
+    { t: 'TIME: The Slinky at 70', u: 'https://time.com/4127170/slinky-70-years/' },
+    { t: 'Science Buddies: Slinking Slinkies (how the spring walks down a slope)', u: 'https://www.sciencebuddies.org/stem-activities/slinking-slinkies' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', PAPER = '#FFF8E7', WALL = '#F3E3C3', FLOOR = '#B58A5A', GREY = '#C9CFDA', STEEL = '#5B6B8C', PURPLE = '#7B2CBF';
+  function line(x1, y1, x2, y2, w, color){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function room(){ return '<rect width="640" height="300" fill="'+WALL+'"/><rect y="250" width="640" height="50" fill="'+FLOOR+'"/>'; }
+  function box(x, y, w, h, fill){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+fill+'" stroke="'+INK+'" stroke-width="3"/>'; }
+  /* a spring standing on (x, y): n rings stacked up; r = half its width */
+  function coil(x, y, n, r, color){
+    let s = '';
+    for(let i=0;i<n;i++) s += '<ellipse cx="'+x+'" cy="'+(y - r*0.3 - i*5)+'" rx="'+r+'" ry="'+(r*0.3)+'" fill="none" stroke="'+(color||STEEL)+'" stroke-width="3"/>';
+    return s;
+  }
+  /* a spring stretched in an arch from (x1, y1) to (x2, y2); h = how high the arch rises */
+  function arch(x1, y1, x2, y2, h, n, r, color){
+    let s = '';
+    const P = t => [x1 + (x2-x1)*t, y1 + (y2-y1)*t - h*4*t*(1-t)];
+    for(let i=0;i<=n;i++){
+      const t = i/n, p = P(t), a = P(Math.max(0, t-0.02)), b = P(Math.min(1, t+0.02));
+      const ang = Math.atan2(b[1]-a[1], b[0]-a[0])*180/Math.PI + 90;
+      s += '<ellipse cx="'+p[0].toFixed(1)+'" cy="'+(p[1] - r*0.3).toFixed(1)+'" rx="'+r+'" ry="'+(r*0.3)+'" fill="none" stroke="'+(color||STEEL)+'" stroke-width="3" transform="rotate('+ang.toFixed(1)+' '+p[0].toFixed(1)+' '+(p[1] - r*0.3).toFixed(1)+')"/>';
+    }
+    return s;
+  }
+  /* stairs going down to the right: n treads, each w wide and h lower than the last */
+  function stairs(x, y, w, h, n){
+    let d = 'M'+x+' 300V'+y;
+    for(let i=0;i<n;i++) d += 'H'+(x+(i+1)*w)+(i<n-1 ? 'V'+(y+(i+1)*h) : '');
+    return '<path d="'+d+'V300z" fill="#D9B98C" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  function cross(x, y){ return line(x-10, y-10, x+10, y+10, 5, RED) + line(x+10, y-10, x-10, y+10, 5, RED); }
+  function tick(x, y){ return '<path d="M'+(x-12)+' '+y+'l8 9l16 -20" fill="none" stroke="'+GREEN+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'; }
+
+  /* toy 1: walk the spring down four steps; k = taps so far (0 to 8) */
+  function walkPic(k){
+    const at = Math.floor(k/2), mid = k%2===1, X = i => 150 + i*100, Y = i => 90 + i*40;
+    let s = '<rect width="640" height="300" fill="'+WALL+'"/>' + stairs(100, 90, 100, 40, 5);
+    for(let i=0;i<at;i++) s += '<circle cx="'+X(i)+'" cy="'+(Y(i)-8)+'" r="5" fill="'+GREY+'"/>';
+    if(mid) s += arch(X(at), Y(at), X(at+1), Y(at+1), 46, 16, 20, RED) + '<path d="M'+(X(at)+50)+' '+(Y(at)-74)+'v26m-8 -10l8 10l8 -10" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    else s += coil(X(at), Y(at), 9, 20, RED);
+    s += A.text(540, 60, 22, 'Steps', INK) + A.text(540, 116, 56, String(at), RED);
+    if(mid) s += A.tag(20, 14, 190, 'Gravity pulls it down!');
+    else if(k>=8) s += A.tag(20, 14, 190, 'It walked 4 steps!');
+    return s;
+  }
+  /* toy 2: three boards. kind = flat | gentle | steep */
+  function slopePic(kind){
+    let s = room();
+    if(!kind) return s + A.text(320, 130, 24, 'Pick a board', INK) + A.text(320, 162, 24, 'to test.', INK);
+    const top = kind==='flat' ? 238 : kind==='gentle' ? 180 : 96, x1 = 70, x2 = 560, y2 = 238;
+    const yAt = x => top + (y2-top)*(x-x1)/(x2-x1);
+    for(let y=238; y>top+8; y-=18) s += box(40, y-6, 76, 18, [BLUE, GREEN, GOLD, PURPLE][Math.round((238-y)/18)%4]);
+    s += line(x1, top, x2, y2, 9, BROWN);
+    if(kind==='flat'){
+      s += coil(140, 232, 9, 20, RED) + A.text(470, 80, 30, 'Flips: 0', RED) + A.tag(380, 100, 180, 'It just sits there.');
+    } else {
+      const n = kind==='gentle' ? 6 : 3, w = (x2 - 60 - 110)/n;
+      for(let i=0;i<n;i++){ const a = 110 + i*w, b = a + w; s += arch(a, yAt(a)-5, b, yAt(b)-5, kind==='gentle' ? 22 : 34, kind==='gentle' ? 8 : 14, 13, i===n-1 ? RED : GREY); }
+      s += coil(x2-60, yAt(x2-60)-5, 7, 15, RED);
+      s += A.text(470, 56, 30, 'Flips: '+n, RED) + A.tag(370, 72, 200, kind==='gentle' ? 'Slow and steady.' : 'Fewer flips. Fast!');
+    }
+    return s;
+  }
+  /* toy 3: unroll the wire and count by 10s; n = feet (0 to 80) */
+  function unrollPic(n){
+    let s = room(), end = 70 + n*6.5;
+    s += coil(50, 206, 10 - n/10, 22, RED);
+    if(n>0) s += line(70, 204, end, 204, 5, RED);
+    for(let f=10; f<=n; f+=10){ const x = 70 + f*6.5; s += line(x, 196, x, 214, 3, INK) + A.text(x, 240, 16, String(f), INK); }
+    s += A.text(320, 90, 56, n+' feet', RED);
+    s += A.tag(200, 110, 240, n>=80 ? 'All that in ONE toy!' : n===0 ? 'One spring, all coiled up' : 'Keep unrolling!');
+    return s;
+  }
+
+  window.SCENES = {
+    ship(){
+      let s = '<rect y="200" width="640" height="100" fill="#3FA7D6"/><path d="M0 206q40 -22 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0V300H0z" fill="#2B7FB0"/>';
+      s += '<g transform="rotate(-9 250 190)"><path d="M90 150H410L370 222H130z" fill="'+RED+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><rect x="180" y="100" width="130" height="50" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3"/><rect x="225" y="60" width="34" height="40" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="3"/></g>';
+      s += '<circle cx="500" cy="110" r="52" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="4"/>' + line(500, 110, 528, 78, 5, RED) + '<circle cx="500" cy="110" r="6" fill="'+INK+'"/>';
+      s += line(432, 70, 420, 58, 4, INK) + line(428, 110, 412, 110, 4, INK) + line(568, 70, 580, 58, 4, INK) + line(572, 110, 588, 110, 4, INK);
+      return A.frame(s + A.tag(20, 14, 60, '1943') + A.tag(410, 176, 180, 'The dials shake!') + A.tag(120, 252, 220, 'A ship rocks on the waves.'));
+    },
+    fall(){
+      let s = room() + box(30, 84, 170, 12, BROWN) + coil(70, 84, 7, 16, STEEL) + coil(120, 84, 5, 12, STEEL);
+      s += box(250, 176, 190, 14, BROWN) + line(270, 190, 270, 250, 10, BROWN) + line(420, 190, 420, 250, 10, BROWN);
+      s += arch(180, 84, 290, 176, 40, 16, 16, GREY) + arch(290, 176, 400, 176, 40, 14, 16, GREY) + arch(400, 176, 510, 250, 44, 15, 16, RED);
+      s += A.person(590, 250, BLUE, true);
+      return A.frame(s + A.tag(230, 20, 230, 'It flips, end over end!') + A.tag(60, 124, 70, 'shelf') + A.tag(310, 204, 70, 'desk'));
+    },
+    wires(){
+      let s = room() + box(40, 196, 560, 16, BROWN) + line(70, 212, 70, 250, 10, BROWN) + line(570, 212, 570, 250, 10, BROWN);
+      s += coil(110, 196, 4, 34, STEEL) + cross(110, 120) + A.text(110, 240, 18, 'flop', INK);
+      s += coil(250, 196, 16, 10, STEEL) + cross(250, 80) + A.text(250, 240, 18, 'flop', INK);
+      s += coil(390, 196, 6, 16, STEEL) + cross(390, 120) + A.text(390, 240, 18, 'flop', INK);
+      s += coil(530, 196, 10, 22, RED) + tick(528, 112) + A.text(530, 240, 18, 'walks!', GREEN);
+      return A.frame(s + A.tag(180, 16, 280, 'About two years of tests'));
+    },
+    name(){
+      let s = room() + '<rect x="60" y="216" width="520" height="22" rx="6" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/>' + line(100, 238, 100, 262, 10, BROWN) + line(540, 238, 540, 262, 10, BROWN);
+      s += '<path d="M150 216V76q85 -22 170 0V216z" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M320 216V76q85 -22 170 0V216z" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      [104, 128, 152, 176].forEach(y=>{ s += line(176, y, 294, y, 4, GREY); });
+      [104, 176].forEach(y=>{ s += line(346, y, 464, y, 4, GREY); });
+      s += '<rect x="338" y="118" width="134" height="42" rx="8" fill="'+GOLD+'"/>' + A.text(405, 149, 30, 'slinky', INK);
+      s += A.person(100, 216, PURPLE) + line(108, 198, 170, 160, 5, PURPLE) + coil(545, 216, 9, 20, RED);
+      return A.frame(s + A.tag(190, 24, 260, 'A name from the dictionary'));
+    },
+    shelf(){
+      let s = room();
+      [100, 190].forEach(y=>{ s += box(40, y, 400, 12, BROWN); [90, 170, 250, 330, 400].forEach(x=>{ s += coil(x, y, 8, 18, STEEL); }); });
+      s += line(48, 60, 48, 250, 8, BROWN) + line(432, 60, 432, 250, 8, BROWN);
+      s += A.person(520, 250, GREEN, false, true) + A.person(590, 250, BLUE);
+      s += '<path d="M560 150h44m-12 -10l12 10l-12 10" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+      return A.frame(s + A.tag(130, 16, 220, 'Just a lump of wire?') + A.tag(470, 100, 150, 'They walk past.'));
+    },
+    sold(){
+      let s = room() + box(30, 190, 70, 60, BLUE) + line(60, 120, 330, 240, 9, BROWN) + line(64, 126, 64, 190, 8, BROWN);
+      const yAt = x => 120 + 120*(x-60)/270;
+      s += arch(90, yAt(90)-5, 170, yAt(170)-5, 30, 12, 13, GREY) + arch(170, yAt(170)-5, 250, yAt(250)-5, 30, 12, 13, RED) + coil(280, yAt(280)-5, 6, 14, RED);
+      [370, 410, 450, 490, 530, 570, 610].forEach((x, i)=>{ s += A.person(x, 250, [BLUE, GREEN, PURPLE, RED, GOLD, BLUE, GREEN][i], i%2===0); });
+      return A.frame(s + A.text(480, 110, 90, '400', RED) + A.tag(390, 126, 180, 'sold. All gone!') + A.tag(20, 14, 60, '1945') + A.tag(110, 60, 150, 'a sloped board'));
+    },
+    home(){
+      let s = '<rect width="640" height="300" fill="'+WALL+'"/>' + stairs(60, 100, 90, 44, 5);
+      s += '<circle cx="105" cy="92" r="5" fill="'+GREY+'"/>' + arch(105, 100, 195, 144, 46, 16, 20, GREY) + arch(195, 144, 285, 188, 46, 16, 20, RED) + coil(285, 188, 3, 20, RED);
+      s += A.text(520, 90, 26, 'Flip 1...', INK) + A.text(520, 126, 26, 'Flip 2...', INK) + A.text(520, 162, 26, 'Flip 3!', RED);
+      return A.frame(s + A.tag(420, 190, 200, 'Count the flips!'));
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  window.TOYS = {
+    walk: {
+      title: 'Your turn: walk the spring down the stairs', cap: 'Tap the button. Watch what the top end does first.', hint: 'Walk the spring down all 4 steps first.',
+      init(box, api){
+        let k=0;
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Tip it over</button><div class="readout">Steps: <b class="num out">0</b></div></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), out=box.querySelector('.out'), msg=box.querySelector('.msg');
+        function draw(){
+          pic.innerHTML=A.frame(walkPic(k)); out.textContent=String(Math.floor(k/2));
+          msg.textContent = k===0 ? 'The spring sits at the top. Tip its top end over the edge!'
+            : k>=8 ? 'Four steps! Each time, gravity pulls the top end down and the other coils follow.'
+            : k%2===1 ? 'Gravity pulls the top end down to the next step. The spring stretches into an arch.'
+            : 'The other coils follow and pile up. It stands again, one step lower!';
+          btn.textContent = k>=8 ? 'Done!' : k%2===0 ? 'Tip it over' : 'Let the coils follow';
+        }
+        btn.onclick=()=>{ if(k>=8) return; k++; draw(); if(k>=8){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    },
+    slope: {
+      title: 'Your turn: test three boards', cap: 'Pick a board and let the spring go. Try all three!', hint: 'Try the flat board, the gentle slope and the steep slope first.',
+      init(box, api){
+        let kind=null; const tried={};
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn" data-m="flat">Flat board</button><button class="btn small toybtn" data-m="gentle">Gentle slope</button><button class="btn small toybtn" data-m="steep">Steep slope</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+        function draw(){
+          pic.innerHTML=A.frame(slopePic(kind));
+          bs.forEach(b=>{ b.disabled = !!tried[b.dataset.m]; });
+          msg.textContent = !kind ? 'Three boards. One is flat, one leans a little, one leans a lot.'
+            : kind==='flat' ? 'No flips. On a flat board there is no lower place to go, so the spring just sits.'
+            : kind==='gentle' ? 'It walks! On a gentle slope the spring takes lots of small flips. Slow and steady.'
+            : 'On a steep slope, gravity gets it down faster. Bigger flips, and fewer of them.';
+        }
+        bs.forEach(b=>{ b.onclick=()=>{
+          if(tried[b.dataset.m]) return;
+          kind=b.dataset.m; tried[kind]=true; draw();
+          if(tried.flat && tried.gentle && tried.steep) api.done();
+        }; });
+        draw();
+      }
+    },
+    unroll: {
+      title: 'Your turn: unroll the wire and count by 10s', cap: 'Tap the button to pull out 10 more feet of wire.', hint: 'Unroll the whole wire first.',
+      init(box, api){
+        let n=0;
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">10 more feet</button><div class="readout">Feet: <b class="num out">0</b></div></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), out=box.querySelector('.out'), msg=box.querySelector('.msg');
+        function draw(){
+          pic.innerHTML=A.frame(unrollPic(n)); out.textContent=String(n);
+          msg.textContent = n===0 ? 'One little spring. Pull the wire out, 10 feet at a time!' : n<80 ? n+' feet. There is still more! Keep counting by 10s.' : 'About 80 feet of wire in one small toy. That is longer than a city bus!';
+        }
+        btn.onclick=()=>{ if(n>=80) return; n+=10; draw(); if(n>=80){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
