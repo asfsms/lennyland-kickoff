@@ -143,6 +143,19 @@
       "riddle": "the stairs",
       "golden": "6 x 4",
       "pw": "c2xpb0MgeWxiYm9XIGduaWxnZ2lHIHRoZ2lFLXl0ZW5pTg=="
+    },
+    {
+      "n": 12,
+      "code": "LDK-012",
+      "date": "2026-12-02",
+      "week": "2026-W49",
+      "title": "The Puzzle of the One-Day Flower",
+      "path": "e/012/",
+      "theme": "Food around the world",
+      "topic": "Why vanilla vines taken far from Mexico made flowers but no pods (no bees, and a flap inside the flower), and how 12-year-old Edmond Albius found the quick hand-pollination trick on Réunion in 1841 that farmers still use",
+      "riddle": "a bee",
+      "golden": "5 x 7",
+      "pw": "c2VlQiBhbGxpbmFWIGduaXplZW5TIGV2bGV3VA=="
     }
   ],
   "weeks": {
