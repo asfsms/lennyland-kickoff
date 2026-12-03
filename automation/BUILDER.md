@@ -58,7 +58,7 @@ feedback you get. If this session has no tool to search Gmail, skip this step an
 |---|---|
 | A theme keeps getting 4 or 5 stars | Lean toward it when the theme rules leave you a choice |
 | A theme keeps getting 1 to 3 stars, or `boring` | Rest it for a week unless the weekly rules need it, and pick a topic with a stronger hook |
-| `easy`, or the math, the hard numbers and the Golden Goal are right first try in most results | Use the hard end of what is allowed: a subtraction that borrows in the math, three-digit hard numbers that carry in two columns, a Golden Goal from 6 × 7 to 6 × 9 or 4 × 7 to 4 × 9, a two-step riddle and brain teaser. Say so in your report |
+| `easy`, or the math, the hard numbers and the Golden Goal are right first try in most results | Use the hard end of what is allowed: a subtraction that borrows in the math, three-digit hard numbers that carry in two columns, a Golden Goal from 6 × 4 to 6 × 6 or 4 × 7 to 4 × 9, a trickier riddle. Say so in your report |
 | `hardmath`, or the hard numbers are missed and the Golden Goal is wrong or skipped in most results | Use the easy end: math with one carry and no borrowing, hard numbers with one carry (three-digit plus two-digit), a Golden Goal from 5 × 6 to 5 × 9 or 3 × 3 to 3 × 6, a hint that shows the first step |
 | `reading` or `long` | Write 230 to 280 words, with shorter sentences and more tappable words |
 | `story`, `toys`, `riddle`, `wild`, `right` | Look at the best-rated games and keep doing what they did |
@@ -121,6 +121,9 @@ not a story. Open with the problem, not with a description. If a topic cannot be
 
 Starting points only. Check every fact, and use each one once.
 
+- Players asked for these (one a week at most, each inside the theme rules): how soccer was invented and got its
+  rules; how strong water is, up to the water jet that cuts steel; owls; foxes (animals need a real story); the
+  true story of the band Queen
 - How a video game is made: who draws it, how a character is told to jump, why games are tested for months
 - Why a curveball curves; why a soccer ball swerves; how a baseball is stitched
 - How an electric guitar makes sound with magnets and wire; how four notes became a riff every learner plays
@@ -203,14 +206,14 @@ the same `<head>`, the same three script tags in the same order. Replace only th
 | `math` | Real numbers from the story, at least one of them three-digit, result under 1,000. Either an addition that carries in one column (like [[346 + 228]]) or a subtraction that borrows in at most one column (like [[452 − 127]]). Mix the two across a week. No round hundreds or tens to add or take away (no [[568 − 200]], no [[94 − 80]]) and never a number added to itself. `q`, `stack` (like `['452', '− 127']`) or `expr`, `answer`, `hint`, `fb` |
 | `coach` | "You are the coach!" question that asks the child to explain the day's big idea in a sentence or two. `ideas`: the 2 key ideas; `rubric`: 3 "I said..." lines; `model`: a 2 to 3 sentence answer in a child's words; `starter` |
 | `extra` | Extra time: a list of exactly two more shots, played after shot 5. See below |
-| `golden` | One multiplication fact wrapped in the story, the hardest thing in the game: from the ×3, ×4 or ×6 tables (3 to 9 times), or 5 × 6 to 5 × 9. No ×2 and no ×10 facts. Prefer the harder facts (6 × 6 to 6 × 9, 4 × 6 to 4 × 9, 3 × 7 to 3 × 9). Do not repeat a `golden` used in the last 5 games. `q`, `expr`, `answer`, `hint`, `fb` |
+| `golden` | One multiplication fact wrapped in the story, the hardest thing in the game. The players know the ×2 to ×5 tables, so use the harder facts of the ×3, ×4 and ×5 tables (6 to 9 times, like 4 × 8 or 3 × 9), or, about one game in three, a stretch fact from the ×6 table up to 6 × 6. No ×2 and no ×10 facts, and nothing above 6 × 6 in the ×6 table. Do not repeat a `golden` used in the last 5 games. `q`, `expr`, `answer`, `hint`, `fb` |
 
 Extra time (`shots.extra`), in this order:
 
 | Entry | Rules |
 |---|---|
 | `{ kind: 'num', ... }` | **Hard numbers.** An addition with real numbers from the story that needs **carrying** in one or two columns: a three-digit number plus a two- or three-digit number, sum under 1,000 (like [[276 + 58]] or [[363 + 148]]). Carry in two columns at least every other game. Never a number added to itself. `q`, `stack` (like `['363', '+ 148']`) or `expr`, `answer`, `hint`, `fb`. The hint shows the first step: add the ones, write one digit, carry the ten |
-| `{ kind: 'tap', ... }` | **Brain teaser.** A logic puzzle tied to the story that takes two steps of thinking: a pattern with a twist, who is standing where from three clues, what must be true if two things are true. Exactly one option is certainly right. `q`, exactly 4 `opts`, `a`, `hint`, `fb` |
+| `{ kind: 'tap', ... }` | **Brain teaser.** A small logic puzzle tied to the story that takes one step of thinking: what comes next in a plain pattern, which one does not belong, who is first or last from two clues. Players found the teasers too hard, so keep it short (three sentences at most), with no letters-and-dots codes and nothing to hold in the head beyond three things. A child should be able to solve it by pointing or counting on fingers. Exactly one option is certainly right. `q`, exactly 4 `opts`, `a`, `hint`, `fb` |
 
 Games 1 to 6 were built before extra time and have two toys and no `extra`, so the file you copy will not show
 them. Write `extra` inside `shots`, just before `golden`, like this:
