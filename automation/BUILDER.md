@@ -58,8 +58,8 @@ feedback you get. If this session has no tool to search Gmail, skip this step an
 |---|---|
 | A theme keeps getting 4 or 5 stars | Lean toward it when the theme rules leave you a choice |
 | A theme keeps getting 1 to 3 stars, or `boring` | Rest it for a week unless the weekly rules need it, and pick a topic with a stronger hook |
-| `easy`, or the math, the hard numbers and the Golden Goal are right first try in most results | Use the hard end of what is allowed: three-digit numbers in the math, hard numbers that carry in two columns, 5 cards in the order task, a trickier riddle and brain teaser |
-| `hardmath`, or the hard numbers are missed and the Golden Goal is wrong or skipped in most results | Use the easy end: two-digit hard numbers with one carry, a Golden Goal from the ×2 or ×10 table, a hint that shows the first step |
+| `easy`, or the math, the hard numbers and the Golden Goal are right first try in most results | Use the hard end of what is allowed: a subtraction that borrows in the math, three-digit hard numbers that carry in two columns, a Golden Goal from 6 × 7 to 6 × 9 or 4 × 7 to 4 × 9, a two-step riddle and brain teaser. Say so in your report |
+| `hardmath`, or the hard numbers are missed and the Golden Goal is wrong or skipped in most results | Use the easy end: math with one carry and no borrowing, hard numbers with one carry (three-digit plus two-digit), a Golden Goal from 5 × 6 to 5 × 9 or 3 × 3 to 3 × 6, a hint that shows the first step |
 | `reading` or `long` | Write 230 to 280 words, with shorter sentences and more tappable words |
 | `story`, `toys`, `riddle`, `wild`, `right` | Look at the best-rated games and keep doing what they did |
 | `broken` | You cannot change the engine. Say so at the top of your report |
@@ -163,7 +163,7 @@ the same `<head>`, the same three script tags in the same order. Replace only th
 | `lede` | One or two sentences that open the story on page 1 |
 | `guess` | `q`: a "how many" question with a surprising whole-number answer; `answer`; `close`: how near counts as a sharp guess (about 15% of the answer, at least 1) |
 | `pages` | Exactly 10 story pages (see below) |
-| `riddle` | A riddle or small logic puzzle linked to the story. `accept`: lower-case fragments that count as right (accept spelling slips); `answer`; `hint`; `explain` |
+| `riddle` | A riddle or logic puzzle linked to the story that cannot be answered by repeating a word from the page before it: the child has to put two clues together. `accept`: lower-case fragments that count as right (accept spelling slips); `answer`; `hint`; `explain` |
 | `shots` | The penalty shootout (see below) |
 | `lesson` | 120 to 200 words: every fact of the story in plain sentences. The helper uses it to answer questions |
 | `chips` | 3 to 5 questions a child might ask the helper |
@@ -177,7 +177,7 @@ the same `<head>`, the same three script tags in the same order. Replace only th
 - A picture and one or two short sentences per page (three at most). At most 45 words per page.
 - The whole story (opening, 10 pages, bonus, riddle) is 230 to 380 words.
 - Voice: chatty and funny, like a kid telling a friend. Short sentences. One CAPS word for punch is fine.
-- 2 to 4 tricky words across the story get a `{word|meaning}`. Meanings are one short, plain sentence.
+- 4 to 6 tricky words across the story get a `{word|meaning}`. Meanings are one short, plain sentence.
 - No emoji. American English.
 - Pages 1 to 5 are the first half, pages 6 to 10 the second half.
 - Each page has `scene: '<name>'` (a picture) or `toy: '<name>'` (something to play with). The story has
@@ -187,8 +187,10 @@ the same `<head>`, the same three script tags in the same order. Replace only th
   the word limits above.
 - Exactly one page, in the second half, has `guessBack: true`. It is the first page that states the guess answer.
   The answer must not appear in the title, the opening or any earlier page.
-- One page in the second half has a `quick` check: a typed sum from the story's own numbers, within 100, with no
-  carrying or borrowing. Fields: `q`, `expr` (like `'21 + 17 ='`), `answer`, `hint`, `fb`.
+- One page in the second half has a `quick` check: a typed sum or difference from the story's own numbers, within
+  100, that takes real thought: two two-digit numbers, with carrying in the ones when it is a sum (like
+  `'38 + 27 ='`). Never two round tens (no [[10 + 10]], no [[60 + 30]]) and never a number added to itself.
+  Subtraction here needs no borrowing. Fields: `q`, `expr`, `answer`, `hint`, `fb`.
 - The last page starts with `**Spot it in Brooklyn!**`, `**Spot it in New York!**` or `**Try it at home!**` and
   may add a `bonus` fact.
 
@@ -196,19 +198,19 @@ the same `<head>`, the same three script tags in the same order. Replace only th
 
 | Shot | Rules |
 |---|---|
-| `1`, `2` | A question, exactly 4 options, `a` (index of the right one, different for the two shots), `hint`, `fb`. One asks why something happened, one asks how it works. Wrong options are silly but not confusing |
-| `order` | 3 to 5 `cards` written in the correct order (the engine shuffles them), `q`, `hint`, `fb` |
-| `math` | Real numbers from the story. Adding or subtracting two- or three-digit numbers with no carrying or borrowing in any column, result under 1,000. `q`, `stack` (like `['276', '− 135']`) or `expr`, `answer`, `hint`, `fb` |
+| `1`, `2` | A question, exactly 4 options, `a` (index of the right one, different for the two shots), `hint`, `fb`. One asks why something happened, one asks how it works. One wrong option may be silly; the other two sound possible and are ruled out only by what the story said, so a child who skimmed cannot guess the answer |
+| `order` | 5 `cards` (4 only when the story truly has four steps) written in the correct order (the engine shuffles them), `q`, `hint`, `fb` |
+| `math` | Real numbers from the story, at least one of them three-digit, result under 1,000. Either an addition that carries in one column (like [[346 + 228]]) or a subtraction that borrows in at most one column (like [[452 − 127]]). Mix the two across a week. No round hundreds or tens to add or take away (no [[568 − 200]], no [[94 − 80]]) and never a number added to itself. `q`, `stack` (like `['452', '− 127']`) or `expr`, `answer`, `hint`, `fb` |
 | `coach` | "You are the coach!" question that asks the child to explain the day's big idea in a sentence or two. `ideas`: the 2 key ideas; `rubric`: 3 "I said..." lines; `model`: a 2 to 3 sentence answer in a child's words; `starter` |
 | `extra` | Extra time: a list of exactly two more shots, played after shot 5. See below |
-| `golden` | One multiplication fact wrapped in the story: from the ×2, ×5 or ×10 tables (up to ×10), or the ×6 table up to 6 × 6. Prefer the harder facts (6 × 3 to 6 × 6, 5 × 6 to 5 × 9, 2 × 7 to 2 × 9). Do not repeat a `golden` used in the last 5 games. `q`, `expr`, `answer`, `hint`, `fb` |
+| `golden` | One multiplication fact wrapped in the story, the hardest thing in the game: from the ×3, ×4 or ×6 tables (3 to 9 times), or 5 × 6 to 5 × 9. No ×2 and no ×10 facts. Prefer the harder facts (6 × 6 to 6 × 9, 4 × 6 to 4 × 9, 3 × 7 to 3 × 9). Do not repeat a `golden` used in the last 5 games. `q`, `expr`, `answer`, `hint`, `fb` |
 
 Extra time (`shots.extra`), in this order:
 
 | Entry | Rules |
 |---|---|
-| `{ kind: 'num', ... }` | **Hard numbers.** An addition with real numbers from the story that needs **carrying** in one or two columns: two two-digit numbers, or a three-digit number plus a two- or three-digit number, sum under 1,000 (like [[58 + 67]] or [[363 + 148]]). `q`, `stack` (like `['363', '+ 148']`) or `expr`, `answer`, `hint`, `fb`. The hint shows the first step: add the ones, write one digit, carry the ten. Subtraction still never needs borrowing anywhere in the game |
-| `{ kind: 'tap', ... }` | **Brain teaser.** A small logic puzzle tied to the story: what comes next in a pattern, which one does not belong, who is standing where. Exactly one option is certainly right. `q`, exactly 4 `opts`, `a`, `hint`, `fb` |
+| `{ kind: 'num', ... }` | **Hard numbers.** An addition with real numbers from the story that needs **carrying** in one or two columns: a three-digit number plus a two- or three-digit number, sum under 1,000 (like [[276 + 58]] or [[363 + 148]]). Carry in two columns at least every other game. Never a number added to itself. `q`, `stack` (like `['363', '+ 148']`) or `expr`, `answer`, `hint`, `fb`. The hint shows the first step: add the ones, write one digit, carry the ten |
+| `{ kind: 'tap', ... }` | **Brain teaser.** A logic puzzle tied to the story that takes two steps of thinking: a pattern with a twist, who is standing where from three clues, what must be true if two things are true. Exactly one option is certainly right. `q`, exactly 4 `opts`, `a`, `hint`, `fb` |
 
 Games 1 to 6 were built before extra time and have two toys and no `extra`, so the file you copy will not show
 them. Write `extra` inside `shots`, just before `golden`, like this:
@@ -223,6 +225,18 @@ extra: [
 ```
 
 Hints help without giving the answer. Feedback explains the answer in one or two short sentences.
+
+### How hard it should be
+
+The first twelve games turned out too easy, so nothing in the quiz is a free goal.
+
+- Every typed sum makes the child work: no round tens or hundreds, no doubles, and the `quick` check, the `math`
+  shot and the hard numbers each use a different kind of step.
+- Hints name the first step and never work a column out, except in the hard numbers.
+- Tap questions test what the story explained, not what a picture or a silly option gives away.
+- The reading stays as long as it is (the word limits do not change), but the ideas can be bigger: say how and
+  why something works, use the real word for it with a tappable meaning (4 to 6 tappable words now), and let the
+  coach question ask for a reason, not a retelling.
 
 ### Pictures (SCENES)
 
@@ -291,7 +305,7 @@ Start a reviewer with the Agent tool (general-purpose). It must not edit files. 
 
 > Review `e/NNN/index.html` in /home/claude/lennyland-kickoff as (1) a 7-year-old second grader and (2) a strict
 > teacher. Read `automation/BUILDER.md` for the rules. Check: every fact against the web, independently; that the
-> math answers are right and need no carrying or borrowing; that hints do not give answers away; that the riddle
+> math answers are right and stay inside the levels BUILDER.md allows (and are not easier than it asks); that hints do not give answers away; that the riddle
 > is fair; that the words suit a strong second-grade reader; that nothing is scary or unsuitable; that no real
 > person is given invented words and no picture copies a real person, logo or character; that the pictures in
 > /tmp/check-NNN/A-*.png are clear. Reply VERDICT: PASS or FAIL, then BLOCKERS, IMPORTANT and NICE-TO-HAVE, quoting
