@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #13 · The Secret Train Under Broadway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 13: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 13, code: 'LDK-013', date: '2026-12-03', week: '2026-W49',
+  title: 'The Secret Train Under Broadway',
+  theme: 'Bed-Stuy, Brooklyn and New York',
+  pw: 'aHNpZmRsb0cgZ25paHNvb2hXIG93VC15dG5ld1Q=',
+  lede: 'New York, 1870. Broadway was jammed with horses, carts and wagons. A man named Alfred Beach had a wild idea: put a train UNDER the street.',
+  guess: { q: 'Alfred\'s secret subway had just ONE station. How many stations do you think the New York subway has today?', answer: 472, close: 70 },
+  pages: [
+    { scene: 'jam',     text: 'But Alfred was only allowed to build small tubes for mail. A tunnel for people? No way! So he kept his big plan a secret.' },
+    { toy: 'dig',       text: 'His workers started in the basement of a clothing store. They dug right under Broadway, with horses clip-clopping over their heads. Your turn: dig the secret tunnel!' },
+    { scene: 'tunnel',  text: 'After just 58 days, the tunnel was done! It was round like a pipe, 8 feet across and about 300 feet long. That is one city block.' },
+    { scene: 'fan',     text: 'But what would push the car? A steam {engine|A machine that burns coal to make things move. It puffs out lots of smoke.} would fill the tunnel with smoke. Yuck! So Alfred got ONE giant fan. It weighed 48 tons. People called it the Western {Tornado|A wild, spinning storm with very strong wind.}.' },
+    { toy: 'blow',      text: 'The car fit the tunnel {snug|Fitting very close, with almost no room left over.}, like a pea in a straw. The air could not slip past it. It had to PUSH. Your turn: test the giant fan!' },
+    { scene: 'station', text: 'In February 1870, Alfred showed New York his surprise. And the waiting room was fancy! It had a grand piano, a {chandelier|A big, fancy lamp that hangs from the ceiling.} and a fountain with goldfish.' },
+    { scene: 'ride',    text: 'The one little car had soft seats for 22 riders. Whoosh! The fan blew it to the end of the tunnel. Then the fan switched and sucked the air back. The car came home!',
+      quick: { q: 'The car has seats for 22 riders. 39 more people wait by the goldfish fountain. How many people is that in all?', expr: '22 + 39 =', answer: 61,
+               hint: 'Add the ones first: 2 and 9. That is more than ten, so one ten moves over.', fb: '[[22 + 39 = 61]] people. The little car will need three trips!' } },
+    { toy: 'seats',     text: 'Everybody wanted a ride! In the first year, people took 400,000 rides. Your turn: fill the car, two riders at a time.' },
+    { scene: 'real',    text: 'But Alfred never got to make his line longer. After three years, it closed. Then, in 1904, New York opened a real subway, with {electric|Run by electricity, the same power that lights a lamp.} trains and 28 stations. Today it has **472** stations!', guessBack: true },
+    { scene: 'platform', text: '**Spot it in New York!** Wait on a subway platform, behind the yellow line. Feel a breeze before the train comes? The train is pushing air down the tunnel. In Alfred\'s tunnel, the air pushed the train!',
+      bonus: 'Bonus fact: In 1912, workers digging a new subway line broke into Alfred\'s old tunnel. What was left of the little wooden car was still there!' }
+  ],
+  riddle: { q: 'I have four legs and I pull a wagon. In 1870, I clip-clopped right over a secret tunnel and never knew it was there. What am I?', accept: ['horse', 'hors', 'hores', 'horce', 'pony'], answer: 'a horse',
+            hint: 'You can ride me. I say neigh!', explain: 'A horse! In 1870, horses pulled the carts and wagons on Broadway, right over Alfred\'s secret tunnel.' },
+  shots: {
+    1: { q: 'Why did Alfred pick a giant fan, and not a steam engine, to move his car?',
+         opts: ['Because steam engines were not invented yet', 'Because a steam engine would fill the tunnel with smoke', 'Because a fan was the only thing that fit in the store basement', 'Because the goldfish were scared of trains'], a: 1,
+         hint: 'Think about what a steam engine puffs out. Where would it go in a tunnel?', fb: 'A steam engine puffs out smoke, and in a tunnel the smoke has nowhere to go. A fan only moves air.' },
+    2: { q: 'How did the car get BACK to the station?',
+         opts: ['The riders got out and pushed it', 'It rolled back down a hill', 'A second fan at the far end blew it back', 'The same fan switched and sucked the air back'], a: 3,
+         hint: 'How many fans did Alfred have?', fb: 'There was only one fan. First it blew the car away. Then it switched, sucked the air back and pulled the car home.' },
+    order: { q: 'How did the secret subway story go? Tap the cards in order, from first to last.',
+             cards: ['Broadway is jammed with horses and wagons.', 'Workers dig a tunnel in secret.', 'A giant fan blows the car down the tunnel.', 'The little subway closes after three years.', 'New York opens a real subway with electric trains.'],
+             hint: 'The story starts up on the street. The electric trains come last.', fb: 'First the jam, then the secret tunnel, then the fan rides. The little subway closed, and in 1904 the real one opened.' },
+    math: { q: 'The real subway opened in 1904 with 28 stations. Today it has 472. How many stations were added after opening day?',
+            stack: ['472', '− 28'], answer: 444,
+            hint: 'Start with the ones. You cannot take 8 from 2, so trade one ten for ten ones first.',
+            fb: '[[472 − 28 = 444]] more stations. That is a lot of digging!' },
+    coach: { q: 'You are the coach! Tell your team: How can a fan move a train car that has no engine? And why did the car have to fit the tunnel so snugly?', starter: 'The fan pushed the...',
+             ideas: ['the fan pushed air into the tunnel and the air pushed the car; when the fan switched and sucked the air back, the car came back', 'the car fit the tunnel snugly so the air could not slip past it and had to push the car'],
+             rubric: ['I said the fan pushed the air, and the air pushed the car.', 'I said the car fit snugly, so the air could not slip past it.', 'I said the fan switched and sucked the air to bring the car back.'],
+             model: 'The fan pushed air into the tunnel, and the air pushed the car. The car fit the tunnel snugly, so the air could not slip past it. To bring the car back, the fan switched and sucked the air out.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! The subway has 472 stations. Alfred\'s workers dug for 58 days. Imagine the city builds one new station for each of those days. How many stations would there be?', stack: ['472', '+ 58'], answer: 530,
+        hint: 'Start with the ones: [[2 + 8 = 10]]. Write the 0 and carry 1 ten.', fb: '[[472 + 58 = 530]] stations. You carried two times!' },
+      { kind: 'tap', q: 'Brain teaser! The little car goes out, back, out, back. Trip 1 goes out. Trip 2 comes back. Which way does trip 7 go?', opts: ['Out, to the end of the tunnel', 'Back, to the station', 'It stays still', 'Nobody can tell'], a: 0,
+        hint: 'Count on your fingers: out, back, out, back... Stop at finger number 7.', fb: 'Out! Trips 1, 3, 5 and 7 go out. Trips 2, 4 and 6 come back.' }
+    ],
+    golden: { q: 'A subway train rolls in with 8 cars. Each car has 4 doors on your side. How many doors open in front of the platform?', expr: '4 × 8 =', answer: 32,
+              hint: 'Count by 4s, eight times: 4, 8, 12...', fb: '[[4 × 8 = 32]] doors, all sliding open at once.' }
+  },
+  lesson: 'Today\'s story, "The Secret Train Under Broadway": In 1870 the streets of New York were jammed with horses, carts and wagons. Alfred Beach wanted to put a train under Broadway. He was only allowed to build small tubes for mail, so he built his tunnel in secret, starting in the basement of a clothing store. It was done in 58 days. The tunnel was round, 8 feet across and about 300 feet long, one city block. A steam engine would have filled it with smoke, so Alfred used one giant fan that weighed 48 tons, called the Western Tornado. The car fit the tunnel snugly, so the air from the fan pushed it along. Then the fan switched and sucked the air back, and the car came back. The waiting room had a grand piano, a chandelier and a goldfish fountain. The car had seats for 22 riders, and people took 400,000 rides in the first year. The line never got longer and closed after three years. In 1904 New York opened a real subway with electric trains and 28 stations. Today it has 472 stations. In 1912 workers found the old tunnel and what was left of the car.',
+  chips: ['How did the fan move the car?', 'Why was the tunnel a secret?', 'What was in the waiting room?', 'How many stations are there today?'],
+  helperQA: [
+    { q: 'How did the fan move the car?', a: 'The giant fan pushed air into the tunnel. The car fit snugly, so the air pushed it along like a pea in a straw.' },
+    { q: 'Why was the tunnel a secret?', a: 'Alfred was only allowed to build small tubes for mail. So he built his tunnel for people quietly and then surprised the city.' }
+  ],
+  dinner: [
+    'In 1870, New York had a secret subway with one car that was pushed by a giant fan.',
+    'Its waiting room had a grand piano, a chandelier and a fountain with goldfish in it.',
+    'The real subway opened in 1904 with 28 stations, and today it has 472.'
+  ],
+  notes: [
+    'Exact: Alfred Ely Beach, an inventor and the editor of Scientific American, built the Beach Pneumatic Transit under Broadway in Manhattan, from Warren Street to Murray Street, one block. It was shown on February 26, 1870. The entrance was through Devlin\'s clothing store at Broadway and Warren Street. Wikipedia and nycsubway.org say the tunnel was finished in 58 days. It was 8 feet across inside. A 48-ton blower, nicknamed the Western Tornado and driven by a 100-horsepower steam engine in the station, blew the car down the tunnel; then the air flow was reversed and the car was drawn back. The Museum of the City of New York and PBS give more than 400,000 rides in the first year. PBS describes a grand piano, chandeliers and a goldfish fountain in the waiting room. The demonstration ran until 1873. In 1912, workers building what is now the Broadway line (N and R trains) found the tunnel, the digging shield and the remains of the wooden car. The first real subway line opened on October 27, 1904, with 28 stations on 9.1 miles; the MTA counts 472 stations today.',
+    'Where sources disagree: (1) Tunnel length: Wikipedia and nycsubway.org say about 300 feet; many books say 312 feet. The story says "about 300 feet". (2) Seats: the Museum of the City of New York and Wikipedia say 22 riders; Scientific American in 1870 wrote of seats for 18. The story uses 22. (3) 58 days is the usual figure for the tunnel itself; the whole project, with the station and machines, took longer. (4) How secret it was: the usual telling is that Beach built on the sly, and many accounts add that dirt was carted away at night. A letter from his superintendent in 1870 denied that workers were sworn to secrecy. The story says only that he kept his plan a secret, and does not say the work was done at night. (5) What was found in 1912: all sources agree on the remains of the car; Wikipedia adds the piano.',
+    'Simplified or left out for children: Beach\'s permit was for two small mail tubes, later changed to one large tube to hold them; he used it to build a tunnel big enough for people. The story does not judge whether that was fair, which is worth a talk. Left out: the city politics (Boss Tweed blocked Beach\'s plans for years), the 25-cent ticket (the money was promised to a home for orphans), and the money troubles after the 1873 stock market crash that ended the project. The smoke reason is Beach\'s own selling point: steam trains in London\'s tunnels were famous for smoke, and air power was clean for riders. His steam engine sat in the station and only turned the fan. "A pea in a straw" is a picture; the real car left a small gap all around and rolled on rails.',
+    'Toys and made-up situations: the fan toy shows the idea (blow: the car goes; suck: it comes back; off: it stays), not real speeds. The seats toy draws 22 seats in two rows facing forward; the real car had long benches along its sides. The 39 people waiting by the fountain, the 58 extra stations and the seven trips are made up. The Golden Goal is true for many trains on the lettered lines (the C train through Bed-Stuy runs 8 cars, each with 4 doors on a side); numbered-line cars have 3 doors on a side. The platform breeze is real: a train pushes air ahead of it like a piston. The pictures use plain stand-in people, not likenesses.'
+  ],
+  sources: [
+    { t: 'Museum of the City of New York: The Beach Pneumatic Transit Company', u: 'https://www.mcny.org/story/beach-pneumatic-transit-company-just-bunch-hot-air' },
+    { t: 'PBS American Experience: Alfred Ely Beach\'s secret subway', u: 'https://www.pbs.org/wgbh/amex/technology/nyunderground/secret.html' },
+    { t: 'nycsubway.org: Beach Pneumatic Transit (with 1870 reports from Scientific American and The New York Times)', u: 'https://www.nycsubway.org/wiki/Beach_Pneumatic_Transit' },
+    { t: 'Wikipedia: Beach Pneumatic Transit', u: 'https://en.wikipedia.org/wiki/Beach_Pneumatic_Transit' },
+    { t: 'MTA: 120th anniversary of the New York City subway', u: 'https://www.mta.info/press-release/photos-video-mta-celebrates-120th-anniversary-of-new-york-city-subway-vintage-train' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', PAPER = '#FFF8E7', EARTH = '#B98A5E', DARK = '#7A5636', STREET = '#8E8E99', SKIN = '#F1C9A5', PURPLE = '#7B2CBF', AIR = '#3FA7D6', STEEL = '#C9CED8';
+  function line(x1, y1, x2, y2, w, color){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function big(x, y, k, color, up){ return '<g transform="translate('+x+' '+y+') scale('+k+')">'+A.person(0, 0, color, up)+'</g>'; }
+  function cross(x, y){ return line(x-14, y-14, x+14, y+14, 7, RED) + line(x+14, y-14, x-14, y+14, 7, RED); }
+  function tick(x, y){ return '<path d="M'+(x-14)+' '+y+'l10 11l20 -24" fill="none" stroke="'+GREEN+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  /* a horse standing with its feet on y, facing right; k = size */
+  function horse(x, y, k, color){
+    const c = color || BROWN;
+    return '<g transform="translate('+x+' '+y+') scale('+k+')">' + line(-16, -18, -16, 0, 5, INK) + line(-6, -18, -6, 0, 5, INK) + line(10, -18, 10, 0, 5, INK) + line(18, -18, 18, 0, 5, INK)
+      + '<ellipse cx="0" cy="-26" rx="26" ry="13" fill="'+c+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M16 -32l14 -22l12 6l-4 10l-10 -2l-2 14z" fill="'+c+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25 -30q-12 4 -10 20" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="-47" r="1.8" fill="'+INK+'"/></g>';
+  }
+  /* a wagon with its wheels on y */
+  function wagon(x, y, color){
+    return '<rect x="'+(x-34)+'" y="'+(y-40)+'" width="68" height="26" rx="3" fill="'+(color||RED)+'" stroke="'+INK+'" stroke-width="3"/><circle cx="'+(x-20)+'" cy="'+(y-10)+'" r="10" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3"/><circle cx="'+(x+20)+'" cy="'+(y-10)+'" r="10" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3"/>';
+  }
+  /* a fan seen from the front: a ring, four blades and a hub. rot turns the blades */
+  function fan(x, y, r, rot){
+    let s = '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="'+Math.max(3, r/12)+'"/>';
+    [0, 90, 180, 270].forEach(a=>{ s += '<ellipse cx="'+x+'" cy="'+(y-r*0.5)+'" rx="'+(r*0.2)+'" ry="'+(r*0.42)+'" fill="'+BLUE+'" stroke="'+INK+'" stroke-width="2" transform="rotate('+(a+(rot||0))+' '+x+' '+y+')"/>'; });
+    return s + '<circle cx="'+x+'" cy="'+y+'" r="'+(r*0.16)+'" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2"/>';
+  }
+  /* an air arrow from x1 to x2 at height y */
+  function arrow(x1, x2, y, color){ const d = x2 > x1 ? -12 : 12; return '<path d="M'+x1+' '+y+'H'+x2+'m'+d+' -9l'+(-d)+' 9l'+d+' 9" fill="none" stroke="'+(color||AIR)+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  /* the little round-roofed car, left edge at x, standing on the tunnel floor at y=250 */
+  function car(x){
+    let s = '<path d="M'+x+' 244V208q0 -18 18 -18h74q18 0 18 18V244z" fill="'+RED+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    [16, 44, 72].forEach(d=>{ s += '<rect x="'+(x+d)+'" y="204" width="22" height="18" rx="4" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="2"/>'; });
+    return s + '<circle cx="'+(x+24)+'" cy="244" r="6" fill="'+INK+'"/><circle cx="'+(x+86)+'" cy="244" r="6" fill="'+INK+'"/>';
+  }
+  /* a cut-away side view: street on top, the station room and the tunnel under it.
+     o.dug = how many of 3 tunnel pieces are dug; o.car = left edge of the car; o.fan; o.rot; o.wind = 'blow' | 'suck'; o.top = extra drawing on the street */
+  function under(o){
+    let s = '<rect y="112" width="640" height="188" fill="'+EARTH+'"/><rect y="100" width="640" height="14" fill="'+STREET+'" stroke="'+INK+'" stroke-width="2"/>';
+    [[220, 140], [330, 280], [470, 150], [560, 276], [250, 285], [420, 132]].forEach(p=>{ s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+DARK+'"/>'; });
+    s += '<rect x="24" y="34" width="130" height="66" fill="#E7C9A0" stroke="'+INK+'" stroke-width="3"/><rect x="74" y="64" width="30" height="36" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2"/>' + A.text(89, 56, 16, 'STORE', INK);
+    s += '<rect x="24" y="170" width="140" height="82" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3"/>';
+    const len = Math.round(440 * (o.dug === undefined ? 3 : o.dug) / 3);
+    if(len > 0) s += '<rect x="162" y="182" width="'+len+'" height="70" rx="6" fill="#EADFC8" stroke="'+INK+'" stroke-width="3"/><rect x="158" y="185" width="10" height="64" fill="#EADFC8"/>';
+    if(o.fan) s += fan(70, 212, 30, o.rot);
+    if(o.car !== undefined) s += car(o.car);
+    if(o.wind === 'blow') s += arrow(112, o.car - 10, 200, AIR) + arrow(112, o.car - 10, 228, AIR);
+    if(o.wind === 'suck') s += arrow(o.car - 10, 112, 200, PURPLE) + arrow(o.car - 10, 112, 228, PURPLE);
+    return s + (o.top || '');
+  }
+  const streetLife = horse(250, 100, 0.9) + wagon(196, 100, GREEN) + horse(450, 100, 0.9, '#5B4636') + wagon(396, 100, GOLD) + A.person(560, 100, BLUE);
+
+  /* toy 3: the car drawn big with 22 seats; n = riders sitting */
+  function seatsPic(n){
+    let s = '<rect width="640" height="300" fill="'+PAPER+'"/><path d="M40 250V120q0 -60 60 -60h440q60 0 60 60V250z" fill="'+RED+'" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><rect x="64" y="84" width="512" height="150" rx="30" fill="#FBE9D0" stroke="'+INK+'" stroke-width="3"/>';
+    for(let i=0;i<22;i++){
+      const col = Math.floor(i/2), row = i%2, x = 96 + col*45, y = 126 + row*66;
+      s += '<rect x="'+(x-17)+'" y="'+(y-4)+'" width="34" height="30" rx="8" fill="'+(i<n ? GREEN : '#D9C7A8')+'" stroke="'+INK+'" stroke-width="2"/>';
+      if(i<n) s += '<circle cx="'+x+'" cy="'+(y-12)+'" r="11" fill="'+SKIN+'" stroke="'+INK+'" stroke-width="2"/>';
+    }
+    s += '<circle cx="130" cy="256" r="16" fill="'+INK+'"/><circle cx="510" cy="256" r="16" fill="'+INK+'"/>';
+    return s + A.tag(240, 14, 160, n + ' riders');
+  }
+
+  window.SCENES = {
+    jam(){
+      let s = A.skyline(20, [90, 120, 70, 110, 80, 130, 95, 60, 115, 85, 125, 70, 100, 90, 120, 75, 105, 88, 118, 66, 96, 110, 80, 125, 92, 70], '#C9B79A', 190);
+      s += '<rect y="190" width="640" height="110" fill="'+STREET+'"/>';
+      s += wagon(90, 240, RED) + horse(160, 240, 1.2) + wagon(300, 232, GOLD) + horse(372, 232, 1.2, '#5B4636') + wagon(500, 244, GREEN) + horse(572, 244, 1.2, '#A9743F');
+      s += wagon(200, 288, BLUE) + horse(272, 288, 1.2, '#5B4636') + wagon(420, 290, PURPLE) + horse(492, 290, 1.2);
+      return A.frame(s + A.tag(20, 16, 170, 'Broadway, 1870') + A.tag(470, 16, 150, 'Stuck again!'));
+    },
+    tunnel(){
+      let s = under({ dug: 3, top: streetLife });
+      s += line(170, 270, 596, 270, 3, INK) + line(170, 262, 170, 278, 3, INK) + line(596, 262, 596, 278, 3, INK);
+      s += A.tag(300, 256, 170, 'about 300 feet') + A.tag(300, 203, 170, 'Done in 58 days!') + A.text(94, 218, 16, 'station', INK);
+      return A.frame(s + A.tag(330, 8, 250, 'Up here, nobody knows!'));
+    },
+    fan(){
+      let s = '<rect width="640" height="300" fill="#EEE6D6"/><rect y="250" width="640" height="50" fill="'+DARK+'"/>' + line(250, 20, 250, 290, 4, INK);
+      s += '<rect x="50" y="190" width="120" height="50" rx="8" fill="'+INK+'"/><rect x="140" y="150" width="24" height="44" fill="'+INK+'"/><circle cx="80" cy="244" r="14" fill="'+RED+'" stroke="'+INK+'" stroke-width="3"/><circle cx="140" cy="244" r="14" fill="'+RED+'" stroke="'+INK+'" stroke-width="3"/>';
+      s += '<circle cx="150" cy="120" r="24" fill="#9A9AA5"/><circle cx="118" cy="96" r="30" fill="#9A9AA5"/><circle cx="170" cy="76" r="26" fill="#9A9AA5"/>' + cross(210, 200);
+      s += fan(420, 150, 96, 20) + big(570, 250, 2, GREEN) + tick(560, 110);
+      return A.frame(s + A.tag(20, 14, 210, 'Steam engine: smoke!') + A.tag(290, 14, 260, 'One giant fan: just air') + A.tag(380, 262, 90, '48 tons'));
+    },
+    station(){
+      let s = '<rect width="640" height="300" fill="#F6E3C0"/><rect y="236" width="640" height="64" fill="#B5553C"/>';
+      s += line(320, 0, 320, 40, 4, INK) + '<path d="M260 40h120l-20 30h-80z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      [276, 320, 364].forEach(x=>{ s += '<circle cx="'+x+'" cy="82" r="9" fill="#FFF3B8" stroke="'+INK+'" stroke-width="2"/>'; });
+      s += '<path d="M40 150h150v70h-150z" fill="'+INK+'"/><path d="M40 150q20 -46 150 -20v20z" fill="#3A3F66" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><rect x="46" y="180" width="138" height="14" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="2"/>' + line(56, 220, 56, 246, 7, INK) + line(174, 220, 174, 246, 7, INK);
+      for(let x=58;x<180;x+=12) s += line(x, 181, x, 193, 2, INK);
+      s += '<path d="M400 246l14 -56h172l14 56z" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><ellipse cx="500" cy="192" rx="86" ry="18" fill="'+AIR+'" stroke="'+INK+'" stroke-width="3"/>';
+      s += '<path d="M500 186V140M500 140q-30 -6 -34 26M500 140q30 -6 34 26" fill="none" stroke="'+AIR+'" stroke-width="5" stroke-linecap="round"/>';
+      [[456, 194], [534, 190]].forEach(p=>{ s += '<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="13" ry="7" fill="#F28C28" stroke="'+INK+'" stroke-width="2"/><path d="M'+(p[0]-12)+' '+p[1]+'l-11 -7v14z" fill="#F28C28" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>'; });
+      s += big(290, 250, 2.2, PURPLE, true) + big(350, 250, 1.6, GREEN);
+      return A.frame(s + A.tag(60, 100, 120, 'grand piano') + A.tag(400, 46, 120, 'chandelier') + A.tag(410, 262, 190, 'goldfish fountain'));
+    },
+    ride(){
+      let s = under({ dug: 3, fan: true, rot: 30, car: 380, wind: 'blow', top: streetLife });
+      return A.frame(s + A.tag(350, 262, 170, 'Seats for 22 riders') + A.tag(200, 150, 110, 'Whoosh!') + A.text(70, 268, 16, 'fan', INK));
+    },
+    real(){
+      let s = '<rect width="640" height="300" fill="#DDE6EE"/><rect y="230" width="640" height="70" fill="#6B7280"/><rect y="230" width="640" height="10" fill="'+GOLD+'"/>';
+      s += '<rect x="120" y="96" width="500" height="130" rx="16" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="4"/><rect x="122" y="150" width="496" height="14" fill="'+BLUE+'"/>';
+      [146, 306, 466].forEach(x=>{ s += '<rect x="'+x+'" y="112" width="60" height="34" rx="5" fill="#BFE3FA" stroke="'+INK+'" stroke-width="3"/><rect x="'+(x+86)+'" y="110" width="50" height="112" rx="4" fill="#E9EDF3" stroke="'+INK+'" stroke-width="3"/>' + line(x+111, 110, x+111, 222, 3, INK); });
+      s += big(60, 232, 2.2, GREEN, true);
+      return A.frame(s + A.tag(20, 16, 200, '1904: 28 stations') + A.tag(360, 30, 90, 'Today:') + A.text(540, 64, 64, '472', RED));
+    },
+    platform(){
+      let s = '<rect width="640" height="300" fill="#2E3350"/><path d="M360 230V110q0 -70 140 -70t140 70V230z" fill="#12152B" stroke="'+INK+'" stroke-width="4"/>';
+      s += '<rect x="470" y="96" width="200" height="130" rx="16" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="4"/><rect x="490" y="112" width="130" height="44" rx="6" fill="#BFE3FA" stroke="'+INK+'" stroke-width="3"/><circle cx="500" cy="196" r="10" fill="#FFF3B8" stroke="'+INK+'" stroke-width="2"/><circle cx="600" cy="196" r="10" fill="#FFF3B8" stroke="'+INK+'" stroke-width="2"/>';
+      s += '<rect y="230" width="640" height="70" fill="#8E8E99"/><rect y="230" width="640" height="12" fill="'+GOLD+'"/>';
+      s += arrow(440, 250, 130, '#BFE3FA') + arrow(440, 250, 170, '#BFE3FA') + arrow(440, 250, 210, '#BFE3FA');
+      s += big(150, 290, 2.6, RED);
+      return A.frame(s + A.tag(30, 20, 180, 'Feel the breeze?') + A.tag(250, 76, 190, 'air pushed by the train') + A.tag(230, 262, 150, 'yellow line'), true);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  window.TOYS = {
+    dig: {
+      title: 'Your turn: dig the secret tunnel', cap: 'Tap to dig. Count the feet by 100s!', hint: 'Dig all the way to 300 feet first.',
+      init(box, api){
+        let k=0;
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Dig 100 feet</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), msg=box.querySelector('.msg');
+        function draw(){
+          const dug = Math.min(k, 3);
+          pic.innerHTML = A.frame(under({ dug: dug, top: streetLife }) + A.tag(250, 262, 140, (dug*100) + ' feet') + (k>=4 ? A.tag(330, 8, 250, 'Up here, nobody knows!') : '') + (dug>0 && dug<3 ? big(150 + Math.round(440*dug/3), 250, 1.5, BLUE, true) : ''));
+          msg.textContent = ['You are in the store basement. Broadway is right above you. Start digging!', '100 feet! Clip, clop go the horses up on the street.', '200 feet! Keep going.', '300 feet! You dug under one whole city block.', 'Up on the street, people walk right over the tunnel. They have no idea!'][k];
+          btn.textContent = ['Dig 100 feet', 'Dig 100 more', 'Dig 100 more', 'Peek at the street', 'Done!'][k];
+        }
+        btn.onclick=()=>{ if(k>=4) return; k++; draw(); if(k>=4){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    },
+    blow: {
+      title: 'Your turn: test the giant fan', cap: 'Change what the fan does. Try all three!', hint: 'Try Blow, Suck and Off first.',
+      init(box, api){
+        let pos=0, wind=null, last=null, moved=false, rot=0; const tried={};
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn" data-m="blow">Blow</button><button class="btn small toybtn" data-m="suck">Suck</button><button class="btn small toybtn" data-m="off">Off</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+        function draw(){
+          pic.innerHTML = A.frame(under({ dug: 3, fan: true, rot: rot, car: pos ? 486 : 176, wind: wind }) + A.tag(250, 30, 180, !last ? 'The fan is off' : last==='blow' ? 'Fan: BLOW' : last==='suck' ? 'Fan: SUCK' : 'Fan: OFF') + A.text(70, 268, 16, 'fan', INK));
+          bs.forEach(b=>{ b.disabled = !!tried[b.dataset.m] || (b.dataset.m==='suck' && !tried.blow); });
+          msg.textContent = !last ? 'The car waits at the station. Start with Blow or Off. What will the fan do?'
+            : last==='blow' ? 'Whoosh! The fan pushes air into the tunnel. The air cannot slip past the snug car, so it pushes the car to the far end.'
+            : last==='suck' ? (moved ? 'Shloop! The fan pulls the air back out. The car comes home to the station.' : 'The fan pulls the air out. But the car is already at the station, so it just stays there.')
+            : 'No moving air, no push. The car stays right where it is.';
+        }
+        bs.forEach(b=>{ b.onclick=()=>{
+          const m=b.dataset.m; if(tried[m] || (m==='suck' && !tried.blow)) return;
+          tried[m]=true; last=m; moved=false; rot+=25;
+          if(m==='blow'){ wind='blow'; if(pos===0) moved=true; pos=1; }
+          else if(m==='suck'){ wind='suck'; if(pos===1) moved=true; pos=0; }
+          else wind=null;
+          draw();
+          if(tried.blow && tried.suck && tried.off) api.done();
+        }; });
+        draw();
+      }
+    },
+    seats: {
+      title: 'Your turn: fill the car', cap: 'Tap to seat two riders. Count by 2s!', hint: 'Fill every seat in the car first.',
+      init(box, api){
+        let n=0;
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Seat 2 riders</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), msg=box.querySelector('.msg');
+        function draw(){
+          pic.innerHTML = A.frame(seatsPic(n));
+          msg.textContent = n===0 ? 'The car is empty. All aboard, two at a time!' : n<22 ? n + ' riders are sitting. Count on by 2s!' : '22 riders. The car is full. Whoosh, off it goes!';
+          btn.textContent = n<22 ? 'Seat 2 riders' : 'Done!';
+        }
+        btn.onclick=()=>{ if(n>=22) return; n+=2; draw(); if(n>=22){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
