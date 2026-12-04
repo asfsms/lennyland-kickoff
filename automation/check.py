@@ -48,6 +48,8 @@ EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿]")
 
 # Rules that apply from game 7 on (older games keep the rules they were built with).
 NEW_FROM = 7
+# Rules that apply from game 14 on: a warm-up sprint and three quick checks in the story.
+MATH_FROM = 14
 THEMES = ["How things work", "Physics you can feel", "Bed-Stuy, Brooklyn and New York", "Amazing people", "Music",
           "Food around the world", "Sports science", "Animals", "Earth and space", "America",
           "Jewish traditions next to other traditions", "Traditions around the world"]
@@ -67,6 +69,50 @@ def carries(a, b):
         c = 1 if a % 10 + b % 10 + c >= 10 else 0
         n += c; a //= 10; b //= 10
     return n
+
+
+def parse_expr(expr):
+    """'22 + 39 =' -> (22, '+', 39). The minus and times signs must be the real ones."""
+    m = re.match(r"^\s*(\d+)\s*([+−×])\s*(\d+)\s*=\s*$", expr or "")
+    return (int(m.group(1)), m.group(2), int(m.group(3))) if m else None
+
+
+def lint_math(G, pages):
+    """More math without more reading: the sprint, and three quick checks of three different kinds."""
+    sp = G.get("sprint")
+    if not isinstance(sp, dict) or sp.get("level") not in (1, 2): bad("GAME.sprint is missing: write sprint: { level: 1 } (or level: 2)")
+    qp = [i for i, p in enumerate(pages) if p.get("quick")]
+    if len(qp) != 3: bad(f"the story needs exactly 3 pages with a quick check, found {len(qp)}")
+    if not any(i < 5 for i in qp) or not any(i >= 5 for i in qp): bad("put at least one quick check in each half of the story")
+    kinds = []
+    gold = parse_expr(((G.get("shots") or {}).get("golden") or {}).get("expr"))
+    for i in qp:
+        q = pages[i]["quick"]; where = f"story page {i + 1} quick check"
+        if pages[i].get("toy"): bad(f"{where}: a toy page cannot also have a quick check")
+        if not all(q.get(x) for x in ("q", "expr", "hint", "fb")) or not isinstance(q.get("answer"), int): bad(f"{where} needs q, expr, a whole-number answer, hint and fb"); continue
+        if words(q["q"]) > 25: bad(f"{where}: the question has {words(q['q'])} words (limit 25); it must not add reading")
+        e = parse_expr(q["expr"])
+        if not e: bad(f"{where}: expr must look like '38 + 27 =', '64 − 28 =' or '4 × 7 =' (real − and × signs)"); continue
+        a, op, b = e; kinds.append(op)
+        if op == "+":
+            if a + b != q["answer"]: bad(f"{where}: {a} + {b} is not {q['answer']}")
+            if not (10 <= a <= 99 and 10 <= b <= 99 and a + b <= 100): bad(f"{where}: add two two-digit numbers with a sum up to 100")
+            elif a % 10 + b % 10 < 10: bad(f"{where}: {a} + {b} needs no carrying")
+            if a == b or (a % 10 == 0 and b % 10 == 0): bad(f"{where}: no doubles and no two round tens")
+        elif op == "−":
+            if a - b != q["answer"]: bad(f"{where}: {a} − {b} is not {q['answer']}")
+            if not (10 <= b < a <= 99): bad(f"{where}: take a two-digit number away from a bigger two-digit number")
+            if b % 10 == 0: bad(f"{where}: do not take away a round ten")
+        else:
+            if a * b != q["answer"]: bad(f"{where}: {a} × {b} is not {q['answer']}")
+            if not (min(a, b) in (3, 4, 5) and 3 <= max(a, b) <= 9): bad(f"{where}: use a fact from the ×3, ×4 or ×5 table, 3 to 9 times")
+            if gold and sorted((a, b)) == sorted((gold[0], gold[2])): bad(f"{where}: the same fact as the Golden Goal")
+    if len(qp) == 3 and sorted(kinds) != sorted(["+", "−", "×"]): bad("the 3 quick checks must be one addition, one subtraction and one multiplication")
+    g = G.get("guess") or {}
+    gb = next((i for i, p in enumerate(pages) if p.get("guessBack")), 9)
+    for i in qp:
+        if i < gb and isinstance(g.get("answer"), int) and re.search(r"(?<!\d)" + str(g["answer"]) + r"(?!\d)", " ".join(str(pages[i]["quick"].get(k, "")) for k in ("q", "expr", "hint", "fb", "answer"))):
+            bad(f"story page {i + 1} quick check gives away the guess answer before the reveal")
 
 
 def lint_new(G, entry, data, pages):
@@ -162,6 +208,7 @@ def lint(G, scenes, toys, entry, data, nnn, passcode):
         if e.get("n") != G.get("n") and e.get("pw") == G.get("pw"): bad(f"passcode repeats game {e.get('n')}")
         if e.get("n") != G.get("n") and (e.get("title") or "").strip().lower() == (G.get("title") or "").strip().lower(): bad(f"title repeats game {e.get('n')}")
     if G.get("n", 0) >= NEW_FROM: lint_new(G, entry, data, pages)
+    if G.get("n", 0) >= MATH_FROM: lint_math(G, pages)
     return pw
 
 
@@ -197,6 +244,27 @@ def main():
             pg.click("#playerList .track")
         if shots: snap(pg, tag, "00")
         overflow(pg, tag, 0); pg.click("#startBtn")
+        if G.get("sprint"):
+            # warm-up sprint: five facts on the number pad; a wrong answer must not move on
+            if not pg.is_visible(step("w")): bad(f"[{tag}] the warm-up sprint did not open"); return None
+            if not pg.is_disabled("#next-w"): bad(f"[{tag}] sprint: 'To the story' is open before the sprint is run")
+            if shots: snap(pg, tag, "0w-ready")
+            pg.click("#spGo")
+            facts = pg.evaluate("K.sprint.facts.map(f => f.a)")
+            if len(facts) != 5: bad(f"[{tag}] sprint: expected 5 facts, got {len(facts)}")
+            for j, ans in enumerate(facts):
+                if j == 0 and not perfect:
+                    for ch in str(ans + 1): pg.click(f'.sp-key[data-k="{ch}"]')
+                    if pg.evaluate("K.sprint.i") != 0: bad(f"[{tag}] sprint: a wrong answer moved on to the next fact")
+                    if shots: snap(pg, tag, "0w-run")
+                for ch in str(ans):
+                    if perfect: pg.keyboard.press(ch)
+                    else: pg.click(f'.sp-key[data-k="{ch}"]')
+            pg.wait_for_timeout(150)
+            if pg.is_disabled("#next-w"): bad(f"[{tag}] sprint: five right answers did not open the story"); return None
+            if not re.search(r"\d+\.\d seconds", pg.inner_text("#sprint")) or not pg.locator("#sprint .sp-belt .belt").count(): bad(f"[{tag}] sprint: the time and the color are missing")
+            if shots: snap(pg, tag, "0w-done")
+            overflow(pg, tag, "w"); pg.click("#next-w")
         if not pg.is_disabled("#next-1"): bad(f"[{tag}] page 1: Next is open before the guess")
         pg.fill("#guessIn", str(G["guess"]["answer"] + (0 if perfect else 2))); pg.click("#guessBtn")
         if shots: snap(pg, tag, "01")
@@ -301,7 +369,7 @@ def main():
             from urllib.parse import unquote
             if not mail.startswith("mailto:grownup@example.com,other@example.org?subject="): bad(f"[{tag}] the result email is not addressed to the saved grown-ups")
             line = next((l for l in unquote(mail).splitlines() if l.startswith("KICKOFF|")), "")
-            if not re.match(r"^KICKOFF\|LDK-\d{3}\|\d{4}-\d\d-\d\d\|Tester\|goals=\d+\|shots=\d\|firsts=[01]{4,6}\|coach=[0-3]\|golden=[01s]\|riddle=[01]\|late=[01]\|rating=5\|why=story\|streak=\d+\|total=\d+$", line): bad(f"[{tag}] the builder line in the result email is malformed: {line!r}")
+            if not re.match(r"^KICKOFF\|LDK-\d{3}\|\d{4}-\d\d-\d\d\|Tester\|goals=\d+\|shots=\d\|firsts=[01]{4,6}\|coach=[0-3]\|golden=[01s]\|riddle=[01]\|late=[01]\|rating=5\|why=story\|streak=\d+\|total=\d+" + (r"\|sprint=\d+\.\d$" if G.get("sprint") else "$"), line): bad(f"[{tag}] the builder line in the result email is malformed: {line!r}")
             if shots: snap(pg, tag, "14-rated")
         return {"goals": pg.inner_text("#ringTxt"), "pw": pg.inner_text("#vault .pw") if pg.locator("#vault .pw").count() else "", "vault": pg.inner_text("#vaultTitle")}
 

@@ -29,6 +29,7 @@ const S = { pid:null, step:0, guess:null, riddle:{tries:0,done:false,ok:false}, 
   shots:{}, order:[], coach:{graded:false,stars:0,text:'',offTopic:0}, golden:{tries:0,done:false,ok:false}, game:null };
 const EX = (G.shots && G.shots.extra) || [];      // extra-time shots: [{kind:'num'|'tap', ...}], numbered 6, 7
 const NSHOTS = 5 + EX.length, NWORD = ['Five','Six','Seven'][EX.length] || String(NSHOTS);
+const SPRINT = !!G.sprint;                       // a timed warm-up of five times-table facts before the story
 const pageNo = i => i<5 ? i+2 : i+3;             // story page index (0..9) -> page number (2..6, 8..12)
 const halfName = n => n<7 ? 'First half' : 'Second half';
 
@@ -63,7 +64,7 @@ function build(){
   }
 
   /* 0 · locker room */
-  h+='<section class="step hero shown" data-step="0"><div class="eyebrow"><span class="tag">Game '+G.n+'</span><span class="tag">'+esc(pretty)+'</span><span class="tag">About '+(EX.length?12:10)+' minutes</span>'+(LATE?'<span class="tag replay">Replay</span>':'')+'</div>'
+  h+='<section class="step hero shown" data-step="0"><div class="eyebrow"><span class="tag">Game '+G.n+'</span><span class="tag">'+esc(pretty)+'</span><span class="tag">About '+((EX.length?12:10)+(SPRINT?2:0))+' minutes</span>'+(LATE?'<span class="tag replay">Replay</span>':'')+'</div>'
     +'<h1>Lenny\'s Daily Kickoff</h1><p class="lede">Welcome to the locker room of the <b>Futbol Rebels</b>. Who is playing today?</p>'
     +(LATE?'<p class="notice">This is a replay of an older game. Your goals still count, and it counts for the weekend passcode. The daily passcode is only for the day itself.</p>':'')
     +'<div id="playerBox" hidden><div class="tracks" id="playerList"></div><button class="btn ghost small" id="addBtn" onclick="K.showNewPlayer()">Add a new player</button></div>'
@@ -71,6 +72,11 @@ function build(){
     +'<h3 style="margin-top:20px">Design your shirt</h3><div class="kitlab"><div class="kitprev" id="kitPrev"></div><div><div class="swlabel">Shirt color</div><div class="swatches" id="swA"></div><div class="swlabel">Stripe color <span class="swhint" id="swBHint"></span></div><div class="swatches" id="swB"></div></div></div>'
     +'<div class="next" style="margin-bottom:0"><button class="btn" id="joinBtn" onclick="K.createPlayer()">Join the Futbol Rebels</button><span class="hintline" id="joinMsg"></span></div></div>'
     +'<div class="next"><button class="btn" id="startBtn" disabled onclick="K.startGame()">Kick off</button><a class="btn ghost small" href="https://lennyland.games/">&larr; Back to Lennyland</a></div></section>';
+
+  /* w · warm-up sprint (only in games that have GAME.sprint) */
+  if(SPRINT) h+='<section class="step" data-step="w"><div class="ch"><span>Warm-up</span><span class="half">Speed sprint</span></div><h2>Warm-up sprint!</h2>'
+    +'<div class="panel instrument sprint" id="sprint"></div>'
+    +'<div class="next"><button class="btn ghost small" onclick="K.goTo(0)">Back</button><button class="btn" id="next-w" disabled onclick="K.goTo(1)">To the story</button><span class="hintline" id="hint-w">Run the sprint first.</span></div></section>';
 
   /* 1 · kickoff */
   h+='<section class="step" data-step="1">'+head(1,'Kickoff',true)+'<h1>'+esc(G.title)+'</h1><p class="lede story">'+storyHtml(G.lede)+'</p>'
@@ -104,6 +110,7 @@ function build(){
     +'<div class="vault" id="vault"><div class="lock" id="vaultLock" aria-hidden="true">'+ICON.lockShut+'</div><h3 id="vaultTitle">Today\'s secret passcode</h3><div id="vaultBody"></div></div><div class="panel" id="rate" hidden></div>'
     +'<div class="twocol"><div class="panel"><h3>My league</h3><p style="margin:0;font-weight:800" id="leagueLine"></p><div class="xpbar"><i id="leagueBar"></i></div><p class="small" id="leagueNext" style="margin:6px 0 0"></p></div>'
     +'<div class="panel"><h3>My streak</h3><p style="margin:0;font-weight:800" id="streakLine"></p><p class="small" id="streakNext" style="margin:6px 0 0"></p></div></div>'
+    +(SPRINT?'<div class="panel" id="sprintPanel" hidden><h3>My warm-up sprint</h3><p style="margin:0;font-weight:800" id="sprintLine"></p><p class="small" id="sprintBest" style="margin:6px 0 0"></p></div>':'')
     +'<div class="panel"><h3>Badges I won today</h3><div class="badges" id="badges"></div><p class="small" id="badgeNone" style="margin:8px 0 0"></p></div>'
     +'<div class="panel"><h3>My guess and the real number</h3><p id="resGuess" style="margin:0;font-weight:700"></p></div>'
     +'<div class="panel"><h3>3 things to tell at dinner</h3><p style="margin:0;font-weight:700">'+G.dinner.map((d,i)=>(i+1)+'. '+esc(d)).join('<br>')+'</p></div>'
@@ -133,7 +140,8 @@ function goTo(n){
   document.querySelectorAll('.step.shown').forEach(s=>s.classList.remove('shown'));
   S.step = n; sec.classList.add('shown'); paintProgress();
   try{ window.scrollTo(0,0); }catch(e){}
-  $('fab').hidden = n===0;
+  $('fab').hidden = n===0 || n==='w';
+  if(n==='w') sprintOpen(); else sprintStop();
   const i = n>=2&&n<=6 ? n-2 : n>=8&&n<=12 ? n-3 : -1, pg = i>=0 ? G.pages[i] : null;
   if(pg && pg.toy && TOYS[pg.toy] && !S.toyInit[n]){ S.toyInit[n]=true; try{ TOYS[pg.toy].init($('toy-'+n), { done:()=>{ S.toyDone[n]=true; gate(n); }, fmt, esc }); }catch(e){ S.toyDone[n]=true; gate(n); } }
   if(pg && pg.guessBack) showGuessBack();
@@ -187,7 +195,99 @@ function paintWho(){
   const p=P(); if(!p){ $('who').textContent='Game '+G.n; return; }
   $('who').innerHTML='<span class="kit">'+shirt(p.kit,30)+'</span><b>'+esc(p.name)+'</b><span class="statpill" title="Total goals">'+ICON.ball+'<span class="num">'+p.goals+'</span></span>';
 }
-function startGame(){ if(!S.pid) return; goTo(1); }
+function startGame(){ if(!S.pid) return; goTo(SPRINT?'w':1); }
+
+/* ---------- warm-up sprint: five times-table facts against the clock ----------
+   The clock counts up and never runs out. A miss only costs time. The time gets a color, like a belt.
+   The five facts come from the game number, so every player gets the same five on the same day.
+   Only a player's first run of a game can set a record; later runs are for fun. */
+const BELTS = [['Black',20],['Pink',25],['Blue',32],['Yellow',40],['Orange',50],['Red',Infinity]];
+const beltFor = t => BELTS.find(b=>t<b[1])[0];
+const secs = t => t.toFixed(1);
+const SP = { facts:[], i:0, typed:'', t0:0, tick:null, running:false, counts:false, time:null, misses:0 };
+function sprintFacts(){
+  const hard = (G.sprint&&G.sprint.level)===2;
+  let s = (Math.imul(G.n, 2654435761) + (hard?97:0)) >>> 0;
+  const rnd = () => { s=(s+0x6D2B79F5)>>>0; let t=s; t=Math.imul(t^(t>>>15), t|1); t^=t+Math.imul(t^(t>>>7), t|61); return ((t^(t>>>14))>>>0)/4294967296; };
+  const ri = (a,b) => a+Math.floor(rnd()*(b-a+1)), out=[], seen={};
+  const put = (key,q,a) => { if(seen[key]) return; seen[key]=1; out.push({q,a}); };
+  /* five different times-table facts: x3, x4 and x5 (3 to 9 times), at most one easy x2; level 2 adds x6 up to 6 x 6 */
+  let twos=0, sixes=0, guard=0;
+  while(out.length<5 && guard++<400){
+    const a = ri(hard?3:2, hard?6:5), b = a===6 ? ri(3,6) : ri(a===2?6:3, 9);
+    if(a===b && rnd()<.7) continue;
+    if(a===2 && twos>=1) continue; if(a===6 && sixes>=2) continue;
+    const n=out.length; put('m'+Math.min(a,b)+'x'+Math.max(a,b), rnd()<.5 ? a+' × '+b : b+' × '+a, a*b);
+    if(out.length>n){ if(a===2) twos++; if(a===6) sixes++; }
+  }
+  for(let i=out.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [out[i],out[j]]=[out[j],out[i]]; }
+  return out;
+}
+function sprintRec(){ const p=P(); return p.sprint || (p.sprint={ best:null, bestCode:'', runs:{} }); }
+function sprintOfficial(){ const p=P(), r=p&&p.sprint&&p.sprint.runs[G.code]; return r && r.t!=null ? r.t : null; }
+function beltChip(name, on){ return '<span class="belt belt-'+name+(on?' on':'')+'">'+name+'</span>'; }
+function ladder(cur){
+  return '<div class="sp-ladder">'+BELTS.slice().reverse().map(b=>'<span class="rung'+(b[0]===cur?' cur':'')+'">'+beltChip(b[0], b[0]===cur)+'<small>'+(b[1]===Infinity?'all 5 right':'under '+b[1]+' s')+'</small></span>').join('')+'</div>';
+}
+function sprintStop(){ if(SP.tick){ clearInterval(SP.tick); SP.tick=null; } if(SP.running){ SP.running=false; SP.time=null; } }
+function sprintOpen(){
+  if(SP.running) return;
+  const rec=sprintRec(), off=sprintOfficial(), box=$('sprint');
+  let h='<p class="sp-big">Five times-table facts. Get all five right, as fast as you can!</p><p class="cap">A miss only costs time. The clock never runs out.</p>';
+  if(SP.time!=null) h=sprintResultHtml();
+  else if(off!=null) h+='<p class="sp-rec">Your sprint for this game: <span class="num">'+secs(off)+'</span> seconds. '+beltChip(beltFor(off),true)+'</p>';
+  h+=ladder(SP.time!=null?beltFor(SP.time):off!=null?beltFor(off):null);
+  if(rec.best!=null && SP.time==null) h+='<p class="sp-rec">Your record: <span class="num">'+secs(rec.best)+'</span> seconds. Can you beat it?</p>';
+  h+='<div class="controls"><button class="btn'+(SP.time!=null||off!=null?' ghost small':'')+'" id="spGo" onclick="K.sprintGo()">'+(SP.time!=null||off!=null?'Run again, just for fun':'Ready, set, GO!')+'</button></div>';
+  box.innerHTML=h;
+  const ok = SP.time!=null || off!=null; $('next-w').disabled=!ok; $('hint-w').hidden=ok;
+}
+function sprintGo(){
+  const rec=sprintRec();
+  SP.facts=sprintFacts(); SP.i=0; SP.typed=''; SP.misses=0; SP.time=null; SP.running=true;
+  SP.counts = !rec.runs[G.code]; if(SP.counts){ rec.runs[G.code]={ t:null }; L.save(); }
+  $('sprint').innerHTML='<div class="sp-top"><span class="sp-dots" id="spDots"></span><span class="sp-clock"><span class="num" id="spClock">0.0</span> s</span></div>'
+    +'<div class="sp-fact" id="spFact"><span class="math" id="spQ"></span><span class="sp-ans" id="spAns"></span></div>'
+    +'<div class="sp-pad">'+['1','2','3','4','5','6','7','8','9','b','0'].map(k=>'<button class="sp-key'+(k==='b'?' del':'')+'" data-k="'+k+'" aria-label="'+(k==='b'?'Erase':k)+'" onclick="K.sprintKey(\''+k+'\')">'+(k==='b'?'&#9003;':k)+'</button>').join('')+'</div>';
+  $('next-w').disabled=true; $('hint-w').hidden=true;
+  sprintPaint();
+  SP.t0=performance.now(); SP.tick=setInterval(()=>{ const c=$('spClock'); if(c) c.textContent=secs((performance.now()-SP.t0)/1000); },100);
+}
+function sprintPaint(){
+  const f=SP.facts[SP.i];
+  $('spDots').innerHTML=SP.facts.map((x,j)=>'<i class="'+(j<SP.i?'done':j===SP.i?'cur':'')+'"></i>').join('');
+  $('spQ').textContent=f.q+' ='; $('spAns').textContent=SP.typed||'?'; $('spAns').classList.toggle('empty',!SP.typed);
+}
+function sprintKey(k){
+  if(!SP.running) return;
+  const want=String(SP.facts[SP.i].a);
+  if(k==='b'){ SP.typed=SP.typed.slice(0,-1); sprintPaint(); return; }
+  if(!/^[0-9]$/.test(k)) return;
+  SP.typed+=k;
+  if(SP.typed.length<want.length){ sprintPaint(); return; }
+  if(SP.typed===want){ SP.typed=''; SP.i++; if(SP.i>=SP.facts.length){ sprintFinish(); return; } sprintPaint(); return; }
+  SP.misses++; SP.typed=''; sprintPaint();
+  const el=$('spFact'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+}
+function sprintResultHtml(){
+  const rec=sprintRec(), t=SP.time, belt=beltFor(t);
+  let line;
+  if(!SP.counts) line='That run was just for fun. Only your first run of a game can set a record.';
+  else if(SP.newBest) line = SP.oldBest==null ? 'That is your first record. Try to beat it next time!' : 'NEW RECORD! Your old best was <span class="num">'+secs(SP.oldBest)+'</span> seconds.';
+  else line='Your record: <span class="num">'+secs(rec.best)+'</span> seconds.'+(t-rec.best<=3?' So close!':'');
+  return '<div class="sp-done"><p class="sp-big">All 5 right!</p><p class="sp-time"><span class="num">'+secs(t)+'</span> seconds</p><p class="sp-belt">'+beltChip(belt,true)+'</p><p class="sp-rec">'+line+'</p></div>';
+}
+function sprintFinish(){
+  const t=Math.max(0.1, Math.round((performance.now()-SP.t0)/100)/10), rec=sprintRec();
+  clearInterval(SP.tick); SP.tick=null; SP.running=false; SP.time=t; SP.newBest=false; SP.oldBest=rec.best;
+  if(SP.counts){ rec.runs[G.code]={ t, misses:SP.misses }; if(rec.best==null || t<rec.best){ rec.best=t; rec.bestCode=G.code; SP.newBest=true; } L.save(); }
+  sprintOpen();
+}
+function paintSprintResult(){
+  if(!SPRINT) return; const off=sprintOfficial(), rec=sprintRec(); $('sprintPanel').hidden = off==null; if(off==null) return;
+  $('sprintLine').innerHTML='<span class="num">'+secs(off)+'</span> seconds for all 5 '+beltChip(beltFor(off),true);
+  $('sprintBest').innerHTML = rec.bestCode===G.code ? 'That is your record!' : 'Your record: <span class="num">'+secs(rec.best)+'</span> seconds.';
+}
 
 /* ---------- page 1: the guess ---------- */
 function lockGuess(){
@@ -438,7 +538,7 @@ function finish(){
   $('badges').innerHTML = game.badges.map(b=>'<span class="badge new"><span class="dot">'+b[0]+'</span>'+b[1]+'</span>').join('');
   $('badgeNone').textContent = game.badges.length ? '' : (game.complete ? 'None this time. Badges go to players with no misses, a three-star coach talk, a Golden Goal, or a streak.' : 'Finish the shootout to win badges.');
   $('resGuess').innerHTML = guessLine() || 'No guess this time.';
-  renderRate(); paintGrownups();
+  renderRate(); paintGrownups(); paintSprintResult();
 }
 /* ---------- rate the game: 5 stars, then one follow-up question. Saved with the player's result. ---------- */
 const RATE = {
@@ -466,12 +566,12 @@ function rateWhy(id){ const rec=P().history[G.code]; if(!rec||!rec.rating) retur
 
 function summaryText(){
   const p=P(), g=S.game||{};
-  return 'Lenny\'s Daily Kickoff #'+G.n+' · '+G.title+'\n'+p.name+': '+(g.today||0)+' goals (shots '+(g.shotGoals||0)+' of '+NSHOTS+(g.golden?', Golden Goal scored':'')+')'+(g.complete?(g.late?' · replay finished':' · finished'):' · not finished yet')+'\nTotal: '+p.goals+' goals · '+leagueFor(p.goals).name+' · streak '+p.streak+(g.badges&&g.badges.length?'\nBadges: '+g.badges.map(b=>b[1]).join(', '):'')+(S.coach.text?'\nMy coach talk: '+S.coach.text:'')+(function(){ const r=(p.history[G.code]||{}).rating; if(!r||!r.stars) return ''; const o=RATE[r.stars>=4?'liked':'better'].find(x=>x[0]===r.why); return '\nMy rating: '+r.stars+' of 5'+(o?' ('+o[1]+')':''); })();
+  return 'Lenny\'s Daily Kickoff #'+G.n+' · '+G.title+'\n'+p.name+': '+(g.today||0)+' goals (shots '+(g.shotGoals||0)+' of '+NSHOTS+(g.golden?', Golden Goal scored':'')+')'+(g.complete?(g.late?' · replay finished':' · finished'):' · not finished yet')+'\nTotal: '+p.goals+' goals · '+leagueFor(p.goals).name+' · streak '+p.streak+(g.badges&&g.badges.length?'\nBadges: '+g.badges.map(b=>b[1]).join(', '):'')+(SPRINT&&sprintOfficial()!=null?'\nWarm-up sprint: '+secs(sprintOfficial())+' seconds ('+beltFor(sprintOfficial())+')':'')+(S.coach.text?'\nMy coach talk: '+S.coach.text:'')+(function(){ const r=(p.history[G.code]||{}).rating; if(!r||!r.stars) return ''; const o=RATE[r.stars>=4?'liked':'better'].find(x=>x[0]===r.why); return '\nMy rating: '+r.stars+' of 5'+(o?' ('+o[1]+')':''); })();
 }
 /* ---------- send the result to the player's grown-ups by email (the kit's "send to Dad", with addresses kept on the device) ---------- */
 function machineLine(){
   const p=P(), g=p.history[G.code]||{}, d=g.detail||{}, r=g.rating||{};
-  return ['KICKOFF', G.code, G.date, p.name.replace(/[|\n]/g,' '), 'goals='+(g.today||0), 'shots='+(g.shotGoals||0), 'firsts='+(d.firsts||''), 'coach='+(g.stars||0), 'golden='+(d.golden||''), 'riddle='+(d.riddle==null?'':d.riddle), 'late='+(g.late?1:0), 'rating='+(r.stars||''), 'why='+(r.why||''), 'streak='+p.streak, 'total='+p.goals].join('|');
+  return ['KICKOFF', G.code, G.date, p.name.replace(/[|\n]/g,' '), 'goals='+(g.today||0), 'shots='+(g.shotGoals||0), 'firsts='+(d.firsts||''), 'coach='+(g.stars||0), 'golden='+(d.golden||''), 'riddle='+(d.riddle==null?'':d.riddle), 'late='+(g.late?1:0), 'rating='+(r.stars||''), 'why='+(r.why||''), 'streak='+p.streak, 'total='+p.goals].concat(SPRINT?['sprint='+(sprintOfficial()!=null?secs(sprintOfficial()):'')]:[]).join('|');
 }
 function mailtoUrl(){
   const p=P();
@@ -556,12 +656,13 @@ async function sendChat(){
 }
 
 /* ---------- start ---------- */
-window.K = { checkExtra, sendResult, saveGrownups, editGrownups, mailtoUrl, rate, rateWhy, next, back, goTo, lockGuess, checkRiddle, checkQuick, checkOrder, resetOrder, checkMath, checkGolden, gradeCoach, rubricChange, finish, copyResults,
+window.K = { sprintGo, sprintKey, sprint:SP, checkExtra, sendResult, saveGrownups, editGrownups, mailtoUrl, rate, rateWhy, next, back, goTo, lockGuess, checkRiddle, checkQuick, checkOrder, resetOrder, checkMath, checkGolden, gradeCoach, rubricChange, finish, copyResults,
   showNewPlayer, createPlayer, pickPlayer, setKitColor, startGame, openChat, closeChat, sendChat, askChip, state:S };
 if(build()){
   const prog=$('progress'); for(let i=0;i<PAGES;i++){ prog.appendChild(document.createElement('span')); }
   document.addEventListener('click', e=>{ const w=e.target.closest('.word'); if(!w) return; const box=w.closest('.step').querySelector('.defbox'); if(!box) return; box.innerHTML='<b>'+esc(w.textContent)+':</b> '+esc(w.dataset.def); box.classList.add('show'); });
   document.addEventListener('keydown', e=>{ if(e.key!=='Enter') return; const t=e.target; if(t&&t.dataset&&t.dataset.enter){ e.preventDefault(); const b=$(t.dataset.enter); if(b&&!b.disabled) b.click(); } });
+  document.addEventListener('keydown', e=>{ if(!SP.running || e.metaKey || e.ctrlKey || e.altKey) return; if(/^[0-9]$/.test(e.key)){ e.preventDefault(); sprintKey(e.key); } else if(e.key==='Backspace'){ e.preventDefault(); sprintKey('b'); } });
   $('pName').addEventListener('input', ()=>{ $('joinMsg').textContent=''; });
   $('chatIn').addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendChat(); } });
   /* hide the helper button while a field is being typed in, so it never covers a button (from the kit) */
