@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #14 · The Lamp With One Night of Oil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 14: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 14, code: 'LDK-014', date: '2026-12-04', week: '2026-W49',
+  title: 'The Lamp With One Night of Oil',
+  theme: 'Jewish traditions next to other traditions',
+  pw: 'c2tjaVcgeWxiYm9XIGduaWxnZ2lHIHJ1b0YteXRyb0Y=',
+  sprint: { level: 1 },
+  lede: 'Hanukkah is here! It is a Jewish holiday of lights. It starts with a very old story about a lamp, a tiny jar of oil and a BIG problem.',
+  guess: { q: 'Hanukkah lasts 8 nights, and families light candles on every one. How many candles do you think one family needs for the whole holiday?', answer: 44, close: 7 },
+  pages: [
+    { scene: 'jar',    text: 'About 2,200 years ago, people wanted to light the lamp in their {temple|A special building where people come to pray.}. But they found only ONE little jar of oil. That was enough for one night!' },
+    { scene: 'eight',  text: 'Making new oil from olives would take eight days. Uh-oh! But the story says a wonder happened. The little jar kept the lamp burning for all EIGHT nights.' },
+    { scene: 'helper', text: 'That is why Hanukkah lasts eight nights. Families light a {menorah|A candle holder for Hanukkah. It has nine spots for candles.}. It has eight candles in a row, plus one helper candle, the shamash (say: shah-MAHSH). The helper lights all the others.',
+      quick: { q: 'One menorah has 9 spots for candles. How many spots do 3 menorahs have?', expr: '3 × 9 =', answer: 27,
+               hint: 'Count by 3s, nine times: 3, 6, 9...', fb: '[[3 × 9 = 27]] spots. That is a lot of little flames!' } },
+    { toy: 'nights',   text: 'Night one: one candle and the helper. Night two: two candles and the helper. One more candle every night! Your turn: light all eight nights.' },
+    { scene: 'wick',   text: 'But wait. How does a little candle keep burning? The string in the middle is called the {wick|The string in the middle of a candle or an oil lamp.}. A string all alone burns up in seconds. So what is the trick?' },
+    { toy: 'flame',    text: 'The trick is the wax! The flame melts it. The wick sips the melted wax up, like a paper towel sips water. The heat turns it into a {gas|Stuff that floats like air. Steam is water that turned into a gas.}, and the gas burns. Your turn: test it!' },
+    { scene: 'box',    text: 'So how many candles in all? Eight nights use 36 candles in the row. Add a new helper every night. That is 8 more. So one box holds **44** candles!', guessBack: true,
+      quick: { q: 'A box has 44 candles. A family has burned 15 of them. How many candles are left in the box?', expr: '44 − 15 =', answer: 29,
+               hint: 'Start with the ones. You cannot take 5 from 4, so trade one ten for ten ones first.', fb: '[[44 − 15 = 29]] candles are left for the other nights.' } },
+    { toy: 'lights',   text: 'Other holidays glow, too! At Diwali, a holiday that began in India, families set out rows of little clay oil lamps called {diyas|Say: DEE-yahs. Small clay lamps that burn oil with a wick.}. Your turn: light the lamps, five at a time.' },
+    { scene: 'kinara', text: 'At Kwanzaa, a holiday that honors African American families and their roots, a {kinara|Say: kee-NAH-rah. The candle holder for the seven Kwanzaa candles.} holds seven candles: one black, three red and three green. People everywhere light up dark nights!' },
+    { scene: 'plaza',  text: '**Spot it in Brooklyn!** A giant menorah stands at Grand Army Plaza, by Prospect Park. It is 32 feet tall, about as tall as a three-floor house! People ride up in a lift to light it.',
+      bonus: 'Bonus fact: The name Diwali means "row of lights".',
+      quick: { q: 'The giant menorah is 32 feet tall. Imagine a lift that can reach 29 feet higher. How high can the lift reach?', expr: '32 + 29 =', answer: 61,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[32 + 29 = 61]] feet. Hold on tight up there!' } }
+  ],
+  riddle: { q: 'I am small and I grow on a tree. Squeeze me hard, and I give you oil for a lamp. What am I?', accept: ['olive', 'oliv', 'olliv', 'olave', 'ollive', 'olife'], answer: 'an olive',
+            hint: 'Think of the story. What grows on a tree and gets pressed?', explain: 'An olive! Olives grow on trees. People press them to squeeze out olive oil, and long ago that oil lit lamps.' },
+  shots: {
+    1: { q: 'Why does Hanukkah last eight nights?',
+         opts: ['Because it took eight nights to find the little jar', 'Because a box holds eight candles', 'Because the story says one night of oil burned for eight nights', 'Because olives can only count to eight'], a: 2,
+         hint: 'Think of the little jar. How long should it have lasted? How long did it last in the story?', fb: 'The jar had oil for one night. The story says the lamp burned for eight nights, until new oil was ready.' },
+    2: { q: 'How does a candle keep its flame going?',
+         opts: ['The wick sips up melted wax, the heat turns the wax into gas, and the gas burns', 'The wick is a special string that burns very slowly', 'The hard wax catches fire and burns from the outside in', 'Tiny sparks sleep inside the string'], a: 0,
+         hint: 'Think of the paper towel that sips water. What does the wick sip?', fb: 'The flame melts the wax, the wick sips it up, and the heat turns it into gas. The gas is what burns.' },
+    order: { q: 'How did the story of the lights go? Tap the cards in order, from first to last.',
+             cards: ['People find only one little jar of oil.', 'The story says the lamp burns for eight nights.', 'Today, families light one candle and the helper on night one.', 'They add one more candle every night.', 'On night eight, all nine candles glow.'],
+             hint: 'Start with the problem: the tiny jar. The fullest menorah comes last.', fb: 'First the one little jar, then the eight nights. Today families start with one candle and add one each night, until all nine glow.' },
+    math: { q: 'A shop has 7 boxes of Hanukkah candles. That is 308 candles. Then one more box of 44 candles comes in. How many candles does the shop have now?',
+            stack: ['308', '+ 44'], answer: 352,
+            hint: 'Start with the ones. If they make ten or more, one ten moves over to the tens.',
+            fb: '[[308 + 44 = 352]] candles. That is 8 full boxes.' },
+    coach: { q: 'You are the coach! Tell your team: Why does a candle need BOTH wax and a wick? What does each one do?', starter: 'The wax is the...',
+             ideas: ['the wax is the fuel: the flame melts it, the heat turns it into gas, and the gas is what burns', 'the wick carries the melted wax up to the flame, like a paper towel sips water; a string alone burns up fast, and wax alone has no way to climb to the flame'],
+             rubric: ['I said the wax is what burns (it melts and turns into gas).', 'I said the wick sips or carries the melted wax up to the flame.', 'I said what goes wrong with only one of them.'],
+             model: 'The wax is the food for the flame. It melts, turns into gas and burns. The wick sips the melted wax up to the flame. A string alone burns up fast, and wax alone cannot climb up to the flame.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! One school has 6 boxes of candles. That is 264 candles. Another school has 4 boxes. That is 176 candles. How many candles is that in all?', stack: ['264', '+ 176'], answer: 440,
+        hint: 'Start with the ones: [[4 + 6 = 10]]. Write the 0 and carry 1 ten.', fb: '[[264 + 176 = 440]] candles. That is 10 boxes. You carried two times!' },
+      { kind: 'tap', q: 'Brain teaser! Night 1 has 2 flames. Night 2 has 3 flames. Night 3 has 4 flames. How many flames glow on night 6?', opts: ['6 flames', '7 flames', '8 flames', '12 flames'], a: 1,
+        hint: 'Look at how the flames grow from night to night. Do not forget the helper!', fb: '7 flames! Night 6 has six candles in the row, plus the helper.' }
+    ],
+    golden: { q: 'It is the last night. Every menorah has 9 flames: eight candles and the helper. 4 families on the block each light one menorah. How many flames is that?', expr: '4 × 9 =', answer: 36,
+              hint: 'Count by 4s, nine times: 4, 8, 12...', fb: '[[4 × 9 = 36]] flames, glowing in four windows.' }
+  },
+  lesson: 'Today\'s story, "The Lamp With One Night of Oil": Hanukkah is a Jewish holiday of lights. Its story is about 2,200 years old. People wanted to light the lamp in their temple but found only one little jar of oil, enough for one night. Making new oil from olives would take eight days. The story says a wonder happened and the lamp burned for eight nights. That is why Hanukkah lasts eight nights. Families light a menorah with eight candles in a row and one helper candle, the shamash, which lights the others. They add one candle each night. Eight nights use 36 candles plus 8 helpers, so a box holds 44 candles. A candle works like this: the flame melts the wax, the wick sips the melted wax up, the heat turns it into gas, and the gas burns. A string alone burns up fast. At Diwali, which began in India, families light rows of clay oil lamps called diyas. At Kwanzaa, a kinara holds seven candles: one black, three red, three green. A giant menorah, 32 feet tall, stands at Grand Army Plaza in Brooklyn, and people ride up in a lift to light it.',
+  chips: ['Why does Hanukkah last eight nights?', 'What does the helper candle do?', 'How does a candle burn?', 'What are diyas?'],
+  helperQA: [
+    { q: 'What does the helper candle do?', a: 'The helper candle is called the shamash. It is lit first, and then it lights all the other candles.' },
+    { q: 'How does a candle burn?', a: 'The flame melts the wax and the wick sips it up. The heat turns the wax into gas, and the gas burns.' }
+  ],
+  dinner: [
+    'One family needs 44 candles for the eight nights of Hanukkah: 36 for the row and 8 helpers.',
+    'In a candle, the wax is what burns. The wick sips the melted wax up to the flame.',
+    'The giant menorah at Grand Army Plaza in Brooklyn is 32 feet tall, and people ride up in a lift to light it.'
+  ],
+  notes: [
+    'Exact: Hanukkah 2026 begins at sundown on Friday, December 4, and ends at sundown on Saturday, December 12 (My Jewish Learning, Chabad.org). The oil story comes from the Talmud: one jar of oil, enough for one day, burned for eight. Britannica dates the rededication of the Temple to 164 BCE, so "about 2,200 years ago". A Hanukkah menorah (also called a hanukkiah) has nine branches; one candle is added each night, and the shamash ("helper") lights the others. My Jewish Learning and Reader\'s Digest both give 44 candles for the holiday (1 + 2 + ... + 8 = 36, plus 8 helpers); some boxes add a spare. Candle science (National Candle Association, HowStuffWorks): the flame melts the wax, the liquid wax is drawn up the wick by capillary action, the heat turns it into a hot gas, and the wax vapor is what burns. Diwali lasts five days; its name comes from the Sanskrit for "row of lights", and diyas are small clay lamps filled with oil (Britannica). Kwanzaa runs from December 26 to January 1, was created in 1966, and its kinara holds one black, three red and three green candles (National Geographic Kids, Britannica). The Brooklyn menorah at Grand Army Plaza is 32 feet tall and is lit from a lift (Brooklyn Eagle, Brownstoner).',
+    'Where sources differ or the story is careful: (1) The story is told as a story ("the story says"), not as history or science. (2) "Making new oil would take eight days" is one traditional explanation for the eight days; there are others. (3) Some sources date the event to 165 BCE. (4) The Brooklyn menorah has stood each Hanukkah since 1984 or 1985, depending on the source, so the game gives no year. A menorah on Fifth Avenue in Manhattan is about the same height, and both have been called the world\'s largest. (5) The shamash usually sits higher, lower or off to the side; the pictures show it higher, in the middle. Some families use oil and wicks in place of candles, and customs for lighting differ a little. (6) "About as tall as a three-floor house" is a rough comparison at about 10 feet a floor. (7) Diwali is celebrated by Hindus, Jains, Sikhs and some Buddhists, in India and around the world; the story says only that it began in India. In 2026 its main day was November 8.',
+    'Simplified or left out for children: the full Hanukkah story includes a war and the retaking of the Temple; the game leaves the fighting out and tells only the part about the lamp and the oil. The Temple lamp of the story had seven branches; the picture shows one plain oil lamp. Capillary action is told as "the wick sips the melted wax up, like a paper towel sips water". "A string alone burns up in seconds" is true of a thin cotton string; a real wick with no wax burns away quickly too. The meanings of each holiday (the seven principles of Kwanzaa, the stories of Diwali) are not covered; the game compares only the lights.',
+    'Toys and made-up situations: the candle test shows three cases as simple pictures: string only (burns away fast), a lump of wax with no wick (it melts where the match touches but does not keep a flame) and a wick in wax (a steady flame). Do not try this at home without a grown-up. The night toy puts new candles in from the right, which is the common custom. The Diwali toy lights 25 lamps to count by 5s; real homes use any number. The shop with 7 boxes, the schools with 6 and 4 boxes, the family that burned 15 candles, the 3 menorahs and the 4 families are made up; the totals follow from 44 candles a box. The lift that reaches 29 feet higher is made up too. The pictures use plain stand-in people, not likenesses.'
+  ],
+  sources: [
+    { t: 'My Jewish Learning: Hanukkah 2026, and how many candles are needed for Hanukkah', u: 'https://www.myjewishlearning.com/article/how-many-candles-are-needed-for-hanukkah/' },
+    { t: 'Britannica: Hanukkah (summary)', u: 'https://www.britannica.com/summary/Hanukkah' },
+    { t: 'National Candle Association: Candle science', u: 'https://www.candles.org/candle-science' },
+    { t: 'Britannica: Diwali', u: 'https://www.britannica.com/topic/Diwali-Hindu-festival' },
+    { t: 'National Geographic Kids: Kwanzaa', u: 'https://kids.nationalgeographic.com/celebrations/article/kwanzaa' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', PAPER = '#FFF8E7', CLAY = '#C9783F', STONE = '#E4D6BC', WAX = '#F6EBD0', PURPLE = '#7B2CBF', OIL = '#E6C229', WHITE = '#FFFFFF', DARK = '#2E3350';
+  const COLORS = [BLUE, RED, GREEN, PURPLE, '#F28C28', '#3FA7D6', '#D9468B', GOLD];
+  function line(x1, y1, x2, y2, w, color){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function big(x, y, k, color, up, q){ return '<g transform="translate('+x+' '+y+') scale('+k+')">'+A.person(0, 0, color, up, q)+'</g>'; }
+  /* a flame with its bottom tip at (x, y); k = size */
+  function flame(x, y, k){
+    return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><path d="M0 0q-12 -10 0 -30q12 20 0 30z" fill="#F28C28" stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"/><path d="M0 -3q-5 -5 0 -15q5 10 0 15z" fill="#FFE27A"/></g>';
+  }
+  /* a candle standing on y; h = height, w = width */
+  function candle(x, y, h, color, lit, w){
+    w = w || 14;
+    return '<rect x="'+(x-w/2)+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" rx="3" fill="'+color+'" stroke="'+INK+'" stroke-width="2"/>' + line(x, y-h, x, y-h-7, 2.5, INK) + (lit ? flame(x, y-h-6, w/14) : '');
+  }
+  /* a Hanukkah menorah. n = candles in the row (they fill from the right); o.helper = helper candle shown; o.lit = flames on */
+  function menorah(cx, n, o){
+    o = o || {};
+    const bar = 214, sp = 50;
+    let s = '<rect x="'+(cx-70)+'" y="262" width="140" height="14" rx="6" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/><rect x="'+(cx-9)+'" y="'+(bar-24)+'" width="18" height="74" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/><rect x="'+(cx-218)+'" y="'+bar+'" width="436" height="14" rx="7" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/>';
+    for(let i=0;i<9;i++){
+      const x = cx + (i-4)*sp, top = i===4 ? bar-26 : bar;
+      s += '<rect x="'+(x-11)+'" y="'+(top-10)+'" width="22" height="12" rx="3" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    }
+    if(o.helper !== false) s += candle(cx, bar-36, 62, WHITE, o.lit !== false);
+    let k = 0;
+    for(let i=8;i>=0;i--){
+      if(i===4) continue;
+      if(k < n) s += candle(cx + (i-4)*sp, bar-10, 62, COLORS[k % 8], o.lit !== false && !o.rowDark);
+      k++;
+    }
+    return s;
+  }
+  /* a small clay oil lamp (diya) sitting on y */
+  function diya(x, y, lit, k){
+    k = k || 1;
+    return '<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M-20 -12h40q0 12 -20 12t-20 -12z" fill="'+CLAY+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="0" cy="-12" rx="20" ry="5" fill="'+OIL+'" stroke="'+INK+'" stroke-width="2"/>'+(lit ? flame(14, -13, 0.8) : line(14, -13, 14, -19, 2.5, INK))+'</g>';
+  }
+  /* a little oil jar standing on y */
+  function jar(x, y, k){
+    return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><path d="M-10 -52h20v10q16 8 16 26q0 16 -26 16t-26 -16q0 -18 16 -26z" fill="'+CLAY+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><rect x="-13" y="-58" width="26" height="8" rx="3" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M-20 -18q20 8 40 0" fill="none" stroke="'+OIL+'" stroke-width="4" stroke-linecap="round"/></g>';
+  }
+  /* the oil lamp of the story: a stand with a bowl; lit = flame on */
+  function standLamp(x, y, lit){
+    return '<rect x="'+(x-40)+'" y="'+(y-12)+'" width="80" height="12" rx="5" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/><rect x="'+(x-8)+'" y="'+(y-120)+'" width="16" height="110" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/><path d="M'+(x-44)+' '+(y-140)+'h88q0 26 -44 26t-44 -26z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><ellipse cx="'+x+'" cy="'+(y-140)+'" rx="44" ry="8" fill="'+OIL+'" stroke="'+INK+'" stroke-width="2.5"/>' + (lit ? flame(x, y-142, 2) : line(x, y-142, x, y-154, 3, INK));
+  }
+  function room(){ return '<rect width="640" height="300" fill="'+STONE+'"/><rect y="246" width="640" height="54" fill="#B9A27C"/><rect x="30" y="20" width="34" height="226" fill="#F2E8D2" stroke="'+INK+'" stroke-width="3"/><rect x="576" y="20" width="34" height="226" fill="#F2E8D2" stroke="'+INK+'" stroke-width="3"/>'; }
+
+  /* toy 2 pictures: what happens with string only, wax only, or both */
+  function testPic(m){
+    let s = '<rect width="640" height="300" fill="'+PAPER+'"/><rect y="240" width="640" height="60" fill="#D9C7A8"/>';
+    if(!m) return s + line(250, 236, 250, 150, 5, INK) + '<rect x="330" y="186" width="70" height="54" rx="8" fill="'+WAX+'" stroke="'+INK+'" stroke-width="3"/>' + A.tag(190, 110, 120, 'a string') + A.tag(310, 146, 140, 'a lump of wax') + A.tag(200, 20, 240, 'What will burn best?');
+    if(m==='string') return s + line(320, 236, 320, 214, 5, INK) + '<path d="M300 236q20 -10 40 0" fill="none" stroke="#6B7280" stroke-width="4" stroke-linecap="round"/><circle cx="330" cy="170" r="12" fill="#C9CED8"/><circle cx="312" cy="140" r="16" fill="#C9CED8"/><circle cx="334" cy="104" r="20" fill="#C9CED8"/>' + A.tag(200, 20, 240, 'String only') + A.tag(220, 256, 200, 'Poof! Gone in seconds');
+    if(m==='wax') return s + '<path d="M270 240v-40q0 -14 14 -14h30q14 4 30 0h12q14 0 14 14v40z" fill="'+WAX+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><ellipse cx="322" cy="190" rx="20" ry="6" fill="#EAD9A8" stroke="'+INK+'" stroke-width="2"/>' + A.tag(200, 20, 240, 'Wax only') + A.tag(350, 130, 150, 'a little puddle') + line(390, 158, 340, 186, 3, INK) + A.tag(230, 256, 180, 'No flame stays on');
+    return s + '<rect x="285" y="120" width="70" height="120" rx="8" fill="'+WAX+'" stroke="'+INK+'" stroke-width="3"/><ellipse cx="320" cy="122" rx="30" ry="7" fill="#EAD9A8" stroke="'+INK+'" stroke-width="2"/>' + line(320, 236, 320, 104, 4, '#6B7280') + line(320, 120, 320, 104, 5, INK) + flame(320, 106, 2)
+      + '<path d="M300 200v-60m-8 10l8 -10l8 10" fill="none" stroke="'+BLUE+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+      + A.tag(200, 14, 240, 'String in wax') + A.tag(60, 150, 210, 'melted wax climbs up') + A.tag(390, 60, 190, 'the gas burns') + A.tag(220, 256, 200, 'A steady flame!');
+  }
+  /* toy 3 picture: 25 diyas on five steps; n = lamps lit */
+  function diwaliPic(n){
+    let s = A.nightSky();
+    for(let r=0;r<5;r++){
+      const y = 96 + r*44;
+      s += '<rect x="'+(150 - r*20)+'" y="'+y+'" width="'+(340 + r*40)+'" height="44" fill="#8A4B2A" stroke="'+INK+'" stroke-width="2.5"/>';
+      for(let c=0;c<5;c++) s += diya(210 + c*55, y + 2, (r*5 + c) < n, 0.85);
+    }
+    return s + A.tag(20, 14, 150, n + ' lamps lit');
+  }
+
+  window.SCENES = {
+    jar(){
+      let s = room() + standLamp(430, 246, false) + jar(240, 246, 1.3) + big(130, 250, 2.2, BLUE, false, true);
+      return A.frame(s + A.tag(200, 110, 150, 'Only ONE jar!') + A.tag(360, 40, 150, 'The lamp is out') + A.tag(170, 262, 170, 'Oil for one night'));
+    },
+    eight(){
+      let s = room() + standLamp(110, 246, true);
+      for(let i=0;i<8;i++){
+        const x = 205 + i*46;
+        s += '<circle cx="'+x+'" cy="150" r="21" fill="'+DARK+'" stroke="'+INK+'" stroke-width="3"/>' + A.text(x, 158, 22, String(i+1), WHITE) + flame(x, 126, 0.9);
+      }
+      return A.frame(s + A.tag(250, 40, 230, 'Night after night...') + A.tag(250, 200, 230, 'Still burning on night 8!'));
+    },
+    helper(){
+      let s = '<rect width="640" height="300" fill="#2B3566"/><rect y="270" width="640" height="30" fill="'+BROWN+'"/>' + menorah(320, 8, { rowDark: true });
+      s += line(430, 70, 338, 100, 3, WHITE) + A.tag(420, 44, 170, 'the helper candle');
+      return A.frame(s + A.tag(40, 44, 200, '8 candles in a row'), true);
+    },
+    wick(){
+      let s = '<rect width="640" height="300" fill="'+PAPER+'"/><rect y="240" width="640" height="60" fill="#D9C7A8"/>';
+      s += '<rect x="120" y="110" width="80" height="130" rx="8" fill="'+WAX+'" stroke="'+INK+'" stroke-width="3"/>' + line(160, 236, 160, 96, 4, '#6B7280') + line(160, 110, 160, 92, 5, INK) + flame(160, 94, 2);
+      s += line(250, 150, 166, 170, 3, INK) + A.tag(250, 136, 70, 'wick') + A.tag(100, 256, 120, 'wax');
+      s += line(480, 236, 480, 150, 5, INK) + flame(480, 150, 1.6) + big(570, 244, 2.2, GREEN, false, true);
+      return A.frame(s + A.tag(380, 60, 220, 'String alone: gone fast!') + A.tag(20, 14, 110, 'A candle'));
+    },
+    box(){
+      let s = '<rect width="640" height="300" fill="'+PAPER+'"/><rect x="40" y="70" width="380" height="200" rx="10" fill="'+BLUE+'" stroke="'+INK+'" stroke-width="4"/><rect x="54" y="84" width="352" height="172" rx="6" fill="#F2E8D2" stroke="'+INK+'" stroke-width="2.5"/>';
+      for(let i=0;i<44;i++){
+        const c = i%11, r = Math.floor(i/11);
+        s += '<rect x="'+(66 + c*30.5)+'" y="'+(92 + r*41)+'" width="16" height="34" rx="3" fill="'+(i>=36 ? WHITE : COLORS[i%8])+'" stroke="'+INK+'" stroke-width="2"/>';
+      }
+      s += A.text(530, 110, 22, '36 in the row', INK) + A.text(530, 142, 22, '+ 8 helpers', INK) + line(460, 154, 600, 154, 4, INK) + A.text(530, 226, 76, '44', RED);
+      return A.frame(s + A.tag(130, 22, 200, 'One box of candles'));
+    },
+    kinara(){
+      let s = '<rect width="640" height="300" fill="#F6E3C0"/><rect y="250" width="640" height="50" fill="'+BROWN+'"/>';
+      s += '<path d="M150 250l30 -50h280l30 50z" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><rect x="170" y="186" width="300" height="16" rx="6" fill="#A9743F" stroke="'+INK+'" stroke-width="3"/>';
+      [RED, RED, RED, INK, GREEN, GREEN, GREEN].forEach((c, i)=>{ s += candle(200 + i*40, 186, 84, c, true, 16); });
+      return A.frame(s + A.tag(30, 20, 240, 'Kwanzaa: seven candles') + A.tag(500, 150, 90, 'kinara') + line(500, 170, 472, 190, 3, INK));
+    },
+    plaza(){
+      let s = A.nightSky() + '<rect y="262" width="640" height="38" fill="#3A3F66"/>';
+      s += '<rect x="250" y="250" width="120" height="14" rx="5" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/><rect x="302" y="60" width="16" height="192" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/><rect x="150" y="96" width="320" height="12" rx="6" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/>';
+      for(let i=0;i<9;i++){
+        const x = 310 + (i-4)*38, top = i===4 ? 62 : 96;
+        s += '<rect x="'+(x-9)+'" y="'+(top-14)+'" width="18" height="16" rx="3" fill="#FFF3B8" stroke="'+INK+'" stroke-width="2.5"/>' + (i===4 || i===8 ? flame(x, top-14, 0.8) : '');
+      }
+      s += '<rect x="486" y="236" width="90" height="26" rx="5" fill="'+RED+'" stroke="'+INK+'" stroke-width="3"/><circle cx="504" cy="264" r="9" fill="'+INK+'"/><circle cx="558" cy="264" r="9" fill="'+INK+'"/>' + line(540, 238, 496, 120, 8, '#C9CED8') + '<rect x="474" y="92" width="44" height="30" rx="4" fill="'+RED+'" stroke="'+INK+'" stroke-width="3"/>' + A.person(496, 96, GREEN, true);
+      s += A.person(70, 262, BLUE) + A.person(100, 262, PURPLE, true) + A.person(40, 262, RED);
+      s += line(136, 50, 136, 262, 3, WHITE) + line(126, 50, 146, 50, 3, WHITE) + line(126, 262, 146, 262, 3, WHITE);
+      return A.frame(s + A.tag(20, 120, 90, '32 feet') + line(110, 134, 134, 134, 2, WHITE) + A.tag(20, 14, 190, 'Grand Army Plaza') + A.tag(530, 130, 60, 'lift') + A.tag(400, 268, 90, 'Night 1'), true);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  window.TOYS = {
+    nights: {
+      title: 'Your turn: light all eight nights', cap: 'Tap for the next night. One more candle each time!', hint: 'Light all eight nights first.',
+      init(box, api){
+        let n=0;
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Night 1</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), msg=box.querySelector('.msg');
+        function draw(){
+          pic.innerHTML = A.frame('<rect width="640" height="300" fill="#2B3566"/><rect y="270" width="640" height="30" fill="'+BROWN+'"/>' + menorah(320, n, { helper: n>0 }) + A.tag(190, 14, 260, n===0 ? 'The menorah is ready' : 'Night ' + n + ': ' + n + (n===1 ? ' candle' : ' candles') + ' + helper'), true);
+          msg.textContent = n===0 ? 'The menorah is empty. Tap to start the first night!' : n<8 ? 'Night ' + n + '. The white helper in the middle lit ' + (n===1 ? 'the candle' : 'all ' + n + ' candles') + '. What comes next?' : 'Night 8! The helper and all eight candles glow. Nine flames!';
+          btn.textContent = n<8 ? 'Night ' + (n+1) : 'Done!';
+        }
+        btn.onclick=()=>{ if(n>=8) return; n++; draw(); if(n>=8){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    },
+    flame: {
+      title: 'Your turn: test the candle', cap: 'Change what you light. Try all three!', hint: 'Try all three buttons first.',
+      init(box, api){
+        let last=null; const tried={};
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn" data-m="string">String only</button><button class="btn small toybtn" data-m="wax">Wax only</button><button class="btn small toybtn" data-m="both">String in wax</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+        function draw(){
+          pic.innerHTML = A.frame(testPic(last));
+          bs.forEach(b=>{ b.disabled = !!tried[b.dataset.m]; });
+          msg.textContent = !last ? 'Here is a string and a lump of wax. What happens when you light them? Pick one!'
+            : last==='string' ? 'Poof! The string burns up in seconds. It has no wax to sip.'
+            : last==='wax' ? 'The wax melts into a little puddle. But with no wick, the wax cannot climb up to a flame. No flame stays on.'
+            : 'Now it works! The wick sips melted wax up. The heat turns it into gas, and the gas burns with a steady flame. (Real flames are only for grown-ups to light!)';
+        }
+        bs.forEach(b=>{ b.onclick=()=>{
+          const m=b.dataset.m; if(tried[m]) return;
+          tried[m]=true; last=m; draw();
+          if(tried.string && tried.wax && tried.both) api.done();
+        }; });
+        draw();
+      }
+    },
+    lights: {
+      title: 'Your turn: light the row of lamps', cap: 'Tap to light five lamps. Count by 5s!', hint: 'Light all 25 lamps first.',
+      init(box, api){
+        let n=0;
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Light 5 lamps</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), msg=box.querySelector('.msg');
+        function draw(){
+          pic.innerHTML = A.frame(diwaliPic(n), true);
+          msg.textContent = n===0 ? 'The steps are dark. Each little clay lamp has oil and a wick. Light them!' : n<25 ? n + ' lamps glow. Count on by 5s!' : '25 lamps! Rows and rows of lights.';
+          btn.textContent = n<25 ? 'Light 5 lamps' : 'Done!';
+        }
+        btn.onclick=()=>{ if(n>=25) return; n+=5; draw(); if(n>=25){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
