@@ -182,11 +182,25 @@
       "riddle": "an olive",
       "golden": "4 x 9",
       "pw": "c2tjaVcgeWxiYm9XIGduaWxnZ2lHIHJ1b0YteXRyb0Y="
+    },
+    {
+      "n": 15,
+      "code": "LDK-015",
+      "date": "2026-12-07",
+      "week": "2026-W50",
+      "title": "The Fastest Mail in the West",
+      "path": "e/015/",
+      "theme": "America",
+      "topic": "The Pony Express of 1860: a relay of fresh horses every 10 to 15 miles that carried mail almost 2,000 miles to California in 10 days, the four-pocket mochila, and how the telegraph wire ended it after only 18 months",
+      "riddle": "the mochila",
+      "golden": "4 x 7",
+      "pw": "c3Rla2NvUCB5bm9QIGduaXplZW5TIG5lVA=="
     }
   ],
   "weeks": {
     "2026-W47": "ZWRhcmFQIGVsa2NpUCB5bGJib1c=",
     "2026-W48": "ZW5vYm1vclQgZWxkb29OIGduaXplZW5T",
-    "2026-W49": "b296YUsgZWxmZmFXIGduaWxnZ3VK"
+    "2026-W49": "b296YUsgZWxmZmFXIGduaWxnZ3VK",
+    "2026-W50": "YWJ1VCBsZXp0ZXJQIGduaWxibXVU"
   }
 }

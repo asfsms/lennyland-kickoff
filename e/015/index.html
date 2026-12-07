@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #15 · The Fastest Mail in the West</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 15: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 15, code: 'LDK-015', date: '2026-12-07', week: '2026-W50',
+  title: 'The Fastest Mail in the West',
+  theme: 'America',
+  pw: 'c3Rla2NvUCB5bm9QIGduaXplZW5TIG5lVA==',
+  sprint: { level: 1 },
+  lede: 'In 1860, a letter to California was SLOW. People out West waited and waited for news from home. Could mail go faster?',
+  guess: { q: 'Fast horses were about to carry the mail! It was called the Pony Express, and it became famous. How many months do you think it lasted?', answer: 18, close: 3 },
+  pages: [
+    { scene: 'slow',    text: 'There were no planes, no phones and no trains across the West. Mail bumped along in a {stagecoach|A big wagon pulled by horses. It carried people and mail.} for about 24 days. Sometimes more!',
+      quick: { q: 'A letter took 24 days to go west. The reply took 27 days to come back. How many days in all?', expr: '24 + 27 =', answer: 51,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[24 + 27 = 51]] days. That is a LONG wait for one reply!' } },
+    { scene: 'plan',    text: 'Three men had a wild plan: a {relay|A team race. Each runner goes a short way, then passes something to the next runner.} of fast horses! A tired horse is slow. So the rider would jump on a FRESH horse every 10 to 15 miles.' },
+    { toy: 'relay',     text: 'Does a fresh horse really help? Your turn: send the mail 60 miles. Try one horse, then two, then five!' },
+    { scene: 'mochila', text: 'The mail rode in a {mochila|Say: mo-CHEE-la. A leather cover with four mail pockets. It sat on top of the saddle.}. At each {station|A stop on the trail where fresh horses waited.}, the rider threw it onto the new horse and zoomed off. The swap took about two minutes!',
+      quick: { q: 'One mochila has 4 locked pockets. How many pockets do 6 mochilas have?', expr: '4 × 6 =', answer: 24,
+               hint: 'Count by 4s, six times: 4, 8, 12...', fb: '[[4 × 6 = 24]] pockets, all locked up tight.' } },
+    { scene: 'start',   text: 'On April 3, 1860, the first rider galloped out of St. Joseph, Missouri. The mail had to cross almost 2,000 miles of plains, mountains and desert to reach California. About 190 stations waited along the way.' },
+    { toy: 'ride',      text: 'The riders did not stop for night, rain or snow. Your turn: ride the mail west, one day at a time!' },
+    { scene: 'handoff', text: 'It WORKED! Each rider raced about 75 miles, then passed the mochila to the next rider. The mail reached California in just 10 days, and crowds cheered in the streets.',
+      quick: { q: 'A rider must go 75 miles. He has ridden 48 miles. How many miles are left?', expr: '75 − 48 =', answer: 27,
+               hint: 'Start with the ones. You cannot take 8 from 5, so trade one ten for ten ones first.', fb: '[[75 − 48 = 27]] miles to go. Then the next rider takes over!' } },
+    { scene: 'wire',    text: 'But workers were putting up poles and a long wire: the {telegraph|A machine that sends messages along a wire as quick clicks of electricity.}. In October 1861 the wire reached across America. Two days later, the ponies stopped. They had run for only **18** months!', guessBack: true },
+    { toy: 'race',      text: 'How can a wire beat a galloping horse? Electricity zips along it in a blink! Your turn: tap out a message and race the pony.' },
+    { scene: 'home',    text: '**Try it at home!** Run a relay! Time one person running four laps. Then time four people running one lap each and passing a hat. Which is faster?',
+      bonus: 'Bonus fact: The fastest trip took 7 days and 17 hours. The riders carried a speech by the new president, Abraham Lincoln.' }
+  ],
+  riddle: { q: 'I have four pockets but no pants. I ride every horse on the trail, but I never get tired. What am I?', accept: ['mochila', 'mochilla', 'mochela', 'mocheela', 'mochil', 'mochel', 'mocheel', 'mail bag', 'mailbag', 'saddle bag', 'saddlebag', 'mail cover', 'saddle cover', 'mochi', 'moche', 'moshi', 'machi', 'muchi', 'pouch'], answer: 'the mochila',
+            hint: 'It carried the mail. The rider threw it from horse to horse.', explain: 'The mochila! It had four locked pockets for the mail. It went from horse to horse, so it rode them all and never needed a rest.' },
+  shots: {
+    1: { q: 'Why did the Pony Express stop after only 18 months?',
+         opts: ['A new train began to carry the mail across America faster', 'The telegraph wire sent messages faster than any horse', 'There were not enough fresh horses left at the stations', 'The ponies asked for a long vacation'], a: 1,
+         hint: 'Think of what the workers were putting up on tall poles.', fb: 'The telegraph wire reached across America in October 1861. A message on the wire did not need days. So the ponies stopped.' },
+    2: { q: 'How did the mail keep going fast for almost 2,000 miles?',
+         opts: ['Each rider had one very strong horse that ran all 10 days', 'The horses rested every night and ran only in the day, when it was cool', 'The mail went onto a fresh horse every 10 to 15 miles', 'The horses wore roller skates'], a: 2,
+         hint: 'Think of the relay. What waited at every station?', fb: 'A tired horse is slow. So the mochila went onto a fresh horse at each station, and the mail kept going day and night.' },
+    order: { q: 'How did the story of the fast mail go? Tap the cards in order, from first to last.',
+             cards: ['Mail bumps along in a slow stagecoach.', 'Three men plan a relay of fast horses.', 'The first rider gallops out of St. Joseph.', 'The telegraph wire reaches across America.', 'The ponies stop running.'],
+             hint: 'Start with the problem. What made the ponies stop comes near the end.', fb: 'First the slow stagecoach, then the plan, then the first ride. The telegraph wire came last, and then the ponies stopped.' },
+    math: { q: 'The trail had about 190 stations. The mail has passed 64 of them. How many stations are still ahead?',
+            stack: ['190', '− 64'], answer: 126,
+            hint: 'Start with the ones. Can you take 4 from 0? If not, trade first.',
+            fb: '[[190 − 64 = 126]] stations to go. Giddy-up!' },
+    coach: { q: 'You are the coach! Tell your team: Why was a relay of MANY horses faster than one strong horse?', starter: 'One horse gets...',
+             ideas: ['one horse gets tired after 10 to 15 miles of galloping and has to slow down', 'in a relay a fresh horse waits at every station, the mochila with the mail is passed on, and so the mail always moves at top speed and never has to rest'],
+             rubric: ['I said one horse gets tired and slows down.', 'I said a fresh horse waited at each station.', 'I said the mail was passed on, so it never had to stop and rest.'],
+             model: 'One horse gets tired after a few miles and has to slow down. In a relay, a fresh horse waits at every station. The rider passes the mail on, so the mail always goes fast and never has to rest.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! Each rider rode about 75 miles. Seven riders carried the mail 525 miles. The next five riders carried it 375 miles more. How many miles is that in all?', stack: ['525', '+ 375'], answer: 900,
+        hint: 'Start with the ones: [[5 + 5 = 10]]. Write the 0 and carry 1 ten.', fb: '[[525 + 375 = 900]] miles. That is 12 riders, and not even half of the trail! You carried two times.' },
+      { kind: 'tap', q: 'Brain teaser! Three riders pass the mail. Joe gives the mail to Ben. Sam gets the mail from Ben. Who rode first?', opts: ['Ben', 'Sam', 'Joe', 'They all rode together'], a: 2,
+        hint: 'Point to who has the mail. It starts with someone who gives it away and never gets it.', fb: 'Joe! The mail went from Joe to Ben, and then from Ben to Sam.' }
+    ],
+    golden: { q: 'A station has 7 fresh horses waiting. Every horse wears 4 iron horseshoes. How many horseshoes is that?', expr: '4 × 7 =', answer: 28,
+              hint: 'Count by 4s, seven times: 4, 8, 12...', fb: '[[4 × 7 = 28]] horseshoes. Clip-clop!' }
+  },
+  lesson: 'Today\'s story, "The Fastest Mail in the West": In 1860 there were no planes, phones or trains across the West. Mail to California rode in a stagecoach for about 24 days. Three men planned a relay of fast horses called the Pony Express. A tired horse is slow, so each rider got a fresh horse every 10 to 15 miles at a station. There were about 190 stations. The mail rode in a mochila, a leather cover with four locked pockets that sat over the saddle. Moving it to a new horse took about two minutes. The first rider left St. Joseph, Missouri, on April 3, 1860. Each rider rode about 75 miles and passed the mochila on. The mail crossed almost 2,000 miles to California in about 10 days, riding day and night. Then workers built the telegraph, a wire that carries messages as clicks of electricity. In October 1861 the wire reached across America, and two days later the Pony Express stopped. It had lasted only 18 months. Its fastest trip, 7 days and 17 hours, carried a speech by President Abraham Lincoln.',
+  chips: ['Why did the riders change horses?', 'What is a mochila?', 'How does a telegraph work?', 'Why did the Pony Express stop?'],
+  helperQA: [
+    { q: 'What is a mochila?', a: 'A mochila is a leather cover with four locked mail pockets. It sat over the saddle, so the rider could throw it onto a new horse fast.' },
+    { q: 'Why did the Pony Express stop?', a: 'The telegraph wire reached across America in October 1861. It sent messages much faster than a horse can run.' }
+  ],
+  dinner: [
+    'In 1860 the Pony Express carried mail almost 2,000 miles to California in about 10 days, with a fresh horse every 10 to 15 miles.',
+    'The mail rode in a mochila, a leather cover with four locked pockets that the rider threw from horse to horse.',
+    'The famous Pony Express lasted only 18 months, because the telegraph wire could send a message faster than any horse.'
+  ],
+  notes: [
+    'Exact: the first Pony Express ride left St. Joseph, Missouri, on April 3, 1860 (National Park Service, USPS, Smithsonian National Postal Museum). Riders got a fresh horse every 10 to 15 miles and a new rider took over every 75 to 100 miles (NPS, USPS, Postal Museum, Britannica); the story says "about 75 miles". The mochila was a leather saddle cover with four pockets, called cantinas (Postal Museum, USPS); the Postal Museum says the pockets were kept locked, and that one of them could be opened by station masters. The founders were William H. Russell, Alexander Majors and William B. Waddell. The first mail took about 10 days. The service officially ended on October 26, 1861, two days after the telegraph line across the country was joined at Salt Lake City on October 24. NPS and USPS both say it lasted "only 18 months". The fastest trip, in March 1861, carried President Lincoln\'s inaugural address in 7 days and 17 hours (USPS).',
+    'Where sources differ: (1) The route is given as "more than 1,800 miles" (NPS), 1,966 miles (Postal Museum) and "nearly 2,000 miles" (USPS); the game says "almost 2,000 miles". (2) The number of stations is "over 100" (one NPS page), "about 190" (Britannica) or "nearly 200"; the game says "about 190". (3) From April 3, 1860 to October 26, 1861 is nearly 19 months, and one source (History.com) says 19; the game uses the 18 months of NPS and USPS. A few last letters were still delivered in November 1861. (4) The stagecoach on the southern route promised 24 to 25 days and was sometimes much later; mail by ship took three or four weeks at best. (5) The two-minute horse change comes from one popular source, so the story says "about two minutes". (6) The first mail reached Sacramento on April 13 or 14, depending on the source; newspapers reported bands, bells and cheering crowds in Sacramento and San Francisco.',
+    'Simplified or left out for children: the trail was dangerous and crossed the lands of Native nations, and there was fighting along parts of it in 1860; none of that is in the game. The company lost a great deal of money, and a letter cost $5 at first; money is left out. The mail ran both ways, east and west, and went on from Sacramento to San Francisco by boat; the story follows one trip west. The wire did not carry letters, only short messages, and a railroad across the country came in 1869. The telegraph is told as "clicks of electricity" with no code. "The new president" is Abraham Lincoln in March 1861; no words of his are quoted.',
+    'Toys and made-up situations: the 60-mile test is a simple model, not a record of real rides: a horse gallops at about 10 miles an hour for 12 miles, then walks at about 4 miles an hour. That gives about 13 hours with one horse, about 11 with two and about 6 with five. Real horses and trails differ. The day-by-day ride shows the trail as a strip from east (right) to west (left) and is not a true map. In the wire race, the message "HELLO" and the speed of the taps are made up; a real telegraph operator tapped a code of short and long clicks. The letter that took 27 days to come back, the rider with 48 miles done, the 6 mochilas, the 64 stations passed, the 12 riders and their 900 miles (75 miles each), the riders Joe, Ben and Sam, and the 7 horses at a station are made up. The pictures use plain stand-in people, not likenesses.'
+  ],
+  sources: [
+    { t: 'National Park Service: Pony Express National Historic Trail, history and culture', u: 'https://www.nps.gov/poex/learn/historyculture/index.htm' },
+    { t: 'National Park Service: The first ride on the Pony Express', u: 'https://www.nps.gov/articles/000/the-first-ride-on-the-pony-express.htm' },
+    { t: 'Smithsonian National Postal Museum: Pony Express mochila', u: 'https://postalmuseum.si.edu/collections/object-spotlight/pony-express-mochila' },
+    { t: 'United States Postal Service: The Pony Express (history)', u: 'https://about.usps.com/who/profile/history/pdf/pony-express.pdf' },
+    { t: 'Britannica: Pony Express, the first delivery', u: 'https://www.britannica.com/topic/Pony-Express/The-first-delivery' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', TAN = '#C9955A', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', PAPER = '#FFF8E7', GRASS = '#9BCB6B', SAND = '#EBCF8E', WHITE = '#FFFFFF', GRAY = '#8A90A6', LEATHER = '#9A5B2E', PURPLE = '#7B2CBF';
+  function line(x1, y1, x2, y2, w, color){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  /* a horse with its feet on (x, y). k = size, dir = 1 faces right, -1 faces left. o.run = galloping legs, o.rider = shirt color, o.bag = mochila shown, o.tired = head down */
+  function horse(x, y, k, dir, color, o){
+    o = o || {}; color = color || BROWN;
+    const legs = o.run ? [[-20,-30,-42,-8],[-12,-28,-30,-2],[14,-28,34,-4],[22,-30,46,-12]] : [[-20,-30,-22,0],[-12,-28,-11,0],[14,-28,13,0],[22,-30,24,0]];
+    let s = '<g transform="translate('+x+' '+y+') scale('+(k*(dir||1))+' '+k+')">';
+    s += '<path d="M-28 -42q-18 2 -20 22" fill="none" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/>';
+    legs.forEach(l=>{ s += '<path d="M'+l[0]+' '+l[1]+'L'+l[2]+' '+l[3]+'" stroke="'+color+'" stroke-width="7" stroke-linecap="round"/>'; });
+    s += '<ellipse cx="0" cy="-38" rx="31" ry="14" fill="'+color+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    if(o.tired) s += '<path d="M18 -46l22 4l4 12l-12 2l-18 -6z" fill="'+color+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="46" cy="-24" rx="12" ry="7" fill="'+color+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="48" cy="-26" r="1.8" fill="'+INK+'"/>';
+    else s += '<path d="M16 -46l16 -24l12 6l-14 28z" fill="'+color+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 -78l4 10l-8 0z" fill="'+color+'" stroke="'+INK+'" stroke-width="2"/><ellipse cx="44" cy="-66" rx="13" ry="7" transform="rotate(20 44 -66)" fill="'+color+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="45" cy="-69" r="1.8" fill="'+INK+'"/><path d="M18 -50l12 -18" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>';
+    if(o.bag) s += '<rect x="-14" y="-56" width="24" height="14" rx="3" fill="'+LEATHER+'" stroke="'+INK+'" stroke-width="2"/><rect x="-10" y="-46" width="7" height="12" rx="2" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="1.5"/>';
+    s += '</g>';
+    if(o.rider) s += '<g transform="translate('+x+' '+(y-50*k)+') scale('+k+')">'+A.person(0, 0, o.rider)+'</g>';
+    return s;
+  }
+  /* a little station hut standing on y */
+  function hut(x, y, k){
+    return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><rect x="-18" y="-24" width="36" height="24" fill="'+TAN+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M-24 -24l24 -16l24 16z" fill="'+RED+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><rect x="-5" y="-14" width="10" height="14" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2"/></g>';
+  }
+  function mountain(x, base, w, h, snow){
+    return '<path d="M'+(x-w/2)+' '+base+'L'+x+' '+(base-h)+'L'+(x+w/2)+' '+base+'z" fill="#9AA3B8" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>' + (snow ? '<path d="M'+(x-w*0.14)+' '+(base-h*0.72)+'L'+x+' '+(base-h)+'L'+(x+w*0.14)+' '+(base-h*0.72)+'z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>' : '');
+  }
+  function ground(color){ return '<rect y="236" width="640" height="64" fill="'+(color||GRASS)+'"/>'; }
+  /* a telegraph pole standing on y with its top at y - h */
+  function pole(x, y, h){ return '<rect x="'+(x-4)+'" y="'+(y-h)+'" width="8" height="'+h+'" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2"/><rect x="'+(x-18)+'" y="'+(y-h+8)+'" width="36" height="6" rx="2" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2"/>'; }
+  /* the mochila, flat, centered on (x, y) */
+  function mochila(x, y){
+    let s = '<rect x="'+(x-150)+'" y="'+(y-80)+'" width="300" height="160" rx="22" fill="'+LEATHER+'" stroke="'+INK+'" stroke-width="4"/><ellipse cx="'+x+'" cy="'+y+'" rx="34" ry="46" fill="#7A4420" stroke="'+INK+'" stroke-width="3"/>';
+    [[-128,-64],[62,-64],[-128,10],[62,10]].forEach(p=>{
+      s += '<rect x="'+(x+p[0])+'" y="'+(y+p[1])+'" width="66" height="54" rx="6" fill="'+TAN+'" stroke="'+INK+'" stroke-width="3"/><rect x="'+(x+p[0]+25)+'" y="'+(y+p[1]+22)+'" width="16" height="14" rx="3" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2"/><path d="M'+(x+p[0]+28)+' '+(y+p[1]+22)+'v-5q5 -6 10 0v5" fill="none" stroke="'+INK+'" stroke-width="2.5"/>';
+    });
+    return s;
+  }
+  /* the trail as a strip: St. Joseph on the right, California on the left. d = days ridden (0 to 10) */
+  function trailPic(d){
+    let s = '<rect y="216" width="640" height="84" fill="'+GRASS+'"/><rect x="150" y="216" width="170" height="84" fill="'+SAND+'"/>';
+    s += mountain(370, 216, 90, 100) + mountain(430, 216, 80, 76) + mountain(120, 216, 80, 110, true) + mountain(180, 216, 70, 80, true);
+    s += '<path d="M40 258H600" stroke="'+BROWN+'" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>';
+    s += hut(612, 252, 0.9) + hut(28, 252, 0.9);
+    s += A.text(520, 290, 16, 'plains', INK) + A.text(400, 290, 16, 'mountains', INK) + A.text(240, 290, 16, 'desert', INK) + A.text(110, 290, 16, 'snow', INK);
+    s += A.tag(430, 14, 200, 'St. Joseph, Missouri') + A.tag(10, 14, 110, 'California');
+    if(d !== null) s += horse(556 - d*49, 262, 0.7, -1, BROWN, { run: d>0 && d<10, rider: BLUE, bag: true });
+    return s;
+  }
+  /* toy 1 picture: 60 miles with n horses (0 = not tried yet) */
+  function relayPic(n){
+    const x0 = 60, x1 = 580, per = (x1-x0)/60;
+    let s = ground() + '<path d="M'+x0+' 232H'+x1+'" stroke="'+BROWN+'" stroke-width="6" stroke-linecap="round"/>' + hut(x0, 226, 0.9) + hut(x1, 226, 0.9) + A.text(x0, 258, 16, 'start', INK) + A.text(x1, 258, 16, '60 miles', INK);
+    if(!n) return s + horse(120, 226, 1, 1, BROWN, { rider: BLUE, bag: true }) + A.tag(170, 30, 300, 'How many horses will you use?');
+    const seg = 60/n, hours = { 1: 13, 2: 11, 5: 6 }[n];
+    for(let i=0;i<n;i++){
+      const a = x0 + i*seg*per, g = a + 12*per, b = x0 + (i+1)*seg*per;
+      s += '<path d="M'+a+' 232H'+g+'" stroke="'+GREEN+'" stroke-width="8" stroke-linecap="round"/>';
+      if(seg > 12) s += '<path d="M'+(g+8)+' 232H'+(b-4)+'" stroke="'+RED+'" stroke-width="8" stroke-dasharray="2 14" stroke-linecap="round"/>';
+      if(i>0) s += hut(a, 226, 0.7);
+      s += horse(a + (n===5 ? 52 : 60), 224, n===5 ? 0.62 : 0.8, 1, [BROWN, '#5B3A1E', TAN, '#3B3B4F', '#B5651D'][i], { run: true });
+      if(seg > 12) s += horse(g + (b-g)/2, 224, 0.8, 1, [BROWN, '#5B3A1E'][i], { tired: true });
+    }
+    s += '<path d="M150 276h36" stroke="'+GREEN+'" stroke-width="8" stroke-linecap="round"/>' + A.text(196, 282, 16, 'fast gallop', INK, 'start');
+    if(n < 5) s += '<path d="M340 276h36" stroke="'+RED+'" stroke-width="8" stroke-dasharray="2 14" stroke-linecap="round"/>' + A.text(386, 282, 16, 'slow, tired walk', INK, 'start');
+    return s + A.tag(150, 24, 340, (n===1 ? '1 horse' : n + ' horses') + ': about ' + hours + ' hours');
+  }
+  /* toy 3 picture: the wire and the pony. n = letters sent (0 to 5) */
+  function racePic(n){
+    let s = ground();
+    for(let i=0;i<5;i++) s += pole(80 + i*120, 236, 130);
+    s += '<path d="M80 118q60 16 120 0q60 16 120 0q60 16 120 0q60 16 120 0" fill="none" stroke="'+INK+'" stroke-width="3"/>';
+    if(n>0 && n<5) s += '<path d="M300 100l14 14l-12 4l14 14" fill="none" stroke="'+GOLD+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<rect x="20" y="24" width="170" height="52" rx="8" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>' + A.text(105, 60, 28, 'HELLO'.slice(0, n) + '_____'.slice(n).split('').join(''), n===5 ? GREEN : INK);
+    s += A.text(105, 96, 16, 'California', INK) + A.text(560, 96, 16, 'Missouri', INK);
+    s += '<rect x="520" y="40" width="80" height="34" rx="6" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/><circle cx="560" cy="57" r="8" fill="'+RED+'" stroke="'+INK+'" stroke-width="2"/>';
+    s += horse(540 - n*7, 262, 0.8, -1, BROWN, { run: true, rider: BLUE, bag: true });
+    return s + A.tag(30, 262, 250, 'The pony: still on day 1');
+  }
+
+  window.SCENES = {
+    slow(){
+      let s = A.sun(80, 56) + ground(SAND);
+      s += '<circle cx="250" cy="236" r="30" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="5"/><circle cx="370" cy="236" r="30" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="5"/><circle cx="250" cy="236" r="5" fill="'+INK+'"/><circle cx="370" cy="236" r="5" fill="'+INK+'"/>';
+      s += '<rect x="220" y="130" width="180" height="84" rx="14" fill="'+RED+'" stroke="'+INK+'" stroke-width="4"/><rect x="244" y="146" width="44" height="34" rx="5" fill="#BFE3FA" stroke="'+INK+'" stroke-width="3"/><rect x="332" y="146" width="44" height="34" rx="5" fill="#BFE3FA" stroke="'+INK+'" stroke-width="3"/><rect x="236" y="112" width="60" height="20" rx="4" fill="'+TAN+'" stroke="'+INK+'" stroke-width="3"/>' + A.text(266, 127, 15, 'MAIL', INK);
+      s += line(400, 196, 452, 216, 4, INK) + horse(500, 266, 1, 1, BROWN) + A.person(560, 266, GREEN, false, true);
+      s += '<path d="M150 190h40M140 210h50M150 230h40" stroke="'+GRAY+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"/>';
+      return A.frame(s + A.tag(200, 40, 240, 'Bump, bump... 24 days!') + A.tag(470, 150, 150, 'Any mail yet?'));
+    },
+    plan(){
+      let s = ground() + '<path d="M40 232H600" stroke="'+BROWN+'" stroke-width="5" stroke-linecap="round"/>';
+      [150, 320, 490].forEach((x, i)=>{ s += hut(x, 226, 1) + horse(x + 62, 226, 0.7, 1, [TAN, '#5B3A1E', '#B5651D'][i]) + A.text(x + 20, 258, 16, 'fresh horse', INK); });
+      s += horse(60, 226, 0.7, 1, BROWN, { run: true, rider: BLUE, bag: true });
+      s += '<path d="M150 150h150m-12 -8l12 8l-12 8M330 150h150m-12 -8l12 8l-12 8" fill="none" stroke="'+BLUE+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' + A.text(225, 138, 16, '10 to 15 miles', INK) + A.text(405, 138, 16, '10 to 15 miles', INK);
+      return A.frame(s + A.tag(190, 30, 260, 'A relay of fast horses'));
+    },
+    mochila(){
+      let s = '<rect width="640" height="300" fill="'+PAPER+'"/>' + mochila(250, 150);
+      s += line(470, 90, 384, 104, 3, INK) + A.tag(450, 62, 170, '4 locked pockets') + line(250, 264, 250, 200, 3, INK) + A.tag(160, 264, 180, 'the saddle fits here');
+      return A.frame(s + A.tag(170, 20, 160, 'The mochila'));
+    },
+    start(){
+      return A.frame(trailPic(0) + A.tag(210, 52, 220, 'Almost 2,000 miles') + '<path d="M560 94h-470m12 -8l-12 8l12 8" fill="none" stroke="'+BLUE+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>');
+    },
+    handoff(){
+      let s = A.sun(80, 56) + ground() + hut(320, 240, 2.2);
+      s += horse(110, 266, 1.1, 1, BROWN, { tired: true }) + horse(500, 266, 1.1, 1, '#5B3A1E', { run: true, rider: RED, bag: true });
+      s += '<g transform="translate(222 266) scale(1.6)">'+A.person(0, 0, BLUE, true)+'</g>';
+      return A.frame(s + A.tag(70, 120, 190, 'My 75 miles are done') + A.tag(420, 110, 160, 'My turn! Go, go!') + A.tag(230, 20, 180, 'California in 10 days'));
+    },
+    wire(){
+      let s = ground();
+      for(let i=0;i<5;i++) s += pole(60 + i*130, 236, 150);
+      s += '<path d="M60 98q65 18 130 0q65 18 130 0q65 18 130 0q65 18 130 0" fill="none" stroke="'+INK+'" stroke-width="3"/>';
+      s += '<path d="M240 80l14 14l-12 4l14 14M440 80l14 14l-12 4l14 14" fill="none" stroke="'+GOLD+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += horse(330, 270, 1, -1, BROWN, { rider: BLUE, bag: true }) + A.text(405, 196, 26, '?', RED);
+      return A.frame(s + A.tag(210, 20, 220, 'Click, click, click!') + A.tag(60, 180, 190, 'the telegraph wire') + line(150, 180, 130, 112, 3, INK) + A.tag(440, 250, 180, 'Only 18 months'));
+    },
+    home(){
+      let s = ground('#B9DDA0') + '<ellipse cx="320" cy="232" rx="230" ry="44" fill="none" stroke="'+WHITE+'" stroke-width="6" stroke-dasharray="14 10"/>';
+      [[110, 236, BLUE, false], [230, 196, PURPLE, false], [530, 236, GREEN, false], [400, 284, RED, true]].forEach(p=>{ s += '<g transform="translate('+p[0]+' '+p[1]+') scale(1.5)">'+A.person(0, 0, p[2], p[3])+'</g>'; });
+      s += '<path d="M410 232q0 -20 14 -20t14 20z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M402 232h44" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>';
+      s += '<circle cx="560" cy="80" r="34" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="4"/>' + line(560, 80, 560, 56, 4, INK) + line(560, 80, 576, 88, 4, RED) + '<rect x="553" y="36" width="14" height="10" rx="2" fill="'+INK+'"/>';
+      return A.frame(s + A.tag(60, 30, 300, 'Pass the hat, then the next one runs!') + A.tag(400, 150, 160, 'the hat is the mail') + line(440, 180, 426, 210, 3, INK));
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  window.TOYS = {
+    relay: {
+      title: 'Your turn: test the fresh horses', cap: 'Change how many horses carry the mail. Try all three!', hint: 'Try all three buttons first.',
+      init(box, api){
+        let last=0; const tried={};
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn" data-n="1">1 horse</button><button class="btn small toybtn" data-n="2">2 horses</button><button class="btn small toybtn" data-n="5">5 horses</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+        function draw(){
+          pic.innerHTML = A.frame(relayPic(last));
+          bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+          msg.textContent = !last ? 'The mail must go 60 miles. A horse can gallop fast for about 12 miles. Then it is tired. Pick one!'
+            : last===1 ? 'One horse gallops 12 miles. Then it is tired and has to walk the other 48 miles. About 13 hours!'
+            : last===2 ? 'Two horses, with a swap in the middle. Each one still gets tired and walks a long way. About 11 hours.'
+            : 'Five horses! A fresh one waits every 12 miles, so every mile is a fast gallop. About 6 hours. That is the trick of the relay!';
+        }
+        bs.forEach(b=>{ b.onclick=()=>{
+          const n=+b.dataset.n; if(tried[n]) return;
+          tried[n]=true; last=n; draw();
+          if(tried[1] && tried[2] && tried[5]) api.done();
+        }; });
+        draw();
+      }
+    },
+    ride: {
+      title: 'Your turn: ride the mail west', cap: 'Tap for the next day. Count the days to California!', hint: 'Ride all the way to California first.',
+      init(box, api){
+        let d=0;
+        const say = ['The mochila is on the horse. Tap to gallop out of St. Joseph!', 'Day 1. Flat, grassy plains. Fresh horse, fresh horse, fresh horse!', 'Day 2. Still the plains. The mail rides all night, too.', 'Day 3. The mountains are coming closer.', 'Day 4. Up, up, up the rocky trail!', 'Day 5. Halfway! Many riders have passed the mochila on.', 'Day 6. Hot, dry desert.', 'Day 7. More desert. Hang on!', 'Day 8. Snowy mountains ahead!', 'Day 9. Over the top and down the other side.', 'Day 10. California! The mail is here!'];
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Ride day 1</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), msg=box.querySelector('.msg');
+        function draw(){
+          pic.innerHTML = A.frame(trailPic(d) + A.tag(270, 60, 100, d===0 ? 'Ready?' : 'Day ' + d));
+          msg.textContent = say[d];
+          btn.textContent = d<10 ? 'Ride day ' + (d+1) : 'Done!';
+        }
+        btn.onclick=()=>{ if(d>=10) return; d++; draw(); if(d>=10){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    },
+    race: {
+      title: 'Your turn: race the pony with the wire', cap: 'Tap the key to send one letter down the wire.', hint: 'Send all five letters first.',
+      init(box, api){
+        let n=0;
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Tap the key</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), msg=box.querySelector('.msg');
+        function draw(){
+          pic.innerHTML = A.frame(racePic(n));
+          msg.textContent = n===0 ? 'The pony and the wire both start in Missouri. Tap the key to send the first letter to California!'
+            : n<5 ? 'Zip! The letter ' + 'HELLO'[n-1] + ' is in California already. The pony has only gone a few steps. Tap again!'
+            : 'HELLO! The whole word crossed America while the pony was still on day 1. No horse can beat that.';
+          btn.textContent = n<5 ? 'Tap the key' : 'Done!';
+        }
+        btn.onclick=()=>{ if(n>=5) return; n++; draw(); if(n>=5){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
