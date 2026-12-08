@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #16 · The Mouse Who Wants Your Tooth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 16: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 16, code: 'LDK-016', date: '2026-12-08', week: '2026-W50',
+  title: 'The Mouse Who Wants Your Tooth',
+  theme: 'Traditions around the world',
+  pw: 'ZWNpTSBlaWtvb0MgeWxiYm9XIHl0bmV3VA==',
+  sprint: { level: 1 },
+  lede: 'Wiggle, wiggle... POP! Your tooth is out. Now what do you DO with it? Kids all over the world have a plan.',
+  guess: { q: 'Baby teeth fall out one by one. How many baby teeth do you think a kid has in all?', answer: 20, close: 3 },
+  pages: [
+    { scene: 'pop',   text: 'Around age 6, baby teeth start to wobble. Why? A big grown-up tooth pushes up from below and melts away the baby tooth\'s {root|The hidden part of a tooth. It holds the tooth in your gum.}.' },
+    { toy: 'push',    text: 'No root, no grip! Your turn: push the new tooth up and watch the baby tooth go.' },
+    { scene: 'roof',  text: 'In Japan, many kids THROW the tooth! A bottom tooth flies up onto the roof, and a top tooth goes down, under the floor. The wish: new teeth that grow in straight.' },
+    { scene: 'mouse', text: 'In France, Spain, Mexico and many more lands, kids leave the tooth for a MOUSE! Why a mouse? Its 4 front teeth, the {incisors|Say: in-SY-zers. The front teeth, made for biting.}, never stop growing!',
+      quick: { q: 'One mouse has 4 front teeth. How many front teeth do 8 mice have?', expr: '4 × 8 =', answer: 32,
+               hint: 'Count by 4s, eight times: 4, 8, 12...', fb: '[[4 × 8 = 32]] front teeth, and every one keeps growing.' } },
+    { toy: 'gnaw',    text: 'So why are they not super long? {Gnawing|Say: NAW-ing. Biting and scraping on something hard, again and again.} wears them down. Your turn: test it!' },
+    { scene: 'wish',  text: 'A mouse has only 16 teeth, but they are tough. So long ago, people gave a baby tooth to a mouse and made a wish: let my new tooth be as strong as yours! It became a {custom|Something people in a place do again and again, for many years.}.',
+      quick: { q: 'A mouse has 16 teeth. A rabbit has 28. How many teeth is that together?', expr: '16 + 28 =', answer: 44,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[16 + 28 = 44]] teeth. A rabbit\'s teeth never stop growing, too!' } },
+    { scene: 'king',  text: 'In 1894, the king of Spain was a boy of 8, and he lost a tooth. So a writer, Luis Coloma, wrote him a story, and in it Pérez the mouse lives in a cookie box in {Madrid|The biggest city in Spain.}!' },
+    { scene: 'fairy', text: 'In America, many kids tuck the tooth under a pillow for the Tooth Fairy. A mouse, a roof or a fairy: the plans are different, but every kid has the same **20** baby teeth to lose!', guessBack: true },
+    { toy: 'count',   text: 'After the baby teeth come the grown-up teeth, and there are more of them. Your turn: count them by 4s!' },
+    { scene: 'home',  text: '**Try it at home!** Count your teeth in a mirror. Then count a grown-up\'s: they can have up to 32!',
+      quick: { q: 'A grown-up has 32 teeth. You have counted 15 of them. How many are left to count?', expr: '32 − 15 =', answer: 17,
+               hint: 'Start with the ones. You cannot take 5 from 2, so trade one ten for ten ones first.', fb: '[[32 − 15 = 17]] teeth to go. Open wide!' },
+      bonus: 'Bonus fact: In Madrid, a sign on a real street marks the house where Pérez the mouse lives in the story.' }
+  ],
+  riddle: { q: 'I have lots of teeth, but I never bite and I never chew. My teeth close up your coat. What am I?', accept: ['zipper', 'ziper', 'zippr', 'zipp', 'zip', 'zyper', 'zypper', 'sipper', 'zepper'], answer: 'a zipper',
+            hint: 'You pull me up when you go out in the cold.', explain: 'A zipper! Its two rows of little teeth lock together to close your coat. They never bite, and no mouse wants them.' },
+  shots: {
+    1: { q: 'Why did people long ago give a baby tooth to a mouse?',
+         opts: ['Mice need old teeth to build a warm nest', 'They wished for new teeth as strong as a mouse\'s teeth', 'A king of Spain told everybody to do it', 'The mouse wanted to wear it as a hat'], a: 1,
+         hint: 'Think of what is special about a mouse\'s front teeth.', fb: 'A mouse has tough front teeth that never stop growing. People wished the child\'s new tooth would grow in just as strong.' },
+    2: { q: 'How does a baby tooth get loose?',
+         opts: ['The baby tooth grows too heavy for the gum to hold', 'The Tooth Fairy unscrews it at night', 'Gnawing on hard food wears its root down', 'A grown-up tooth pushes up and melts away its root'], a: 3,
+         hint: 'Think of what is hiding in the gum, under the baby tooth.', fb: 'The grown-up tooth pushes up from below and melts the baby tooth\'s root away. With no root to hold it, the tooth wobbles and falls out.' },
+    order: { q: 'How does a baby tooth make room for a new one? Tap the cards in order, from first to last.',
+             cards: ['A grown-up tooth pushes up from below.', 'The baby tooth\'s root melts away.', 'The baby tooth wobbles.', 'Pop! The baby tooth falls out.', 'The grown-up tooth grows into the gap.'],
+             hint: 'It starts deep in the gum, where you cannot see. The wobble comes in the middle.', fb: 'First the push from below, then the root melts. The tooth wobbles and pops out, and the grown-up tooth fills the gap.' },
+    math: { q: 'The story of Pérez the mouse was written 132 years ago. The Tooth Fairy was first written about in a newspaper 118 years ago. How many years older is the mouse story?',
+            stack: ['132', '− 118'], answer: 14,
+            hint: 'Start with the ones. Can you take 8 from 2? If not, trade first.',
+            fb: '[[132 − 118 = 14]] years. The mouse got there first!' },
+    coach: { q: 'You are the coach! Tell your team: Why did people pick a MOUSE to take baby teeth?', starter: 'A mouse has front teeth that...',
+             ideas: ['a mouse has tough front teeth that never stop growing, and gnawing keeps them short and sharp', 'people gave the baby tooth to a mouse and wished that the new grown-up tooth would grow in as strong as the mouse\'s teeth, and that became a custom'],
+             rubric: ['I said a mouse\'s front teeth never stop growing.', 'I said a mouse\'s teeth are strong or tough.', 'I said people wished for a new tooth as strong as the mouse\'s.'],
+             model: 'A mouse has tough front teeth that never stop growing. So people gave a baby tooth to a mouse and made a wish. They wanted the new tooth to grow in as strong as the mouse\'s teeth.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! Nine grown-ups have 288 teeth together. Six more grown-ups have 192 teeth. How many teeth is that in all?', stack: ['288', '+ 192'], answer: 480,
+        hint: 'Start with the ones: [[8 + 2 = 10]]. Write the 0 and carry 1 ten.', fb: '[[288 + 192 = 480]] teeth. That is a lot of brushing! You carried two times.' },
+      { kind: 'tap', q: 'Brain teaser! In a made-up story, Pérez leaves gifts in a pattern: coin, sticker, sticker, coin, sticker, sticker, coin. What comes next?', opts: ['A coin', 'A sticker', 'A tooth', 'A cookie'], a: 1,
+        hint: 'Point and say it out loud. What comes after each coin?', fb: 'A sticker! The pattern is one coin, then two stickers, again and again.' }
+    ],
+    golden: { q: 'In a made-up week, Pérez visits 6 houses every night. How many houses does he visit in 6 nights?', expr: '6 × 6 =', answer: 36,
+              hint: 'You know [[5 × 6]]. Then add one more 6.', fb: '[[6 × 6 = 36]] houses. One busy mouse!' }
+  },
+  lesson: 'Today\'s story, "The Mouse Who Wants Your Tooth": Around age 6, baby teeth start to wobble. A grown-up tooth pushes up from below and melts away the baby tooth\'s root, so the baby tooth falls out. Children around the world do different things with the tooth. In Japan, many children throw a bottom tooth up onto the roof and a top tooth down under the floor, and wish for new teeth that grow in straight. In France, Spain, Mexico and many other countries, children leave the tooth for a mouse. A mouse has 16 teeth. Its 4 front teeth, the incisors, never stop growing, and gnawing wears them down. Long ago people gave a baby tooth to a mouse and wished for a new tooth as strong as the mouse\'s. In 1894 the king of Spain was a boy of 8 who lost a tooth. The writer Luis Coloma wrote him a story about Pérez the mouse, who lives in a cookie box in Madrid. In America, many children put the tooth under a pillow for the Tooth Fairy. Every child has 20 baby teeth. A grown-up can have up to 32 teeth.',
+  chips: ['Why do baby teeth fall out?', 'Why a mouse?', 'Who is Pérez the mouse?', 'How many teeth does a grown-up have?'],
+  helperQA: [
+    { q: 'Why do baby teeth fall out?', a: 'A grown-up tooth pushes up from below and melts away the baby tooth\'s root. With no root to hold it, the baby tooth wobbles and falls out.' },
+    { q: 'Why a mouse?', a: 'A mouse has tough front teeth that never stop growing. People wished for a new tooth as strong as the mouse\'s.' }
+  ],
+  dinner: [
+    'In Japan, many kids throw a bottom tooth up onto the roof and a top tooth down under the floor, so the new teeth grow in straight.',
+    'In Spain, kids leave a baby tooth for a mouse called Pérez, and his story was written in 1894 for a king who was 8 years old.',
+    'A mouse\'s 4 front teeth never stop growing, and a kid has 20 baby teeth but a grown-up can have 32.'
+  ],
+  notes: [
+    'Exact: children have 20 baby (primary) teeth and adults normally have 32 teeth, counting the four wisdom teeth, which come late or not at all, so the game says "up to 32" (MyHealth Alberta, HealthHub Singapore). Baby teeth start to loosen at about age 6, sometimes at 5 or 7 (Mayo Clinic, Morgridge Institute). The permanent tooth under a baby tooth dissolves ("resorbs") its root and pushes it out (Morgridge Institute); the game says "melts away". A mouse has 16 teeth, four of them incisors that grow for life and are worn down by gnawing (Colorado State University; A-Z Animals). A rabbit has 28 teeth, and they also keep growing (House Rabbit Society). Luis Coloma wrote the story of Ratoncito Pérez in 1894 for King Alfonso XIII of Spain, who had lost a tooth at age 8; in the story the mouse lives with his family in a box of cookies in a sweet shop in Madrid. In 2003 the city of Madrid put a plaque at Calle del Arenal 8, and there is a small museum (Madrid tourism office).',
+    'Where sources differ or are thin: (1) Japan: most sources say a lower tooth is thrown up onto the roof and an upper tooth down, under the floor or to the ground, so the new teeth grow in straight; one travel site describes it less clearly, and not every family does it, so the game says "many kids". (2) Why a mouse: writers on folklore explain the tooth mouse, known from France and Spain to Russia and Mexico, as a wish for teeth as strong as a rodent\'s; this is the usual explanation, not something anyone wrote down at the start. The French mouse, La Petite Souris, is drawn in the picture but not named in the text. (3) The earliest known printed "tooth fairy" is in the Chicago Tribune of September 27, 1908; one article names a 1927 play instead. The math shot counts 132 years since 1894 and 118 years since 1908, as of 2026. (4) Baby teeth are all gone by about age 11 to 13, depending on the source; the game gives no end age.',
+    'Simplified or left out for children: the game describes each custom as something families do and takes no side on mice or fairies. It does not say what the mouse or the fairy leaves, except "gifts" in the made-up brain teaser. Coloma\'s story was first printed years later (1902), and the king in it is called Buby; neither is in the game. Spain is one of many Spanish-speaking countries with the mouse. Only a mouse\'s four front teeth keep growing, not its back teeth. In the first toy the root shrinks in three steps; really it takes months. In the gnawing test, "no gnawing" makes the teeth too long to bite with, which is true for pet rodents with nothing to chew, but the picture is exaggerated and a real mouse always finds something to gnaw.',
+    'Made-up situations: the 8 mice, the 15 teeth already counted, the nine and six grown-ups (32 teeth each, 288 and 192), the pattern of coins and stickers and the 6 houses a night are invented for the math. The pictures use plain stand-in people; the boy with a crown is not a likeness of the real king, and the mouse is an original drawing.'
+  ],
+  sources: [
+    { t: 'Wikipedia: Ratoncito Pérez', u: 'https://en.wikipedia.org/wiki/Ratoncito_P%C3%A9rez' },
+    { t: 'Madrid tourism office: Ratón Pérez House Museum', u: 'https://www.esmadrid.com/en/tourist-information/raton-perez-house-musuem' },
+    { t: 'Wikipedia: Tooth fairy (customs around the world)', u: 'https://en.wikipedia.org/wiki/Tooth_fairy' },
+    { t: 'Morgridge Institute, Blue Sky Science: How and why do our teeth fall out?', u: 'https://morgridge.org/?p=3511' },
+    { t: 'MyHealth Alberta: Tooth development in children', u: 'https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=ug3196' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', TAN = '#C9955A', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', PAPER = '#FFF8E7', GRASS = '#9BCB6B', WHITE = '#FFFFFF', GRAY = '#A9AEC2', PINK = '#F4A6B7', GUM = '#F28CA0', CREAM = '#FFF3D6', PURPLE = '#7B2CBF';
+  function line(x1, y1, x2, y2, w, color){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function arrow(x1, y1, x2, y2, color){
+    const a = Math.atan2(y2-y1, x2-x1), h = 12;
+    return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'M'+(x2-h*Math.cos(a-0.5))+' '+(y2-h*Math.sin(a-0.5))+'L'+x2+' '+y2+'L'+(x2-h*Math.cos(a+0.5))+' '+(y2-h*Math.sin(a+0.5))+'" fill="none" stroke="'+(color||BLUE)+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  /* a tooth: the top of its crown is at (x, y). w = width, h = crown height, r = root length, up = true puts the roots on top (a top tooth) */
+  function tooth(x, y, w, h, r, fill, rot){
+    let s = '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+')">';
+    if(r > 0) s += '<path d="M'+(-w/2+3)+' '+(h-6)+'L'+(-w/4)+' '+(h+r)+'L-2 '+(h-6)+'zM2 '+(h-6)+'L'+(w/4)+' '+(h+r)+'L'+(w/2-3)+' '+(h-6)+'z" fill="'+(fill||WHITE)+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<path d="M'+(-w/2)+' '+(h*0.3)+'q0 '+(-h*0.36)+' '+(w/4)+' '+(-h*0.3)+'q'+(w/4)+' '+(h*0.12)+' '+(w/2)+' 0q'+(w/4)+' '+(-h*0.06)+' '+(w/4)+' '+(h*0.3)+'V'+(h-8)+'q0 8 -8 8H'+(-w/2+8)+'q-8 0 -8 -8z" fill="'+(fill||WHITE)+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    return s + '</g>';
+  }
+  /* a mouse from the side, feet on (x, y). k = size, dir = 1 faces right */
+  function mouse(x, y, k, dir, o){
+    o = o || {};
+    let s = '<g transform="translate('+x+' '+y+') scale('+(k*(dir||1))+' '+k+')">';
+    s += '<path d="M-32 -14q-30 4 -34 -18" fill="none" stroke="'+PINK+'" stroke-width="5" stroke-linecap="round"/>';
+    s += '<ellipse cx="0" cy="-22" rx="34" ry="21" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    s += '<circle cx="26" cy="-52" r="13" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="26" cy="-52" r="7" fill="'+PINK+'"/>';
+    s += '<path d="M18 -42q22 -10 40 12q-14 12 -38 6z" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+    s += '<circle cx="40" cy="-34" r="3" fill="'+INK+'"/><circle cx="58" cy="-30" r="4" fill="'+PINK+'" stroke="'+INK+'" stroke-width="1.5"/>';
+    s += '<rect x="44" y="-22" width="6" height="8" rx="1.5" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="1.5"/>';
+    s += '<ellipse cx="-16" cy="-2" rx="10" ry="4" fill="'+PINK+'" stroke="'+INK+'" stroke-width="1.5"/><ellipse cx="18" cy="-2" rx="10" ry="4" fill="'+PINK+'" stroke="'+INK+'" stroke-width="1.5"/>';
+    if(o.crown) s += '<path d="M14 -64l2 -14l8 8l6 -10l6 10l8 -8l2 14z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>';
+    return s + '</g>';
+  }
+  /* a big mouse face seen from the front, centered on (x, y). L = how long the two top front teeth are */
+  function face(x, y, L){
+    let s = '<circle cx="'+(x-62)+'" cy="'+(y-58)+'" r="36" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/><circle cx="'+(x+62)+'" cy="'+(y-58)+'" r="36" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/><circle cx="'+(x-62)+'" cy="'+(y-58)+'" r="20" fill="'+PINK+'"/><circle cx="'+(x+62)+'" cy="'+(y-58)+'" r="20" fill="'+PINK+'"/>';
+    s += '<ellipse cx="'+x+'" cy="'+y+'" rx="84" ry="72" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/>';
+    s += '<circle cx="'+(x-30)+'" cy="'+(y-22)+'" r="8" fill="'+INK+'"/><circle cx="'+(x+30)+'" cy="'+(y-22)+'" r="8" fill="'+INK+'"/>';
+    s += line(x-24, y+10, x-110, y-2, 2.5) + line(x-24, y+16, x-110, y+24, 2.5) + line(x+24, y+10, x+110, y-2, 2.5) + line(x+24, y+16, x+110, y+24, 2.5);
+    s += '<ellipse cx="'+x+'" cy="'+(y+44)+'" rx="30" ry="20" fill="#5A2A3A" stroke="'+INK+'" stroke-width="3"/>';
+    s += '<rect x="'+(x-13)+'" y="'+(y+52)+'" width="12" height="12" rx="2" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="'+(x+1)+'" y="'+(y+52)+'" width="12" height="12" rx="2" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    s += '<rect x="'+(x-15)+'" y="'+(y+24)+'" width="14" height="'+L+'" rx="3" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="'+(x+1)+'" y="'+(y+24)+'" width="14" height="'+L+'" rx="3" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    s += '<ellipse cx="'+x+'" cy="'+(y+16)+'" rx="14" ry="10" fill="'+PINK+'" stroke="'+INK+'" stroke-width="3"/>';
+    return s;
+  }
+  function ground(color){ return '<rect y="246" width="640" height="54" fill="'+(color||GRASS)+'"/>'; }
+  function kid(x, y, color, up, k){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up)+'</g>'; }
+  function star(x, y, r, color){
+    let d = '';
+    for(let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, q = i%2 ? r*0.45 : r; d += (i?'L':'M') + (x+q*Math.cos(a)).toFixed(1) + ' ' + (y+q*Math.sin(a)).toFixed(1); }
+    return '<path d="'+d+'z" fill="'+(color||GOLD)+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>';
+  }
+  /* toy 1 picture: the gum cut open. s = step 0 to 4 */
+  function pushPic(s){
+    const rootLen = [58, 30, 6, 0, 0][s], newTop = [228, 204, 180, 160, 104][s];
+    let p = '<rect y="150" width="640" height="150" fill="'+GUM+'"/><path d="M0 150H640" stroke="'+INK+'" stroke-width="3"/>';
+    [150, 235, 405, 490].forEach(x=>{ p += tooth(x, 104, 62, 56, 70, WHITE); });
+    p += '<rect y="151.5" width="640" height="6" fill="'+GUM+'" opacity="0"/>';
+    /* the grown-up tooth, coming up */
+    p += tooth(320, newTop, 68, 58, s===4 ? 70 : 30, CREAM);
+    if(s < 3) p += tooth(320, 112, 50, 46, rootLen, WHITE, s===2 ? 10 : 0);
+    if(s === 2) p += '<path d="M276 104q-8 12 0 24M364 104q8 12 0 24" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>';
+    if(s === 3) p += tooth(396, 30, 50, 46, 0, WHITE, 24) + A.text(300, 62, 30, 'POP!', RED);
+    p += A.tag(20, 20, 130, s < 3 ? 'baby tooth' : s===3 ? 'It is out!' : 'All done!');
+    if(s < 3) p += line(150, 40, 300, 118, 3, INK);
+    if(s === 4) p += A.tag(430, 20, 190, 'the grown-up tooth') + line(470, 48, 346, 112, 3, INK);
+    else p += A.tag(440, 256, 180, 'grown-up tooth') + line(440, 268, 360, newTop + 30, 3, INK);
+    return p;
+  }
+  /* toy 2 picture: the mouse and its front teeth. m = 0 not tried, 1 a lot, 2 a little, 3 none */
+  function gnawPic(m){
+    const L = [22, 22, 46, 84][m];
+    let p = '<rect width="640" height="300" fill="'+PAPER+'"/>' + face(230, 120, L);
+    if(m === 1 || m === 2){
+      p += '<rect x="420" y="150" width="150" height="70" rx="8" fill="'+TAN+'" stroke="'+INK+'" stroke-width="3"/>';
+      const bites = m === 1 ? [430, 452, 474, 496, 518, 540] : [440, 500];
+      bites.forEach(x=>{ p += '<path d="M'+x+' 150q10 22 20 0z" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="2.5"/>'; });
+      p += A.text(495, 244, 16, m === 1 ? 'lots of bites' : 'a few bites', INK);
+    }
+    if(m === 3) p += A.text(495, 190, 16, 'nothing to gnaw', INK);
+    p += A.tag(390, 30, 230, ['Pick one to test!', 'Teeth: short and sharp', 'Teeth: getting long', 'Teeth: way too long!'][m]);
+    return p;
+  }
+  /* toy 3 picture: a mouth of grown-up teeth. n = teeth counted so far (0 to 32) */
+  function countPic(n){
+    let p = '<rect width="640" height="300" fill="'+PAPER+'"/><rect x="40" y="70" width="560" height="170" rx="60" fill="#B8475C" stroke="'+INK+'" stroke-width="4"/>';
+    for(let i=0;i<32;i++){
+      const top = i < 16, c = i % 16, x = 66 + c*32, y = top ? 84 : 186, on = i < n;
+      p += '<rect x="'+x+'" y="'+y+'" width="28" height="40" rx="7" fill="'+(on ? WHITE : 'none')+'" stroke="'+(on ? INK : '#F4C6CF')+'" stroke-width="2.5"'+(on ? '' : ' stroke-dasharray="5 5"')+'/>';
+    }
+    p += A.text(320, 164, 18, '16 on top, 16 below', WHITE);
+    return p + A.tag(240, 22, 160, n ? n + ' teeth' : 'Ready? Count!');
+  }
+
+  window.SCENES = {
+    pop(){
+      let s = ground() + kid(150, 262, BLUE, true, 2.4);
+      s += tooth(330, 70, 80, 70, 0, WHITE, 14);
+      s += '<path d="M270 60l-22 -14M276 120l-26 8M400 54l22 -16M404 122l26 6M334 36v-24" stroke="'+GOLD+'" stroke-width="5" stroke-linecap="round"/>';
+      s += A.text(500, 110, 40, 'POP!', RED);
+      return A.frame(s + A.tag(380, 190, 230, 'Now what do I do with it?') + A.tag(60, 30, 150, 'My tooth is out!'));
+    },
+    roof(){
+      let s = ground();
+      s += '<rect x="230" y="130" width="200" height="100" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3"/><path d="M200 132q120 -90 260 0z" fill="'+RED+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<rect x="230" y="230" width="200" height="18" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/><rect x="246" y="248" width="12" height="14" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2"/><rect x="402" y="248" width="12" height="14" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2"/>';
+      s += '<rect x="304" y="160" width="52" height="70" fill="#BFE3FA" stroke="'+INK+'" stroke-width="3"/>' + line(330, 160, 330, 230, 2.5);
+      s += kid(130, 262, GREEN, true, 2) + kid(530, 262, PURPLE, false, 2);
+      s += tooth(196, 74, 26, 24, 0, WHITE, -16) + arrow(150, 170, 190, 112, BLUE);
+      s += tooth(456, 262, 26, 24, 0, WHITE, 180) + arrow(506, 220, 470, 250, BLUE);
+      return A.frame(s + A.tag(20, 24, 250, 'Bottom tooth: UP to the roof') + A.tag(366, 24, 264, 'Top tooth: DOWN, under the floor'));
+    },
+    mouse(){
+      let s = '<rect width="640" height="300" fill="'+PAPER+'"/>' + face(240, 140, 30);
+      s += tooth(470, 150, 60, 54, 0, WHITE, 10) + '<path d="M440 136l-14 -12M506 132l14 -14M474 120v-18" stroke="'+GOLD+'" stroke-width="5" stroke-linecap="round"/>';
+      s += A.tag(400, 236, 180, 'A tooth for me?');
+      return A.frame(s + A.tag(400, 30, 220, '4 front teeth: 2 up, 2 down') + line(430, 58, 262, 172, 3, INK) + line(430, 58, 262, 196, 3, INK));
+    },
+    wish(){
+      let s = ground('#D9C7A2') + kid(190, 266, BLUE, false, 2.6);
+      s += tooth(262, 176, 30, 28, 0, WHITE) + line(214, 214, 252, 200, 6, BLUE);
+      s += mouse(440, 266, 1.5, -1);
+      s += '<path d="M330 150q0 -16 14 -16q12 0 14 12q14 -2 14 12q0 12 -14 12h-28q-12 -4 0 -20z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5" opacity="0"/>';
+      return A.frame(s + A.tag(60, 30, 320, 'Make my new tooth strong like yours!') + A.tag(410, 100, 200, '16 small, tough teeth') + line(470, 128, 372, 232, 3, INK));
+    },
+    king(){
+      let s = '<rect y="230" width="640" height="70" fill="#D9C7A2"/>';
+      /* the boy king: a plain figure with a crown */
+      s += kid(120, 262, PURPLE, false, 2.6) + '<path d="M100 164l4 -22l10 12l6 -16l6 16l10 -12l4 22z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      /* the story book */
+      s += '<path d="M210 150q40 -16 80 0v90q-40 -16 -80 0zM290 150q40 -16 80 0v90q-40 -16 -80 0z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M224 172q26 -8 52 0M224 190q26 -8 52 0M224 208q26 -8 52 0M304 172q26 -8 52 0M304 190q26 -8 52 0" fill="none" stroke="'+GRAY+'" stroke-width="3" stroke-linecap="round"/>';
+      /* the cookie box with the mouse inside */
+      s += '<rect x="440" y="190" width="170" height="80" rx="8" fill="'+RED+'" stroke="'+INK+'" stroke-width="3"/><path d="M440 190l20 -40h170l-20 40z" fill="'+TAN+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + A.text(525, 250, 20, 'COOKIES', WHITE);
+      s += mouse(540, 152, 0.9, -1);
+      return A.frame(s + A.tag(200, 30, 180, 'Madrid, 1894') + A.tag(200, 252, 190, 'a story for the king') + A.tag(440, 40, 180, 'Pérez lives here!'));
+    },
+    fairy(){
+      let s = A.nightSky() + '<rect y="230" width="640" height="70" fill="#3B2A5A"/>';
+      s += '<rect x="120" y="180" width="400" height="70" rx="12" fill="'+BLUE+'" stroke="'+INK+'" stroke-width="3"/><rect x="100" y="140" width="30" height="120" rx="6" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/><rect x="510" y="170" width="24" height="90" rx="6" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/>';
+      s += '<rect x="140" y="150" width="130" height="44" rx="18" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>';
+      s += '<circle cx="230" cy="150" r="20" fill="#F1C9A5" stroke="'+INK+'" stroke-width="2.5"/><path d="M220 150q4 4 8 0M232 150q4 4 8 0" fill="none" stroke="'+INK+'" stroke-width="2" stroke-linecap="round"/>';
+      s += tooth(168, 200, 22, 20, 0, WHITE);
+      s += star(400, 80, 20) + star(350, 110, 10) + star(310, 136, 7) + star(272, 164, 5);
+      s += A.text(470, 150, 18, 'zzz', WHITE);
+      return A.frame(s + A.tag(40, 60, 200, 'a tooth under the pillow') + line(150, 88, 166, 198, 3, WHITE) + A.tag(400, 256, 200, '20 baby teeth in all'), true);
+    },
+    home(){
+      let s = '<rect width="640" height="300" fill="'+PAPER+'"/><rect y="250" width="640" height="50" fill="#D9C7A2"/>';
+      s += '<rect x="340" y="40" width="190" height="210" rx="90" fill="#BFE3FA" stroke="'+BROWN+'" stroke-width="10"/>';
+      /* a smile in the mirror */
+      s += '<circle cx="435" cy="140" r="62" fill="#F1C9A5" stroke="'+INK+'" stroke-width="3"/><circle cx="412" cy="122" r="6" fill="'+INK+'"/><circle cx="458" cy="122" r="6" fill="'+INK+'"/>';
+      s += '<path d="M398 150h74q0 36 -37 36t-37 -36z" fill="#5A2A3A" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      [402, 416, 444, 458].forEach(x=>{ s += '<rect x="'+x+'" y="151" width="12" height="13" rx="2" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="1.5"/>'; });
+      s += kid(190, 262, GREEN, true, 2.6);
+      return A.frame(s + A.tag(60, 40, 220, 'One, two, three, four...') + A.tag(60, 84, 110, 'A gap!') + line(170, 98, 430, 158, 3, INK));
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  window.TOYS = {
+    push: {
+      title: 'Your turn: push the new tooth up', cap: 'Tap to push the grown-up tooth. Watch the root of the baby tooth!', hint: 'Keep pushing until the new tooth is all the way up.',
+      init(box, api){
+        let s=0;
+        const say = ['Here is the gum, cut open so you can peek. The grown-up tooth hides under the baby tooth. Tap to push!', 'Push! The grown-up tooth moves up. The baby tooth\'s root is melting away.', 'Push! The root is almost gone. Now the baby tooth wobbles.', 'POP! No root, no grip. The baby tooth is out. One more push!', 'The grown-up tooth fills the gap. It is bigger, and it is made to last.'];
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Push!</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), msg=box.querySelector('.msg');
+        function draw(){ pic.innerHTML = A.frame(pushPic(s)); msg.textContent = say[s]; btn.textContent = s<4 ? 'Push!' : 'Done!'; }
+        btn.onclick=()=>{ if(s>=4) return; s++; draw(); if(s>=4){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    },
+    gnaw: {
+      title: 'Your turn: test the mouse teeth', cap: 'Change how much the mouse gnaws. Try all three!', hint: 'Try all three buttons first.',
+      init(box, api){
+        let last=0; const tried={};
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn" data-n="1">Gnaw a lot</button><button class="btn small toybtn" data-n="2">Gnaw a little</button><button class="btn small toybtn" data-n="3">No gnawing</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+        function draw(){
+          pic.innerHTML = A.frame(gnawPic(last));
+          bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+          msg.textContent = !last ? 'A mouse\'s front teeth grow a tiny bit every day. What keeps them short? Pick one!'
+            : last===1 ? 'Gnaw, gnaw, gnaw! The teeth wear down as fast as they grow. They stay short and sharp.'
+            : last===2 ? 'Only a few bites. The teeth grow faster than they wear down, so they get longer.'
+            : 'No gnawing at all! The teeth grow and grow. Now they are too long to bite with. A mouse HAS to gnaw.';
+        }
+        bs.forEach(b=>{ b.onclick=()=>{
+          const n=+b.dataset.n; if(tried[n]) return;
+          tried[n]=true; last=n; draw();
+          if(tried[1] && tried[2] && tried[3]) api.done();
+        }; });
+        draw();
+      }
+    },
+    count: {
+      title: 'Your turn: count the grown-up teeth', cap: 'Tap to add 4 teeth. Count by 4s!', hint: 'Keep counting until the mouth is full.',
+      init(box, api){
+        let n=0;
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Add 4 teeth</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), msg=box.querySelector('.msg');
+        function draw(){
+          pic.innerHTML = A.frame(countPic(n));
+          msg.textContent = n===0 ? 'An empty grown-up mouth. Tap to put in 4 teeth at a time!'
+            : n===16 ? '16! The top row is full. Now the bottom row.'
+            : n===20 ? '20! A kid\'s mouth would be full now. A grown-up has room for more. Keep going!'
+            : n===32 ? '32! That is 12 more than a kid has. The last 4 are called wisdom teeth, and they come in last of all.'
+            : n + '! Count on by 4s.';
+          btn.textContent = n<32 ? 'Add 4 teeth' : 'Done!';
+        }
+        btn.onclick=()=>{ if(n>=32) return; n+=4; draw(); if(n>=32){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
