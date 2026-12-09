@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #17 · The Water That Cuts Steel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 17: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 17, code: 'LDK-017', date: '2026-12-09', week: '2026-W50',
+  title: 'The Water That Cuts Steel',
+  theme: 'How things work',
+  pw: 'cmVjaWxTIHJlcGFpRCBjaW5vc3JlcHVTIHl0dGlyRw==',
+  sprint: { level: 1 },
+  lede: 'Water is soft. You can poke your finger right through it! So how can water cut STEEL? It took three tricks.',
+  guess: { q: 'A machine pushes water so hard that it can cut. How many times harder does it push than the tap in your kitchen?', answer: 1000, close: 150 },
+  pages: [
+    { scene: 'wish',  text: 'Years ago, Norman Franz, a forest {engineer|A person who plans and builds machines, bridges and other useful things.}, had a wild idea: cut trees into boards with WATER! But water from a hose just splashes. Problem!' },
+    { toy: 'squeeze', text: 'Trick 1: squeeze! Push water through a smaller hole, and it shoots out faster. Your turn: test three holes.' },
+    { scene: 'jewel', text: 'So the hole got TINY, about as thin as a hair. Trick 2: push HARD, with a giant pump! Now the water shot out in a thin jet, and it was {supersonic|Say: soo-per-SON-ik. Faster than sound.}.' },
+    { toy: 'test',    text: 'The thin jet could cut! But cut what? Your turn: aim it at paper, a diaper and steel.' },
+    { scene: 'idea',  text: 'Steel won. So another engineer, Mohamed Hashish, tried Trick 3: put {grit|Tiny hard bits, like grains of sand.} in the jet! He asked his boss for 3 months to make it work. And he did it!',
+      quick: { q: 'In a made-up lab, a team runs 7 tests each month for 3 months. How many tests is that?', expr: '3 × 7 =', answer: 21,
+               hint: 'Count by 7s, three times.', fb: '[[3 × 7 = 21]] tests. Try, look, fix, try again!' } },
+    { scene: 'grit',  text: 'The usual grit is crushed {garnet|Say: GAR-net. A hard, dark red stone. Crushed up, it looks like red sand.}. The fast water throws the hard grains at the steel, and they scrape it away, bit by bit. A thing that scrapes like that is called an {abrasive|Say: uh-BRAY-siv. Something hard and rough that scrapes, like sandpaper.}.' },
+    { scene: 'pump',  text: 'How hard is the push? Your kitchen tap pushes water with a {pressure|How hard something pushes. It is counted in psi: pounds of push on each square inch.} of about 60 psi. The machine pushes with 60,000 psi. That is **1,000** times harder!', guessBack: true,
+      quick: { q: 'A tap pushes water with a pressure of 60. The air in a soccer ball pushes with about 13. How much more is the tap?', expr: '60 − 13 =', answer: 47,
+               hint: 'Start with the ones. You cannot take 3 from 0, so trade one ten for ten ones first.', fb: '[[60 − 13 = 47]] more. And the cutting machine beats them both by a LOT.' } },
+    { toy: 'pump',    text: 'Your turn: pump it up! Count by 100s and watch the gritty jet dig into the steel.' },
+    { scene: 'today', text: 'Squeeze, push, grit: now water cuts steel, stone and glass! And the machine only sips. It uses about 1 gallon of water a minute.',
+      quick: { q: 'The jet uses 1 gallon a minute. It cuts for 28 minutes, then for 35 more. How many gallons is that?', expr: '28 + 35 =', answer: 63,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[28 + 35 = 63]] minutes, so 63 gallons.' } },
+    { scene: 'home',  text: '**Try it at home!** In the bath, fill a squeeze bottle with water. Squeeze soft, then squeeze hard. Which jet flies farther?',
+      bonus: 'Bonus fact: Plain water jets, with no grit, slice carrots and fish in food factories.' }
+  ],
+  riddle: { q: 'I am paper, but nobody writes on me. I am covered in grit, and I rub wood until it is smooth. What am I?', accept: ['sandpaper', 'sand paper', 'sandpap', 'sand pap', 'sanpap', 'sandpep', 'sand-pap', 'sandpa', 'sanpaper', 'sandpeper'], answer: 'sandpaper',
+            hint: 'Its name starts with the stuff you find on a beach.', explain: 'Sandpaper! It is paper with hard grit glued on. Rub it on wood, and the grit scrapes the bumps away.' },
+  shots: {
+    1: { q: 'Why did Mohamed Hashish put grit in the water jet?',
+         opts: ['The plain water jet cut paper and diapers, but it could not cut steel', 'The grit made the pump push 1,000 times harder', 'The grit made the hole thinner than a hair', 'The water was lonely and wanted some friends'], a: 0,
+         hint: 'Think of the test with the plain jet. What won?', fb: 'Plain water sliced soft things, but steel won. The jet needed something hard to scrape with, so he added grit.' },
+    2: { q: 'How does the gritty jet cut steel?',
+         opts: ['The water gets so hot that the steel melts', 'The water soaks in and makes the steel soft, like wet paper', 'The grit tickles the steel until it gives up', 'The fast water throws hard grains that scrape the steel away'], a: 3,
+         hint: 'Think of what an abrasive does.', fb: 'The fast water throws hard grains of garnet at the steel. They scrape it away, bit by bit. Nothing melts!' },
+    order: { q: 'How does the machine cut steel? Tap the cards in order, from first to last.',
+             cards: ['A giant pump pushes the water very hard.', 'The water squeezes through a tiny hole.', 'A thin jet shoots out, faster than sound.', 'Grit is pulled into the fast jet.', 'The grains scrape through the steel.'],
+             hint: 'It starts at the pump. The grit comes in after the tiny hole.', fb: 'The pump pushes, the tiny hole squeezes, and the jet shoots out. Then the grit joins in and scrapes through the steel.' },
+    math: { q: 'The machine uses 1 gallon of water a minute. On Monday it cuts for 253 minutes. On Tuesday it cuts for 165 minutes. How many gallons is that in all?',
+            stack: ['253', '+ 165'], answer: 418,
+            hint: 'Start with the ones. Then add the tens. If they make ten or more, one hundred moves over.',
+            fb: '[[253 + 165 = 418]] gallons in two days of cutting.' },
+    coach: { q: 'You are the coach! Tell your team: How can soft water cut hard steel?', starter: 'A pump pushes the water...',
+             ideas: ['a pump pushes the water very hard through a tiny hole, so it shoots out in a thin jet that is faster than sound', 'hard grit (crushed garnet) is added to the jet, and the fast grains scrape the steel away bit by bit'],
+             rubric: ['I said a pump pushes the water very hard.', 'I said the water goes through a tiny hole and comes out very fast.', 'I said hard grit in the jet scrapes the steel away.'],
+             model: 'A pump pushes the water very hard through a tiny hole. It shoots out in a thin jet that is faster than sound. Hard grit in the jet scrapes the steel away, bit by bit.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! In a made-up factory, a plain water jet trims 367 diapers before lunch and 256 diapers after lunch. How many diapers is that?', stack: ['367', '+ 256'], answer: 623,
+        hint: 'Start with the ones: [[7 + 6 = 13]]. Write the 3 and carry 1 ten.', fb: '[[367 + 256 = 623]] diapers. You carried two times!' },
+      { kind: 'tap', q: 'Brain teaser! Three jets cut steel. The red jet finishes before the blue jet. The green jet finishes after the blue jet. Which jet finishes last?', opts: ['The red jet', 'The blue jet', 'The green jet', 'They all tie'], a: 2,
+        hint: 'Put three fingers in a row: who is first, who is in the middle?', fb: 'The green jet! Red is first, blue is in the middle, and green comes after blue.' }
+    ],
+    golden: { q: 'In a made-up shop, 9 machines cut steel. Each machine has 3 jets. How many jets is that?', expr: '3 × 9 =', answer: 27,
+              hint: 'You know [[3 × 10]]. Then take one 3 away.', fb: '[[3 × 9 = 27]] jets, all hissing at once!' }
+  },
+  lesson: 'Today\'s story, "The Water That Cuts Steel": Water is soft, but a machine can cut steel with it. It took three tricks. Trick 1: squeeze. Water pushed through a smaller hole shoots out faster. Norman Franz, a forest engineer, wanted to cut trees into boards with water. The hole became tiny, about as thin as a hair. Trick 2: push hard with a pump. The water shoots out in a thin jet that is supersonic, which means faster than sound. That plain jet cut soft things like paper and diapers, but not steel. Trick 3: grit. An engineer named Mohamed Hashish put grit in the jet. He asked his boss for 3 months to make it work, and he did. The usual grit is crushed garnet, a hard, dark red stone. The fast water throws the grains at the steel and they scrape it away bit by bit. Something that scrapes like that is an abrasive. A kitchen tap pushes water with a pressure of about 60 psi. The machine pushes with 60,000 psi, 1,000 times harder. Now water cuts steel, stone and glass, with about 1 gallon of water a minute. Plain jets slice carrots and fish.',
+  chips: ['How can water cut steel?', 'What is grit?', 'What is garnet?', 'Why is the hole so tiny?', 'What does supersonic mean?'],
+  helperQA: [
+    { q: 'How can water cut steel?', a: 'A pump pushes water very hard through a tiny hole, so it shoots out faster than sound. Hard grit in the jet scrapes the steel away, bit by bit.' },
+    { q: 'What is garnet?', a: 'Garnet is a hard, dark red stone. Crushed into tiny grains, it is the grit that the water jet throws at the steel.' }
+  ],
+  dinner: [
+    'A machine can cut steel with water: a pump pushes the water about 1,000 times harder than a kitchen tap.',
+    'The water squeezes through a hole about as thin as a hair and shoots out faster than sound.',
+    'Water alone cannot cut steel, so the jet carries crushed garnet, a hard red stone that scrapes the steel away.'
+  ],
+  notes: [
+    'Exact, or as the sources give it: Norman Franz was a forestry engineer who wanted a better way to cut lumber and showed that water under very high pressure makes a supersonic stream that can cut wood (Flow, a maker of these machines; Wikipedia). Mohamed Hashish, an engineer born in Egypt who joined Flow in 1979, is known as the father of the abrasive water jet; in Flow\'s own history he says he asked for three months to build a working one and won the bet. The first such machines were sold in the early 1980s. The usual grit is garnet, a hard mineral that is most often dark red to reddish brown, and it is also the grit on some sandpaper (University of Minnesota). The grit is pulled into the stream after the tiny hole, as the order shot says. A water jet cutter uses about half a gallon to 1 gallon of water a minute (Wikipedia); the game says "about 1 gallon".',
+    'Rounded, or where sources differ: (1) Pressure. Homes usually get water at 40 to 80 psi (City of Portland water bureau), so the game says "about 60". Cutting pumps run from about 30,000 to more than 90,000 psi, and 60,000 is the figure Modern Machine Shop gives for a common pump. So "1,000 times" is a fair round number, not an exact one. A soccer ball is pumped to 8.5 to 15.6 psi (Laws of the Game); the game says "about 13". (2) When. Flow dates Franz\'s work to the 1950s, Wikipedia to the late 1960s and early 1970s, so the game says "years ago" and gives no date for Hashish\'s idea (late 1970s to about 1980). (3) The hole. Franz made holes as small as 0.002 inch and a hair is about 0.003 inch; today\'s holes are about 0.004 to 0.010 inch, one to three hairs wide, so "about as thin as a hair". (4) Speed. Sources say two to almost four times the speed of sound; the game says only "faster than sound". (5) How thick. Sources give 6 to 12 inches of steel; the game gives no number.',
+    'Simplified or left out for children: the story is told as three tricks in a tidy order. Really the small hole and the high pressure came together, and many people worked on each step; water was already cutting paper in a Wisconsin mill in 1933, and others had mixed grit into water for cleaning in the 1930s. In Mr. Hashish\'s own account the first grit he tried came from an ashtray; that is left out. The first toy (three holes) shows what happens with a garden hose and your thumb: with the tap turned on the same, a smaller opening lets less water through, the push behind the opening builds up, and the stream comes out faster. The second toy is right for a plain water jet, which is how factories cut paper, diapers and food; it does not cut through steel. In the third toy the cut gets deeper as the push grows, which is true, but a real machine also cuts steel at less than full pressure, only more slowly.',
+    'Made-up situations: the lab with 7 tests a month, the 28 and 35 minutes, the 253 and 165 minutes, the 367 and 256 diapers, the three colored jets and the shop with 9 machines of 3 jets each are invented for the math. The pictures use plain stand-in people and are not a likeness of anyone.'
+  ],
+  sources: [
+    { t: 'Flow: How It All Began, the origins of waterjet', u: 'https://flowwaterjet.com/explore/how-it-all-began-the-origins-of-waterjet' },
+    { t: 'Modern Machine Shop: Machining 101, What is waterjet cutting?', u: 'https://mmsonline.com/articles/machining-101-what-is-waterjet-cutting' },
+    { t: 'Wikipedia: Water jet cutter', u: 'https://en.wikipedia.org/wiki/Water_jet_cutter' },
+    { t: 'University of Minnesota, Common Minerals: Garnet', u: 'https://commonminerals.esci.umn.edu/minerals-g-m/garnet' },
+    { t: 'City of Portland Water Bureau: Water pressure and flow', u: 'https://www.portland.gov/water/drinking-water-quality/troubleshooting-drinking-water-quality-home/water-pressure-and-flow' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', TAN = '#C9955A', BLUE = '#1D4ED8', WATER = '#3B9BF5', GREEN = '#1F9D6B', GOLD = '#F2B632', PAPER = '#FFF8E7', GRASS = '#9BCB6B', WHITE = '#FFFFFF', GRAY = '#A9AEC2', STEEL = '#7D849C', GARNET = '#B0203A', FLOOR = '#D9C7A2';
+  let cid = 0;
+  function line(x1, y1, x2, y2, w, color){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function ground(color){ return '<rect y="246" width="640" height="54" fill="'+(color||GRASS)+'"/>'; }
+  function kid(x, y, color, up, k){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up)+'</g>'; }
+  function bg(){ return '<rect width="640" height="300" fill="'+PAPER+'"/>'; }
+  /* the cutting head: a gray tube coming down from the top, with its tip at (x, tip) */
+  function nozzle(x, tip){
+    return '<rect x="'+(x-26)+'" y="-4" width="52" height="'+(tip-22)+'" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/>'
+      + '<path d="M'+(x-26)+' '+(tip-26)+'h52l-18 26h-16z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  function jet(x, y1, y2, w){ return '<path d="M'+x+' '+y1+'V'+y2+'" stroke="'+WATER+'" stroke-width="'+(w||4)+'"/>'; }
+  function grain(x, y, r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||4)+'" fill="'+GARNET+'" stroke="'+INK+'" stroke-width="1.5"/>'; }
+  function splash(x, y){ return '<path d="M'+(x-6)+' '+y+'q-22 -22 -44 -6M'+(x+6)+' '+y+'q22 -22 44 -6M'+(x-4)+' '+(y-2)+'q-10 -30 -30 -34M'+(x+4)+' '+(y-2)+'q10 -30 30 -34" fill="none" stroke="'+WATER+'" stroke-width="5" stroke-linecap="round"/>'; }
+  function star(x, y, r, fill){
+    let d = '';
+    for(let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, q = i%2 ? r*0.45 : r; d += (i?'L':'M') + (x+q*Math.cos(a)).toFixed(1) + ' ' + (y+q*Math.sin(a)).toFixed(1); }
+    return '<path d="'+d+'z" fill="'+fill+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+  }
+  /* a round dial. f = 0 (empty) to 1 (full) */
+  function gauge(cx, cy, r, f, hot){
+    let s = '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="4"/>';
+    for(let i=0;i<=10;i++){ const a = Math.PI*(1 + i/10); s += line(cx + r*0.78*Math.cos(a), cy + r*0.78*Math.sin(a), cx + r*0.92*Math.cos(a), cy + r*0.92*Math.sin(a), 3, i>=8 ? RED : INK); }
+    const a = Math.PI*(1 + f);
+    s += line(cx, cy, cx + r*0.7*Math.cos(a), cy + r*0.7*Math.sin(a), 6, hot ? RED : BLUE) + '<circle cx="'+cx+'" cy="'+cy+'" r="8" fill="'+INK+'"/>';
+    return s;
+  }
+  /* toy 1 picture: water from a pipe. m = 0 not tried, 1 big hole, 2 small hole, 3 tiny hole */
+  function squeezePic(m){
+    const land = [0, 230, 400, 590][m], w = [0, 20, 10, 4][m], gap = [0, 30, 16, 6][m];
+    let p = ground() + '<rect x="-4" y="104" width="94" height="52" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/><rect x="0" y="113" width="86" height="34" fill="'+WATER+'"/>';
+    p += '<rect x="84" y="100" width="14" height="60" fill="'+INK+'"/>';
+    if(m){
+      p += '<rect x="84" y="'+(130-gap/2)+'" width="14" height="'+gap+'" fill="'+WATER+'"/>';
+      p += '<path d="M98 130Q'+((98+land)/2)+' '+(130-(land-98)*0.22)+' '+land+' 246" fill="none" stroke="'+WATER+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+      p += '<ellipse cx="'+land+'" cy="250" rx="'+(m===1?40:m===2?28:18)+'" ry="7" fill="'+WATER+'"/>';
+    }
+    [230, 400, 590].forEach((x, i)=>{ p += line(x, 262, x, 280, 3, INK) + A.text(x - (i===2 ? 14 : 0), 296, 15, ['near', 'far', 'very far'][i], INK); });
+    p += A.text(46, 92, 15, 'pipe', INK);
+    return p + A.tag(300, 22, 320, ['Same tap. Pick a hole!', 'Big hole: fat, slow water', 'Small hole: thinner and faster', 'Tiny hole: a thin, fast jet!'][m]);
+  }
+  /* toy 2 picture: the plain water jet over one thing. t = 0 not tried, 1 paper, 2 diaper, 3 steel */
+  function target(t){
+    if(t === 1){
+      let s = '<rect x="250" y="130" width="140" height="100" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>';
+      [154, 174, 194, 214].forEach(y=>{ s += line(266, y, 374, y, 3, GRAY); });
+      return s;
+    }
+    if(t === 2) return '<path d="M230 140h180v34q-44 6 -44 56h-92q0 -50 -44 -56z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><rect x="230" y="146" width="30" height="14" fill="'+WATER+'"/><rect x="380" y="146" width="30" height="14" fill="'+WATER+'"/>';
+    return '<rect x="220" y="170" width="200" height="60" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="3"/>' + A.text(320, 208, 18, 'STEEL', WHITE);
+  }
+  function testPic(t){
+    let p = bg() + '<rect x="120" y="230" width="400" height="16" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/><rect x="150" y="246" width="16" height="54" fill="'+BROWN+'"/><rect x="474" y="246" width="16" height="54" fill="'+BROWN+'"/>';
+    p += nozzle(320, 96);
+    if(t === 1 || t === 2){
+      const a = 'cl' + (++cid), b = 'cl' + (++cid);
+      p += '<defs><clipPath id="'+a+'"><rect x="200" y="100" width="120" height="140"/></clipPath><clipPath id="'+b+'"><rect x="320" y="100" width="120" height="140"/></clipPath></defs>';
+      p += '<g transform="translate(-12 0)"><g clip-path="url(#'+a+')">'+target(t)+'</g>'+line(320, 132, 320, 228, 3, INK)+'</g>';
+      p += '<g transform="translate(12 0)"><g clip-path="url(#'+b+')">'+target(t)+'</g>'+line(320, 132, 320, 228, 3, INK)+'</g>';
+      p += jet(320, 96, 230, 4);
+    } else if(t === 3){
+      p += target(3) + jet(320, 96, 170, 4) + splash(320, 168);
+    } else {
+      p += jet(320, 96, 230, 4) + A.text(320, 280, 16, 'the plain water jet', INK);
+    }
+    return p + A.tag(20, 30, 220, ['Pick one to cut!', 'Paper: zip! Cut in two', 'Diaper: sliced in two!', 'Steel: splash! No cut'][t]);
+  }
+  /* toy 3 picture: the pump dial and the gritty jet over a steel block. n = 0 to 1000 */
+  function pumpPic(n){
+    const depth = n/10;
+    let p = bg() + gauge(150, 180, 100, n/1000, n >= 800);
+    p += '<rect x="40" y="188" width="220" height="100" fill="'+PAPER+'"/>' + line(50, 188, 250, 188, 4, INK) + A.text(150, 226, 34, n ? n.toLocaleString('en-US') : '0', n >= 800 ? RED : INK) + A.text(150, 254, 16, 'times a tap\'s push', INK);
+    p += '<rect x="340" y="150" width="200" height="100" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="3"/>' + A.text(390, 208, 18, 'STEEL', WHITE);
+    p += nozzle(440, 96);
+    if(n){
+      p += '<rect x="433" y="150" width="14" height="'+depth+'" fill="'+PAPER+'"/>' + jet(440, 96, n >= 1000 ? 292 : 150 + depth, 5);
+      for(let y = 108; y < 150 + depth - 4; y += 22) p += grain(440, y, 4);
+    }
+    return p + A.tag(300, 262, 300, n >= 1000 ? 'Cut right through!' : n ? 'More push, deeper cut' : 'The pump is off. Pump it up!');
+  }
+
+  window.SCENES = {
+    wish(){
+      let s = ground() + A.sun(70, 50);
+      /* a big log */
+      s += '<rect x="330" y="160" width="270" height="90" rx="45" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/><ellipse cx="372" cy="205" rx="38" ry="45" fill="'+TAN+'" stroke="'+INK+'" stroke-width="3"/><ellipse cx="372" cy="205" rx="24" ry="29" fill="none" stroke="'+BROWN+'" stroke-width="3"/><ellipse cx="372" cy="205" rx="10" ry="12" fill="none" stroke="'+BROWN+'" stroke-width="3"/>';
+      /* a person with a hose */
+      s += kid(110, 262, GREEN, false, 2.6) + '<path d="M0 270q60 6 90 -30q10 -14 34 -26" fill="none" stroke="'+GREEN+'" stroke-width="7" stroke-linecap="round"/><rect x="120" y="204" width="22" height="12" rx="3" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2" transform="rotate(-20 131 210)"/>';
+      s += '<path d="M144 204Q240 130 334 196" fill="none" stroke="'+WATER+'" stroke-width="9" stroke-linecap="round"/>' + splash(332, 192);
+      return A.frame(s + A.tag(150, 30, 250, 'Cut a tree with water?') + A.tag(430, 110, 110, 'Splash!'));
+    },
+    jewel(){
+      let s = bg();
+      s += '<rect x="262" y="-4" width="116" height="150" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/><rect x="286" y="0" width="68" height="146" fill="'+WATER+'"/>';
+      s += '<path d="M320 20v70M300 72l20 24l20 -24" fill="none" stroke="'+WHITE+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += '<path d="M250 146h140l16 26l-42 40h-88l-42 -40z" fill="#E8456B" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M286 146h68l-31 66h-6z" fill="'+WATER+'"/>';
+      s += jet(320, 212, 300, 3);
+      s += A.tag(20, 40, 220, 'a giant pump pushes') + line(240, 54, 316, 54, 3, INK);
+      s += A.tag(60, 166, 130, 'a hard jewel') + line(190, 180, 240, 176, 3, INK);
+      s += A.tag(420, 176, 200, 'a hole thin as a hair') + line(420, 196, 326, 210, 3, INK);
+      s += A.tag(420, 244, 180, 'faster than sound!') + line(420, 258, 326, 262, 3, INK);
+      return A.frame(s);
+    },
+    idea(){
+      let s = '<rect y="246" width="640" height="54" fill="'+FLOOR+'"/>';
+      s += nozzle(380, 110) + jet(380, 110, 216, 5);
+      /* the grit box and its tube */
+      s += '<path d="M470 50h100l-30 50h-40z" fill="'+TAN+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + line(520, 100, 396, 100, 7, BROWN);
+      [[496,64],[516,60],[540,66],[508,78],[530,80],[520,92]].forEach(g=>{ s += grain(g[0], g[1], 5); });
+      [128, 150, 172, 194].forEach(y=>{ s += grain(380, y, 4); });
+      s += '<rect x="270" y="216" width="104" height="30" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="3"/><rect x="386" y="216" width="104" height="30" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="3"/>' + jet(380, 216, 246, 5);
+      s += kid(120, 262, BLUE, true, 2.6);
+      return A.frame(s + A.tag(30, 30, 200, 'Trick 3: add grit!') + A.tag(500, 20, 70, 'grit') + A.tag(500, 222, 80, 'steel') + A.tag(30, 70, 170, '3 months to try'));
+    },
+    grit(){
+      let s = bg();
+      s += '<rect x="282" y="0" width="76" height="250" fill="#9CCBFA"/>';
+      s += '<rect x="40" y="180" width="242" height="100" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="3"/><rect x="358" y="180" width="242" height="100" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="3"/>';
+      s += '<path d="M282 250q38 18 76 0" fill="none" stroke="'+INK+'" stroke-width="3"/>';
+      [[300,30],[336,54],[312,88],[342,116],[298,140],[330,168],[304,204],[338,226]].forEach(g=>{ s += grain(g[0], g[1], 9) + line(g[0], g[1]-26, g[0], g[1]-14, 3, WHITE); });
+      /* chips flying off */
+      s += '<path d="M262 168l-16 -14l-4 16zM232 150l-14 -8l2 14zM378 168l16 -14l4 16zM410 150l14 -8l-2 14z" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>';
+      s += A.text(120, 240, 22, 'STEEL', WHITE) + A.text(520, 240, 22, 'STEEL', WHITE);
+      s += A.tag(420, 40, 180, 'grains of garnet') + line(420, 56, 346, 56, 3, INK);
+      s += A.tag(30, 40, 210, 'fast water throws them') + line(240, 56, 284, 70, 3, INK);
+      return A.frame(s + A.tag(40, 120, 180, 'Scrape, scrape!'));
+    },
+    pump(){
+      let s = bg();
+      s += gauge(160, 190, 90, 0.04, false) + gauge(480, 190, 90, 0.96, true);
+      s += '<rect x="60" y="198" width="200" height="90" fill="'+PAPER+'"/><rect x="380" y="198" width="200" height="90" fill="'+PAPER+'"/>' + line(70, 198, 250, 198, 4, INK) + line(390, 198, 570, 198, 4, INK);
+      s += A.text(160, 240, 34, '60 psi', INK) + A.text(480, 240, 34, '60,000 psi', RED);
+      s += A.tag(60, 30, 200, 'your kitchen tap') + A.tag(370, 30, 220, 'the cutting machine');
+      s += A.text(320, 150, 22, '1,000', RED) + A.text(320, 174, 16, 'times harder', RED);
+      return A.frame(s);
+    },
+    today(){
+      let s = '<rect y="246" width="640" height="54" fill="'+FLOOR+'"/>';
+      const sky = '#E3F2FD';
+      s += '<rect x="40" y="140" width="170" height="106" fill="'+STEEL+'" stroke="'+INK+'" stroke-width="3"/>' + star(125, 196, 36, sky);
+      s += '<rect x="235" y="140" width="170" height="106" fill="'+TAN+'" stroke="'+INK+'" stroke-width="3"/><circle cx="320" cy="194" r="32" fill="'+sky+'" stroke="'+INK+'" stroke-width="2.5"/>';
+      s += '<rect x="430" y="140" width="170" height="106" fill="#BFE3FA" stroke="'+INK+'" stroke-width="3"/><path d="M515 160l34 34l-34 34l-34 -34z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      s += nozzle(125, 90) + jet(125, 90, 160, 4) + grain(125, 108, 3.5) + grain(125, 128, 3.5);
+      s += A.tag(85, 258, 80, 'steel') + A.tag(280, 258, 80, 'stone') + A.tag(475, 258, 80, 'glass');
+      return A.frame(s + A.tag(250, 40, 340, 'Only about 1 gallon of water a minute'));
+    },
+    home(){
+      let s = bg() + '<rect x="30" y="200" width="580" height="110" rx="30" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="4"/><rect x="50" y="222" width="540" height="78" fill="#9CCBFA"/>';
+      /* the squeeze bottle */
+      s += '<rect x="70" y="130" width="50" height="90" rx="10" fill="'+GREEN+'" stroke="'+INK+'" stroke-width="3"/><path d="M84 130v-14h22v14M106 120l34 -10v10l-34 6z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M142 116Q200 96 250 222" fill="none" stroke="'+WATER+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>';
+      s += '<path d="M142 114Q380 -10 560 222" fill="none" stroke="'+WATER+'" stroke-width="6" stroke-linecap="round"/>';
+      return A.frame(s + A.tag(262, 150, 140, 'soft squeeze') + A.tag(440, 40, 140, 'hard squeeze') + A.tag(30, 30, 190, 'Which flies farther?'));
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  window.TOYS = {
+    squeeze: {
+      title: 'Your turn: test three holes', cap: 'The tap is on the same each time. Change only the hole. Try all three!', hint: 'Try all three buttons first.',
+      init(box, api){
+        let last=0; const tried={};
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn" data-n="1">Big hole</button><button class="btn small toybtn" data-n="2">Small hole</button><button class="btn small toybtn" data-n="3">Tiny hole</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+        function draw(){
+          pic.innerHTML = A.frame(squeezePic(last));
+          bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+          msg.textContent = !last ? 'Water waits in the pipe. Which hole makes it fly farthest? Pick one!'
+            : last===1 ? 'A big hole: the water flops out, fat and slow. It lands near the pipe.'
+            : last===2 ? 'A small hole: the water has to squeeze, so it speeds up. It lands far away.'
+            : 'A tiny hole: a thin, fast jet! It flies very far. That is what your thumb does on a hose.';
+        }
+        bs.forEach(b=>{ b.onclick=()=>{
+          const n=+b.dataset.n; if(tried[n]) return;
+          tried[n]=true; last=n; draw();
+          if(tried[1] && tried[2] && tried[3]) api.done();
+        }; });
+        draw();
+      }
+    },
+    test: {
+      title: 'Your turn: test the plain water jet', cap: 'This jet is only water. Aim it at each thing. Try all three!', hint: 'Try all three buttons first.',
+      init(box, api){
+        let last=0; const tried={};
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn" data-n="1">Paper</button><button class="btn small toybtn" data-n="2">Diaper</button><button class="btn small toybtn" data-n="3">Steel</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+        function draw(){
+          pic.innerHTML = A.frame(testPic(last));
+          bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+          msg.textContent = !last ? 'The thin jet is ready. What can plain water cut? Pick one!'
+            : last===1 ? 'Zip! The jet cuts the paper in two, and the edge is neat.'
+            : last===2 ? 'Sliced! Factories really do cut diapers with water jets.'
+            : 'Splash! The water bounces off. Steel is too hard for plain water.';
+        }
+        bs.forEach(b=>{ b.onclick=()=>{
+          const n=+b.dataset.n; if(tried[n]) return;
+          tried[n]=true; last=n; draw();
+          if(tried[1] && tried[2] && tried[3]) api.done();
+        }; });
+        draw();
+      }
+    },
+    pump: {
+      title: 'Your turn: pump it up', cap: 'Tap to push 100 times harder. Count by 100s!', hint: 'Keep pumping until the jet cuts right through.',
+      init(box, api){
+        let n=0;
+        box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn">Pump: +100</button></div><p class="cap msg" style="margin-top:12px"></p>';
+        const pic=box.querySelector('.pic'), btn=box.querySelector('.toybtn'), msg=box.querySelector('.msg');
+        function draw(){
+          pic.innerHTML = A.frame(pumpPic(n));
+          msg.textContent = n===0 ? 'This jet has grit in it, but the pump is off. Tap to push 100 times harder than a tap!'
+            : n===500 ? '500! Halfway. The gritty jet is halfway through the steel.'
+            : n===1000 ? '1,000 times a tap\'s push! The gritty jet cuts right through the steel.'
+            : n + '! Count on by 100s. More push, deeper cut.';
+          btn.textContent = n<1000 ? 'Pump: +100' : 'Done!';
+        }
+        btn.onclick=()=>{ if(n>=1000) return; n+=100; draw(); if(n>=1000){ btn.disabled=true; api.done(); } };
+        draw();
+      }
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>

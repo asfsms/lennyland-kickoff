@@ -208,6 +208,19 @@
       "riddle": "a zipper",
       "golden": "6 x 6",
       "pw": "ZWNpTSBlaWtvb0MgeWxiYm9XIHl0bmV3VA=="
+    },
+    {
+      "n": 17,
+      "code": "LDK-017",
+      "date": "2026-12-09",
+      "week": "2026-W50",
+      "title": "The Water That Cuts Steel",
+      "path": "e/017/",
+      "theme": "How things work",
+      "topic": "How a water jet cutter cuts steel in three steps: a tiny hole about as thin as a hair, a pump that pushes about 1,000 times harder than a kitchen tap (60 psi against 60,000 psi), and Mohamed Hashish's idea of adding garnet grit that scrapes the steel away, after Norman Franz's plain water jet could cut only soft things",
+      "riddle": "sandpaper",
+      "golden": "3 x 9",
+      "pw": "cmVjaWxTIHJlcGFpRCBjaW5vc3JlcHVTIHl0dGlyRw=="
     }
   ],
   "weeks": {
