@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #18 · The Pitch That Started as a Joke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 18: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 18, code: 'LDK-018', date: '2026-12-10', week: '2026-W50',
+  title: 'The Pitch That Started as a Joke',
+  theme: 'Sports science',
+  pw: 'bGxhYmV2cnVDIG1hbEMgZ25pbm5pcFMgeWthZW5T',
+  sprint: { level: 1 },
+  lede: 'A boy in Brooklyn wanted to play a joke on his friends. It took him four years. And it changed baseball forever!',
+  guess: { q: 'The cover of a big-league baseball is sewn on by hand. How many stitches does it take?', answer: 108, close: 16 },
+  pages: [
+    { scene: 'beach',  text: 'Summer, 1863. Arthur Cummings, 14, was at a Brooklyn beach with his friends. They threw flat clam shells at the sea. The shells did not fly straight. They CURVED! The boys tried it for an hour.' },
+    { scene: 'idea',   text: 'Then Arthur had an idea. Make a BASEBALL curve like that. What a good joke on the boys! But a ball is round, not flat like a shell. Problem!' },
+    { toy: 'spinways', text: 'He tried and tried. The secret was {spin|To turn around and around, like a top.}. Your turn: throw the ball three ways, and watch from above.' },
+    { scene: 'secret', text: 'It was hard. The rules said: pitch {underhand|With your hand swinging low, down by your hip.}, with a straight arm. So Arthur let the ball roll off his fingers to spin it. He practiced in secret for 4 years!',
+      quick: { q: 'Each year has 4 seasons. How many seasons are in 4 years?', expr: '4 × 4 =', answer: 16,
+               hint: 'Count by 4s, four times.', fb: '[[4 × 4 = 16]] seasons of secret practice!' } },
+    { scene: 'candy',  text: 'Arthur was skinny, with small hands. But could he pitch! Two years after the beach, he won 37 games and lost only 2. Players called him {Candy|Back then, a nickname for the best at something.}.',
+      quick: { q: 'Candy won 37 games. If another pitcher won 28, how many wins is that together?', expr: '37 + 28 =', answer: 65,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[37 + 28 = 65]] wins together.' } },
+    { toy: 'pitch',    text: 'October 7, 1867. Candy, now 18, pitched for the Excelsior club of Brooklyn against Harvard College. Time for the joke! Your turn: throw three pitches.' },
+    { scene: 'air',    text: 'The ball curved past the bat! His team lost that day, but the joke WORKED. Why? A spinning ball drags air around it. The air swings off to one side and pushes the ball the other way: the {Magnus effect|Say: MAG-nus. The push of the air that makes a spinning ball curve.}.' },
+    { toy: 'spinfast', text: 'More spin, more curve! Your turn: spin the ball slow, faster and fastest.' },
+    { scene: 'seams',  text: 'How do you spin a ball fast? Grip the {seams|The bumpy lines where the cover of a ball is sewn together.}! The white cover of a baseball is sewn on by hand with red thread. Count the stitches on a big-league ball: **108**, every time!', guessBack: true },
+    { scene: 'spot',   text: '**Spot it in New York!** Watch a ball game, at a big ballpark or in the park. Does a pitch bend or dip near the batter? Curveball! A big-league curve flies about 80 miles an hour.',
+      quick: { q: 'A curveball flies about 80 miles an hour. How much faster is that than a car going 55?', expr: '80 − 55 =', answer: 25,
+               hint: 'Start with the ones. You cannot take 5 from 0, so trade one ten for ten ones first.', fb: '[[80 − 55 = 25]] miles an hour faster than the car.' },
+      bonus: 'Bonus fact: Candy Cummings is in the Baseball Hall of Fame, in New York State.' }
+  ],
+  riddle: { q: 'People call me a diamond, but I am made of dirt and grass. I have a home, but nobody sleeps there. What am I?', accept: ['field', 'feild', 'feeld', 'fild', 'ballpark', 'ball park', 'stadium'], answer: 'a baseball field',
+            hint: 'Think of the place where a pitcher throws. Runners try to get back to "home".', explain: 'A baseball field! The four bases make a diamond shape, and the last one is called home plate.' },
+  shots: {
+    1: { q: 'Why did Arthur let the ball roll off his fingers?',
+         opts: ['His hands were too big, so he could not hold the ball any other way', 'The rules said to pitch underhand with a straight arm, so that was his way to spin it', 'His fingers were sticky with candy', 'A ball that rolls off the fingers flies much faster than a thrown ball'], a: 1,
+         hint: 'Think of what the rules said a pitcher had to do.', fb: 'Pitchers had to throw underhand with a straight arm. Rolling the ball off his fingers was how Arthur made it spin.' },
+    2: { q: 'How does spin make a ball curve?',
+         opts: ['The spin makes one side of the ball heavier, and the heavy side pulls the ball over', 'The spinning ball pulls the wind from the sea toward it, and the wind blows it sideways', 'The spinning ball swings air to one side, and the air pushes the ball the other way', 'The stitches flap like 108 tiny wings'], a: 2,
+         hint: 'Think of what the ball does to the air around it.', fb: 'The spinning ball drags air around and swings it off to one side. The air pushes back, so the ball goes the other way. That is the Magnus effect.' },
+    order: { q: 'How did the curveball come to be? Tap the cards in order, from first to last.',
+             cards: ['Arthur sees clam shells curve at the beach.', 'He wants to make a baseball curve too.', 'He practices in secret for 4 years.', 'He throws the curve in a game against Harvard.', 'He is named to the Baseball Hall of Fame.'],
+             hint: 'What did he see first? And what came only after the big game?', fb: 'Shells, an idea, 4 years of practice, the Harvard game, and at last the Hall of Fame.' },
+    math: { q: 'A baseball needs 108 stitches. A worker has sewn 65 of them. How many stitches are left to sew?',
+            stack: ['108', '− 65'], answer: 43,
+            hint: 'Start with the ones. In the tens you cannot take 6 from 0, so trade the hundred for ten tens.',
+            fb: '[[108 − 65 = 43]] stitches to go.' },
+    coach: { q: 'You are the coach! Tell your team: Why does a spinning ball curve, and how do you make it curve more?', starter: 'A spinning ball drags...',
+             ideas: ['a spinning ball drags air around it and swings the air off to one side, and the air pushes the ball the other way (the Magnus effect)', 'more spin makes more curve, so a pitcher grips the seams to spin the ball fast'],
+             rubric: ['I said the spinning ball drags or moves the air.', 'I said the air pushes the ball to one side, so it curves.', 'I said more spin makes more curve.'],
+             model: 'A spinning ball drags air around it and swings the air off to one side. The air pushes the ball the other way, so it curves. If you spin the ball faster, it curves more.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! One finished baseball has 108 stitches. A second ball has 76 stitches so far. How many stitches are on the two balls?', stack: ['108', '+ 76'], answer: 184,
+        hint: 'Start with the ones: [[8 + 6 = 14]]. Write the 4 and carry 1 ten.', fb: '[[108 + 76 = 184]] stitches, all sewn by hand.' },
+      { kind: 'tap', q: 'Brain teaser! Candy throws: curve, curve, straight, curve, curve, straight, curve. What does he throw next?', opts: ['A straight pitch', 'A curve', 'A clam shell', 'Nobody can tell'], a: 1,
+        hint: 'Say the pattern out loud. How many curves come before each straight pitch?', fb: 'A curve! The pattern is two curves, then one straight pitch. He has thrown only one curve this time.' }
+    ],
+    golden: { q: 'Candy strikes out 8 batters. Each batter gets 3 strikes. How many strikes is that?', expr: '3 × 8 =', answer: 24,
+              hint: 'You know [[3 × 4]]. Now double it.', fb: '[[3 × 8 = 24]] strikes. You are out!' }
+  },
+  lesson: 'Today\'s story, "The Pitch That Started as a Joke": In summer 1863, Arthur Cummings, 14, threw flat clam shells at the sea at a Brooklyn beach. The shells curved. Arthur wanted to make a baseball curve the same way, as a joke on the boys. The secret was spin. The rules said to pitch underhand with a straight arm, so he let the ball roll off his fingers to spin it. He practiced in secret for 4 years. Two years after the beach he won 37 games and lost only 2. Players called him Candy, a nickname for the best. On October 7, 1867, at 18, he pitched for the Excelsior club of Brooklyn against Harvard College. The ball curved past the bat. His team lost, but the curve worked. He is in the Baseball Hall of Fame. A spinning ball drags air around it. The air swings off to one side and pushes the ball the other way: the Magnus effect. More spin makes more curve. Pitchers grip the seams to spin the ball. A big-league baseball has 108 stitches, sewn by hand with red thread. A big-league curve flies about 80 miles an hour.',
+  chips: ['Why does a curveball curve?', 'Who was Candy Cummings?', 'What is the Magnus effect?', 'Why did he pitch underhand?', 'How many stitches are on a baseball?'],
+  helperQA: [
+    { q: 'Why does a curveball curve?', a: 'The spinning ball drags air around it and swings the air off to one side. The air pushes the ball the other way. That push is called the Magnus effect.' },
+    { q: 'Who was Candy Cummings?', a: 'He was a pitcher from Brooklyn. As a boy he saw clam shells curve at the beach, and after 4 years of practice he made a baseball curve too.' }
+  ],
+  dinner: [
+    'The curveball began as a joke: a 14-year-old in Brooklyn saw clam shells curve at the beach in 1863 and wanted to make a baseball do it too.',
+    'A spinning ball curves because it swings the air off to one side, and the air pushes the ball the other way.',
+    'Every big-league baseball has 108 stitches, sewn by hand with red thread.'
+  ],
+  notes: [
+    'Exact, or as the sources give it: William Arthur "Candy" Cummings was born in Ware, Massachusetts, in 1848 and grew up in Brooklyn. The clam shell story (summer 1863, age 14, a Brooklyn beach, an hour of trying, "a good joke on the boys") is his own account, written in 1908, as quoted by the Baseball Hall of Fame and the Society for American Baseball Research (SABR). He threw underhand with a straight arm, as the rules then required, and worked on the pitch for four years (SABR\'s game story calls it "four years of secretive experimentation and practice"). In 1865 he went 37 and 2 for the Brooklyn Star Junior team (the Hall of Fame calls him 17 then, but by his October 1848 birthday he was 16 for most of that year, so the game says "two years after the beach"), and "Candy" was a nickname of the time for the best at something. On October 7, 1867, pitching for the Excelsior of Brooklyn against Harvard College, he wrote that when the batter struck at the ball it seemed to go about a foot beyond the end of his bat. Harvard won the game. He was named to the Hall of Fame in 1939. A baseball has 108 double stitches of red thread, sewn by hand (Smithsonian Magazine; Library of Congress).',
+    'Rounded, or where sources differ: (1) Who was first. The Hall of Fame says he is "often cited" as the inventor of the curveball, and most baseball historians credit him, but other pitchers of his time also claimed it. The game tells his story and does not say "first". (2) The Harvard game. SABR\'s game story says the curve was real but he could not always make it curve when he wanted; its text gives the score as 18 to 6 and its box as 26 to 10, so the game gives no score. (3) Speed. The average big-league curveball is about 80.5 miles an hour (Wikipedia, 2025 season); the game says "about 80". (4) The seams. The game says only that a pitcher grips the seams to spin the ball. The seams also change how the air flows, but writers on the physics disagree on how much that matters for a fast-spinning curve, so it is left out.',
+    'Simplified or left out for children: the Magnus effect is told as "the ball swings the air off to one side, and the air pushes the ball the other way", which is how Science News Explores and the Exploratorium explain it; the full account involves the thin layer of air on the ball and where it lets go. A ball curves toward the side its front is turning to, as the first toy shows. The toys show the paths from above and make the bends bigger than life: a real big-league curve moves up to about 17 inches off a straight line, mostly near the end (Exploratorium), and today\'s overhand curveball mostly dips downward. In the second toy the batter hits both straight pitches; real batters miss those too. Cummings\'s later sore arm and the end of his playing days are left out. He was named to the Hall of Fame after his lifetime; the game does not say so.',
+    'Made-up situations: the other pitcher with 28 wins, the worker who has sewn 65 stitches, the second ball with 76 stitches, the car at 55 miles an hour, the pattern of pitches and the 8 strikeouts are invented for the math. The pictures use plain stand-in people and are not a likeness of anyone.'
+  ],
+  sources: [
+    { t: 'National Baseball Hall of Fame: Candy Cummings', u: 'https://baseballhall.org/hall-of-famers/cummings-candy' },
+    { t: 'SABR: Candy Cummings', u: 'https://sabr.org/bioproj/person/candy-cummings' },
+    { t: 'SABR: October 7, 1867, Candy Cummings debuts the curve', u: 'https://sabr.org/gamesproj/game/october-7-1867-candy-cummings-debuts-the-curve/' },
+    { t: 'Science News Explores: How to make a pitched ball curve to your will', u: 'https://www.snexplores.org/article/pitch-physics-curve-baseball-softball-cricket' },
+    { t: 'Library of Congress: Baseballs, the heart of the matter', u: 'https://blogs.loc.gov/loc/2018/03/baseballs-the-heart-of-the-matter/' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', TAN = '#C9955A', BLUE = '#1D4ED8', SEA = '#3B9BF5', GREEN = '#1F9D6B', GOLD = '#F2B632', PAPER = '#FFF8E7', GRASS = '#9BCB6B', WHITE = '#FFFFFF', GRAY = '#A9AEC2', SAND = '#F1DDA6', DIRT = '#D9A86C', AIR = '#5AA9E6';
+  function line(x1, y1, x2, y2, w, color){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function kid(x, y, color, up, k, q){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up, q)+'</g>'; }
+  function bg(){ return '<rect width="640" height="300" fill="'+PAPER+'"/>'; }
+  /* a baseball: white, with two curved red seams */
+  function ball(x, y, r){
+    const a = r*0.55, b = r*0.8;
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="'+(r > 30 ? 4 : 2.5)+'"/>'
+      + '<path d="M'+(x-a)+' '+(y-b)+'Q'+(x-r*0.05)+' '+y+' '+(x-a)+' '+(y+b)+'M'+(x+a)+' '+(y-b)+'Q'+(x+r*0.05)+' '+y+' '+(x+a)+' '+(y+b)+'" fill="none" stroke="'+RED+'" stroke-width="'+Math.max(2, r/9)+'" stroke-linecap="round"/>';
+  }
+  /* a flat clam shell, seen from above */
+  function shell(x, y, k){
+    return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><path d="M0 14L-24 -2Q-22 -22 0 -24Q22 -22 24 -2Z" fill="'+TAN+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 12L-13 -14M0 12L0 -20M0 12L13 -14" stroke="'+BROWN+'" stroke-width="2" stroke-linecap="round"/></g>';
+  }
+  /* a round arrow around (cx, cy) that shows which way the ball spins. ccw = true turns the front (right side) up */
+  function spinArrow(cx, cy, r, ccw, color){
+    const c = color || RED;
+    const p = (deg)=>{ const t = deg*Math.PI/180; return [(cx + r*Math.cos(t)).toFixed(1), (cy + r*Math.sin(t)).toFixed(1)]; };
+    const s = p(ccw ? 60 : -60), e = p(ccw ? -60 : 60);
+    let d = '<path d="M'+s[0]+' '+s[1]+'A'+r+' '+r+' 0 0 '+(ccw ? 0 : 1)+' '+e[0]+' '+e[1]+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>';
+    const ex = +e[0], ey = +e[1], dir = ccw ? -1 : 1;
+    d += '<path d="M'+(ex-12)+' '+(ey - dir*2)+'L'+(ex-2)+' '+(ey + dir*12)+'L'+(ex+10)+' '+(ey - dir*4)+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+    return d;
+  }
+  /* the field seen from above: the pitcher on the left, home plate on the right */
+  function field(){
+    let s = '<rect width="640" height="300" fill="'+GRASS+'"/>';
+    s += '<circle cx="70" cy="160" r="30" fill="'+DIRT+'" stroke="'+INK+'" stroke-width="3"/><circle cx="70" cy="160" r="12" fill="'+BLUE+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    s += A.text(70, 212, 16, 'pitcher', INK);
+    s += '<path d="M560 146h22v18l-11 12l-11 -12z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + A.text(590, 212, 16, 'home', INK);
+    return s;
+  }
+  function dotted(){ return '<path d="M96 160H556" stroke="'+WHITE+'" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/>'; }
+  /* the path of a pitch that ends d pixels above (minus) or below (plus) the straight line */
+  function path(d, endx){ const x = endx || 540; return '<path d="M96 160Q'+(96 + (x-96)*0.55)+' 160 '+x+' '+(160+d)+'" fill="none" stroke="'+RED+'" stroke-width="5" stroke-linecap="round"/>'; }
+
+  /* toy 1 picture: m = 0 not tried, 1 no spin, 2 spin one way, 3 spin the other way */
+  function waysPic(m){
+    const d = [0, 0, -70, 70][m];
+    let p = field() + dotted();
+    if(m){
+      p += path(d) + ball(540, 160+d, 15);
+      if(m > 1) p += spinArrow(540, 160+d, 26, m === 2, INK);
+    } else p += ball(104, 160, 15);
+    return p + A.tag(170, 16, 300, ['Seen from above. Pick a throw!', 'No spin: it flies straight', 'It bends the way its front turns', 'Other spin: it bends the other way'][m]);
+  }
+  /* toy 2 picture: t = 0 ready, 1 fast and straight, 2 slow and straight, 3 the curve */
+  function pitchPic(t){
+    let p = field() + dotted();
+    /* the batter and the bat across the straight path */
+    p += '<circle cx="548" cy="238" r="12" fill="'+RED+'" stroke="'+INK+'" stroke-width="2.5"/>' + A.text(500, 262, 16, 'batter', INK);
+    p += line(548, 226, 548, 128, 9, BROWN);
+    if(t === 1 || t === 2){
+      p += path(0, 536) + ball(536, 160, 13);
+      p += '<path d="M520 132l-12 -14M512 160h-20M520 188l-12 14" stroke="'+GOLD+'" stroke-width="5" stroke-linecap="round"/>';
+    } else if(t === 3){
+      p += path(-66, 566) + ball(566, 94, 13) + spinArrow(566, 94, 23, true, INK);
+    } else p += ball(104, 160, 15);
+    return p + A.tag(150, 16, 340, ['The Harvard batter is ready. Pitch!', 'Fast and straight: CRACK! A hit', 'Slow and straight: CRACK! A hit', 'The curve: past the end of the bat!'][t]);
+  }
+  /* toy 3 picture: m = 0 not tried, 1 slow, 2 faster, 3 fastest spin */
+  function fastPic(m){
+    const d = [0, -22, -56, -100][m];
+    let p = field() + dotted();
+    if(m){
+      p += path(d) + ball(540, 160+d, 15);
+      const turns = m;
+      for(let i=0;i<turns;i++) p += spinArrow(540, 160+d, 24 + i*9, true, INK);
+      p += line(604, 160, 604, 160+d, 4, INK) + line(596, 160, 612, 160, 4, INK) + line(596, 160+d, 612, 160+d, 4, INK);
+    } else p += ball(104, 160, 15);
+    return p + A.tag(170, 262, 300, ['Seen from above. Pick a spin!', 'Slow spin: a small bend', 'Faster spin: a bigger bend', 'Fastest spin: the biggest bend!'][m]);
+  }
+
+  window.SCENES = {
+    beach(){
+      let s = A.sun(80, 50);
+      s += '<rect y="150" width="640" height="70" fill="'+SEA+'"/><path d="M0 172q40 -12 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" fill="none" stroke="'+WHITE+'" stroke-width="3"/>';
+      s += '<rect y="214" width="640" height="86" fill="'+SAND+'"/>';
+      s += kid(120, 282, GREEN, true, 2.4) + kid(200, 286, BLUE, false, 2.2);
+      /* two shells flying on curved paths */
+      s += '<path d="M150 210Q330 60 500 150" fill="none" stroke="'+INK+'" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>' + shell(500, 142, 1.1);
+      s += '<path d="M150 214Q260 150 330 196" fill="none" stroke="'+INK+'" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>' + shell(334, 190, 0.9);
+      s += shell(420, 262, 1) + shell(500, 276, 0.8) + shell(560, 250, 0.9);
+      return A.frame(s + A.tag(200, 24, 170, 'Brooklyn, 1863') + A.tag(410, 70, 190, 'The shells CURVE!'));
+    },
+    idea(){
+      let s = bg();
+      s += shell(140, 150, 2.2) + A.tag(80, 200, 120, 'flat shell');
+      s += '<path d="M230 150h70M286 136l16 14l-16 14" fill="none" stroke="'+INK+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += ball(380, 150, 44) + A.tag(320, 206, 120, 'round ball') + A.text(445, 120, 44, '?', RED);
+      s += kid(550, 270, GREEN, false, 2.8, true);
+      return A.frame(s + A.tag(140, 30, 320, 'Can a baseball curve like a shell?'));
+    },
+    secret(){
+      let s = '<rect y="230" width="640" height="70" fill="'+GRASS+'"/>';
+      /* a fence to hide behind */
+      for(let x = 20; x <= 592; x += 44) s += '<rect x="'+x+'" y="120" width="36" height="112" fill="'+TAN+'" stroke="'+INK+'" stroke-width="2.5"/>';
+      /* the pitcher, with one straight arm swinging low */
+      s += kid(170, 280, GREEN, false, 3) + line(184, 232, 214, 262, 9, GREEN) + ball(226, 270, 12);
+      s += '<path d="M244 268q40 -8 76 -40" fill="none" stroke="'+INK+'" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>';
+      /* four years */
+      [0,1,2,3].forEach(i=>{ s += '<rect x="'+(360 + i*66)+'" y="150" width="56" height="56" rx="8" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>' + A.text(388 + i*66, 174, 15, 'year', INK) + A.text(388 + i*66, 198, 22, String(i+1), RED); });
+      return A.frame(s + A.tag(60, 30, 250, 'Underhand, with a straight arm') + A.tag(380, 80, 220, '4 years of secret practice'));
+    },
+    candy(){
+      let s = '<rect y="240" width="640" height="60" fill="'+GRASS+'"/>';
+      s += '<rect x="330" y="70" width="260" height="140" rx="10" fill="'+INK+'"/><rect x="450" y="210" width="20" height="34" fill="'+INK+'"/>';
+      s += A.text(400, 112, 22, 'WON', WHITE) + A.text(400, 176, 54, '37', GOLD) + A.text(520, 112, 22, 'LOST', WHITE) + A.text(520, 176, 54, '2', WHITE);
+      s += kid(170, 284, GREEN, true, 3.2) + ball(120, 150, 12);
+      return A.frame(s + A.tag(60, 30, 230, 'They call him Candy!'));
+    },
+    air(){
+      let s = bg();
+      /* streams of air coming from the right, swinging down after the ball */
+      [[70, 0], [110, 10], [150, 34]].forEach(q=>{ s += '<path d="M620 '+q[0]+'H360Q250 '+q[0]+' 150 '+(q[0]+30+q[1])+'" fill="none" stroke="'+AIR+'" stroke-width="5" stroke-linecap="round"/>'; });
+      [[196, 50], [232, 22]].forEach(q=>{ s += '<path d="M620 '+q[0]+'H420Q300 '+q[0]+' 150 '+(q[0]+q[1])+'" fill="none" stroke="'+AIR+'" stroke-width="5" stroke-linecap="round"/>'; });
+      s += ball(350, 150, 40) + spinArrow(350, 150, 54, true, INK);
+      /* the push on the ball */
+      s += '<path d="M350 92V34M334 50l16 -18l16 18" fill="none" stroke="'+RED+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += A.tag(380, 20, 220, 'the ball is pushed UP') + A.tag(30, 266, 250, 'the air swings off DOWN');
+      s += A.tag(430, 262, 180, 'air rushes past') + A.tag(30, 20, 180, 'the Magnus effect');
+      return A.frame(s);
+    },
+    seams(){
+      let s = bg();
+      const cx = 220, cy = 150, r = 110;
+      s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="5"/>';
+      /* two seams with little red stitches across them */
+      [-1, 1].forEach(k=>{
+        s += '<path d="M'+(cx + k*27)+' '+(cy-88)+'Q'+(cx + k*97)+' '+cy+' '+(cx + k*27)+' '+(cy+88)+'" fill="none" stroke="'+GRAY+'" stroke-width="2.5"/>';
+        for(let i = 1; i <= 11; i++){
+          const t = i/12, x = cx + k*(27 + 2*t*(1-t)*70), y = cy - 88 + 176*t;
+          s += line(x-10, y - k*4, x+10, y + k*4, 3.5, RED);
+        }
+      });
+      s += A.tag(400, 60, 200, 'sewn by hand') + A.tag(400, 110, 200, 'red thread');
+      s += A.text(500, 200, 64, '108', RED) + A.text(500, 230, 20, 'stitches', INK);
+      s += A.tag(30, 20, 150, 'bumpy seams') + line(150, 48, 176, 80, 3, INK);
+      return A.frame(s);
+    },
+    spot(){
+      let s = '<rect y="150" width="640" height="150" fill="'+GRASS+'"/>' + A.skyline(20, [50, 80, 60, 95, 70, 55, 85, 60, 75, 50, 90, 65, 55, 80, 60, 70, 95, 55, 75, 60, 85, 50, 70, 60, 80, 55], GRAY, 150);
+      s += '<ellipse cx="120" cy="262" rx="70" ry="16" fill="'+DIRT+'"/>' + kid(120, 262, BLUE, true, 2.6);
+      s += '<ellipse cx="540" cy="266" rx="60" ry="14" fill="'+DIRT+'"/>' + kid(550, 266, RED, false, 2.6) + line(540, 214, 500, 180, 8, BROWN);
+      s += '<path d="M160 190Q360 120 486 236" fill="none" stroke="'+WHITE+'" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round"/>' + ball(486, 238, 11);
+      return A.frame(s + A.tag(210, 24, 220, 'Did that pitch bend?') + A.tag(250, 262, 160, 'Curveball!'));
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  window.TOYS = {
+    spinways: {
+      title: 'Your turn: throw it three ways', cap: 'You are looking down from the sky. Change only the spin. Try all three!', hint: 'Try all three buttons first.',
+      init: three(['No spin', 'Spin one way', 'Spin the other way'], waysPic, [
+        'The pitcher is ready. The dots show a straight line to home. Pick a throw!',
+        'No spin: the ball flies straight along the dots. No joke yet!',
+        'Spin! Look at the round arrow. The ball bends the way its front is turning.',
+        'Now it spins the other way, so it bends the other way. Spin is the secret!'])
+    },
+    pitch: {
+      title: 'Your turn: pitch to Harvard', cap: 'The brown line is the bat. Throw all three pitches!', hint: 'Try all three buttons first.',
+      init: three(['Fast and straight', 'Slow and straight', 'The curve'], pitchPic, [
+        'The batter is ready. Pick a pitch!',
+        'CRACK! A straight pitch goes right to the bat, even a fast one.',
+        'CRACK! Slow and straight is easy to hit, too.',
+        'He swings, but the ball bends past the end of his bat! The joke worked.'])
+    },
+    spinfast: {
+      title: 'Your turn: more spin', cap: 'Same throw each time. Change only how fast the ball spins. Try all three!', hint: 'Try all three buttons first.',
+      init: three(['Slow spin', 'Faster spin', 'Fastest spin'], fastPic, [
+        'How far will the ball bend away from the dots? Pick a spin!',
+        'A slow spin: the ball bends only a little.',
+        'A faster spin drags more air, so the ball bends more.',
+        'The fastest spin: the biggest bend of all. More spin, more curve!'])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
