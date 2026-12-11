@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #19 · The Tower With a Hidden Needle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 19: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 19, code: 'LDK-019', date: '2026-12-11', week: '2026-W50',
+  title: 'The Tower With a Hidden Needle',
+  theme: 'Bed-Stuy, Brooklyn and New York',
+  pw: 'c2VsZGVlTiByZXZsaVMgeWthZW5TIHl0ZW5pTg==',
+  sprint: { level: 1 },
+  lede: 'In 1929, two towers in New York raced to be the tallest building in the world. One of them was hiding a GIANT surprise inside!',
+  guess: { q: 'Workers pulled a giant steel needle up to the very top of a New York tower. How many minutes did that take?', answer: 90, close: 14 },
+  pages: [
+    { scene: 'champ',  text: 'Walter Chrysler made cars, and he wanted the tallest building on Earth. But a bank team downtown wanted that too! Both teams planned to beat the champ: the Woolworth Building, 792 feet tall.' },
+    { toy: 'bank',     text: 'The bank team aimed high: 927 feet! Your turn: build the bank tower. Count up by 100s.' },
+    { scene: 'fast',   text: 'The Chrysler Building grew fast too: about 4 floors every week! But everybody thought it would end up shorter than the bank tower. Uh-oh. Its {architect|A person who plans how a building will look and stand up.}, William Van Alen, needed a trick.',
+      quick: { q: 'The tower grew about 4 floors a week. How many floors is that in 6 weeks?', expr: '4 × 6 =', answer: 24,
+               hint: 'Count by 4s, six times.', fb: '[[4 × 6 = 24]] new floors in 6 weeks!' } },
+    { toy: 'sneak',    text: 'His trick: a giant steel needle for the top, called a {spire|A tall, thin point on top of a building.}. But if the bank team saw it, they could build higher too. Your turn: where would YOU build it?' },
+    { scene: 'inside', text: 'Van Alen built it INSIDE the tower! It came in 5 pieces. Workers put them together in a hidden space near the top. The needle was 185 feet long and weighed 27 {tons|One ton is 2,000 pounds. A small car weighs about one ton.}. Nobody outside knew.',
+      quick: { q: 'The needle weighed 27 tons. A big truck weighs 18 tons. How many tons is that together?', expr: '27 + 18 =', answer: 45,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[27 + 18 = 45]] tons together.' } },
+    { scene: 'wait',   text: 'October 23, 1929. The bank team was sure that their 927-foot tower would win. Then something thin and silver poked out of the top of the Chrysler Building. What was THAT?' },
+    { toy: 'lift',     text: 'It was the needle! Workers {hoisted|Lifted up with ropes or a crane.} it straight up, out through the top of the tower. Your turn: pull it up!' },
+    { scene: 'top',    text: 'The whole lift took only **90** minutes! Now the Chrysler Building was 1,046 feet tall: the first building ever over 1,000 feet. A hidden needle had won the race.', guessBack: true,
+      quick: { q: 'The lift took 90 minutes. After 36 minutes, how many minutes were still to go?', expr: '90 − 36 =', answer: 54,
+               hint: 'Start with the ones. You cannot take 6 from 0, so trade one ten for ten ones first.', fb: '[[90 − 36 = 54]] minutes to go.' } },
+    { scene: 'empire', text: 'But wait. Just 11 months after the Chrysler Building opened, a new tower opened too: the Empire State Building, 1,250 feet tall. New champ! Nobody stays the tallest for long.' },
+    { scene: 'spot',   text: '**Spot it in New York!** Look for a silver top with 7 arches on each side, triangle windows and a needle. That is the Chrysler Building! Its {stainless steel|Steel that stays shiny and does not rust.} still shines.',
+      bonus: 'Bonus fact: Steel eagles stick out near the top. They look like the birds on the front of old cars.' }
+  ],
+  riddle: { q: 'If you have me, you want to share me. But if you share me, you do not have me any more. What am I?', accept: ['secret', 'secrit', 'seecret', 'sekret', 'seacret', 'secert'], answer: 'a secret',
+            hint: 'Van Alen kept one from the bank team. Once you tell it, it is gone.', explain: 'A secret! Once you tell it to everybody, it is not a secret any more. Van Alen kept his until the last day.' },
+  shots: {
+    1: { q: 'Why did Van Alen build the needle inside the tower?',
+         opts: ['So the rain could not make the steel rust before the big day', 'Because the 5 pieces were too heavy to lift up the outside', 'Because pigeons kept sitting on it', 'So the bank team could not see it and build their tower higher'], a: 3,
+         hint: 'Think about what the bank team would do if they knew.', fb: 'If the bank team had seen the needle, they could have built higher too. So he hid it inside.' },
+    2: { q: 'How did the needle get to the top of the Chrysler Building?',
+         opts: ['It came in 5 pieces, was put together inside, and was hoisted out through the top', 'A crane on the street lifted it up the outside of the tower in one long piece', 'Workers built it on the roof, a little more each week, until it was done', 'A giant balloon dropped it on the roof'], a: 0,
+         hint: 'Think of where the pieces were put together, and which way the needle went.', fb: 'The needle came in 5 pieces. Workers put them together in a hidden space inside, then hoisted it straight up through the top.' },
+    order: { q: 'How did the race go? Tap the cards in order, from first to last.',
+             cards: ['Two teams race to build the tallest tower.', 'The needle comes in 5 pieces and is put together inside.', 'Workers hoist the needle out through the top.', 'The Chrysler Building is the tallest in the world.', 'The Empire State Building opens, even taller.'],
+             hint: 'The needle had to be put together before it could go up. Which tower came last?', fb: 'A race, a hidden needle, a quick lift, a new champ, and then an even taller one.' },
+    math: { q: 'The bank tower was 927 feet tall. The old champ, the Woolworth Building, was 792 feet tall. How many feet taller was the bank tower?',
+            stack: ['927', '− 792'], answer: 135,
+            hint: 'Start with the ones. In the tens you cannot take 9 from 2, so trade one hundred for ten tens.',
+            fb: '[[927 − 792 = 135]] feet taller than the old champ.' },
+    coach: { q: 'You are the coach! Tell your team: Why did Van Alen hide the needle, and how did it win the race?', starter: 'He hid the needle because...',
+             ideas: ['he hid the needle inside the tower so the bank team could not see it and build their own tower higher', 'the needle was hoisted out through the top in 90 minutes and made the Chrysler Building 1,046 feet tall, taller than the 927-foot bank tower'],
+             rubric: ['I said the needle was hidden inside the tower.', 'I said why: so the bank team could not see it and build higher.', 'I said the needle went up through the top and made the tower the tallest.'],
+             model: 'He hid the needle inside the tower so the bank team could not see it. If they had seen it, they could have built higher. Then workers pulled it up through the top, and the Chrysler Building was the tallest.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! The needle is 185 feet long. Imagine a 67-foot flagpole on top of the needle. How many feet tall are the two together?', stack: ['185', '+ 67'], answer: 252,
+        hint: 'Start with the ones: [[5 + 7 = 12]]. Write the 2 and carry 1 ten.', fb: '[[185 + 67 = 252]] feet. That would be some flagpole!' },
+      { kind: 'tap', q: 'Brain teaser! The Chrysler Building is taller than the bank tower. The Empire State Building is taller than the Chrysler Building. Which one is the shortest?', opts: ['The Chrysler Building', 'The Empire State Building', 'The bank tower', 'Nobody can tell'], a: 2,
+        hint: 'Put the three in a line with your fingers, from tallest to shortest.', fb: 'The bank tower! The Empire State is on top, the Chrysler is in the middle, and the bank tower is below both.' }
+    ],
+    golden: { q: 'Each side of the shiny top has 7 arches. How many arches are on 3 sides?', expr: '3 × 7 =', answer: 21,
+              hint: 'Start from [[3 × 5]]. Then add two more 3s.', fb: '[[3 × 7 = 21]] shiny arches. GOAL!' }
+  },
+  lesson: 'Today\'s story, "The Tower With a Hidden Needle": In 1929, two teams in New York raced to build the tallest building in the world. Walter Chrysler, who made cars, was building the Chrysler Building. A bank team downtown was building a bank tower 927 feet tall. The old champion was the Woolworth Building, 792 feet tall. The Chrysler Building grew about 4 floors a week, but everybody thought it would end up shorter than the bank tower. Its architect, William Van Alen, had a trick: a steel needle for the top, called a spire. He had it built inside the tower so the bank team could not see it and build higher. It came in 5 pieces, was 185 feet long and weighed 27 tons. On October 23, 1929, workers hoisted it out through the top in only 90 minutes. The Chrysler Building was now 1,046 feet tall, the first building over 1,000 feet. Eleven months after it opened, the Empire State Building opened, 1,250 feet tall. The Chrysler Building has a silver top of stainless steel with 7 arches on each side, triangle windows and steel eagles.',
+  chips: ['Why was the needle hidden?', 'How tall is the Chrysler Building?', 'Who was William Van Alen?', 'What is a spire?', 'Which tower is taller now?'],
+  helperQA: [
+    { q: 'Why was the needle hidden?', a: 'If the bank team had seen it, they could have built their tower higher. So it was put together inside, where nobody could see it.' },
+    { q: 'How tall is the Chrysler Building?', a: 'It is 1,046 feet tall with its needle. It was the first building ever over 1,000 feet.' }
+  ],
+  dinner: [
+    'The Chrysler Building won a race to be the tallest in the world with a 185-foot steel needle that was put together inside the tower, where nobody could see it.',
+    'Workers pulled the needle up through the top of the tower in only 90 minutes.',
+    'The Chrysler Building was the first building over 1,000 feet, but the Empire State Building beat it less than a year after it opened.'
+  ],
+  notes: [
+    'Exact, or as the sources give it: the Chrysler Building is 1,046 feet tall and has 77 floors; William Van Alen was the architect and Walter P. Chrysler paid for it (Skyscraper Museum). The "bank tower" is the Bank of Manhattan Trust Building at 40 Wall Street, 927 feet, by H. Craig Severance and Yasuo Matsui. The Woolworth Building, 792 feet, had been the tallest since 1913. The spire (Van Alen called it the "vertex") was 185 feet long and weighed 27 tons in his own account, was delivered in five sections, and went up in 90 minutes (Skyscraper Museum, "Ten Tops"). The building rose at an average of about four floors a week and was the first building over 1,000 feet (Designing Buildings; Archiseek). The Empire State Building, 1,250 feet, opened on May 1, 1931; the Chrysler Building was officially finished on May 27, 1930, about 11 months earlier (Smarthistory). The crown is stainless steel with seven arches, one above the other, on each of its four sides, and triangular windows; eagle heads stand at the corners of the 61st floor.',
+    'Rounded, or where sources differ: (1) The date. The Skyscraper Museum\'s "Ten Tops" exhibit, Archiseek and others give October 23, 1929 for the lift; another Skyscraper Museum page and Smarthistory say only that it went up once the bank tower had reached its full height. The game uses October 23 and says the bank team "was sure" of winning, without saying which tower was finished first (one Skyscraper Museum page puts the bank tower\'s completion as late as August 1930). (2) Where the needle was put together: "the fire shaft" in one account, "inside the dome" in another. The game says "a hidden space near the top". (3) Some accounts say four sections, not five. (4) The height people expected. Newspapers of 1929 gave the Chrysler plan as 905 feet (Ten Tops), below the bank tower\'s 927; the game says "everybody thought it would end up shorter". (5) The bank tower\'s builders also raised their own plan during the race; the game leaves the details out. (6) The eagles copy the hood ornaments of the company\'s cars of 1929; sources name different car models, so the game says "old cars".',
+    'Simplified or left out for children: the two architects had once been partners and had fallen out; Van Alen and Chrysler later argued in court about his pay; the stock market crashed the day after the lift. None of that is in the game. The bank tower is not named, and its later names are left out. The pictures are not exact drawings of the buildings, and the "pull it up" toy is not to scale: it shows the idea of a needle sliding up through the top. In the "where would you build it" toy, the bank team looking across is a way to show why hiding mattered: the towers are really about four miles apart, and news of the height came through newspapers and building plans.',
+    'Made-up situations: the 18-ton truck, the 36 minutes, the 67-foot flagpole and counting the arches on three sides are invented for the math. The pictures use plain stand-in people and are not a likeness of anyone.'
+  ],
+  sources: [
+    { t: 'The Skyscraper Museum: Chrysler Building', u: 'https://skyscraper.org/tallest-towers/chrysler-building/' },
+    { t: 'The Skyscraper Museum, Ten Tops: Chrysler Building', u: 'https://old.skyscraper.org/EXHIBITIONS/TEN_TOPS/chrysler.php' },
+    { t: 'Smarthistory: William Van Alen, The Chrysler Building', u: 'https://smarthistory.org/?p=16908' },
+    { t: 'Designing Buildings: Chrysler Building', u: 'https://www.designingbuildings.co.uk/wiki/Chrysler_Building' },
+    { t: 'Archiseek: 1929, Chrysler Building, New York', u: 'https://www.archiseek.com/1929-chrysler-building-new-york/' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', TAN = '#D9B98A', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#A9AEC2', SILVER = '#DCE3EE', STONE = '#E9DDC6', ROOF = '#6FAF9A', STREET = '#8D93A8', DARK = '#3A3F63';
+  const S = 0.2, BASE = 282;   /* 1 foot = 0.2 px in the pictures that compare towers */
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function kid(x, y, color, up, k, q){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up, q)+'</g>'; }
+  function ground(){ return '<rect y="'+BASE+'" width="640" height="'+(300-BASE)+'" fill="'+STREET+'"/>'; }
+  function box(x, top, w, h, fill){
+    let s = '<rect x="'+(x - w/2)+'" y="'+top+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    for(let y = top + 10; y < top + h - 8; y += 14) s += '<path d="M'+(x - w/2 + 7)+' '+y+'H'+(x + w/2 - 7)+'" stroke="'+DARK+'" stroke-width="3" stroke-dasharray="5 5" opacity=".55"/>';
+    return s;
+  }
+  /* the old champ: a stone tower with a green pointed roof, 792 feet */
+  function woolworth(x){
+    const h = 792*S;
+    return box(x, BASE - h*0.62, 60, h*0.62, STONE) + box(x, BASE - h*0.86, 30, h*0.24, STONE)
+      + '<path d="M'+(x-15)+' '+(BASE - h*0.86)+'L'+x+' '+(BASE - h)+'L'+(x+15)+' '+(BASE - h*0.86)+'Z" fill="'+ROOF+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+  }
+  /* the bank tower, feet tall (a plain shaft; the green roof and pole go on when it reaches 927) */
+  function bank(x, feet){
+    if(feet <= 0) return '';
+    const h = feet*S;
+    if(feet < 927) return box(x, BASE - h, 56, h, TAN);
+    const b = 800*S;
+    return box(x, BASE - b, 56, b, TAN)
+      + '<path d="M'+(x-22)+' '+(BASE - b)+'L'+(x-4)+' '+(BASE - 905*S)+'H'+(x+4)+'L'+(x+22)+' '+(BASE - b)+'Z" fill="'+ROOF+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'
+      + line(x, BASE - 905*S, x, BASE - 927*S, 3, INK);
+  }
+  /* the Chrysler Building: a shaft, a silver top of arches, and the needle (f = how much of it sticks out, 0 to 1) */
+  function chrysler(x, f, bodyFeet){
+    const bh = (bodyFeet || 700)*S, top = BASE - bh;
+    let s = box(x, top, 52, bh, GRAY);
+    if(bodyFeet && bodyFeet < 700){ /* still being built: steel frame on top */
+      s += '<path d="M'+(x-26)+' '+top+'v-16M'+(x-9)+' '+top+'v-16M'+(x+9)+' '+top+'v-16M'+(x+26)+' '+top+'v-16M'+(x-26)+' '+(top-16)+'h52" fill="none" stroke="'+RED+'" stroke-width="3"/>';
+      return s;
+    }
+    const ct = top - 30;
+    if(f > 0) s += '<path d="M'+(x-3)+' '+ct+'L'+x+' '+(ct - 185*S*f)+'L'+(x+3)+' '+ct+'Z" fill="'+SILVER+'" stroke="'+INK+'" stroke-width="1.8" stroke-linejoin="round"/>';
+    for(let i = 0; i < 4; i++){
+      const rx = 24 - i*6, cy = top - i*6;
+      s += '<path d="M'+(x-rx)+' '+cy+'A'+rx+' 12 0 0 1 '+(x+rx)+' '+cy+'Z" fill="'+SILVER+'" stroke="'+INK+'" stroke-width="2"/>';
+    }
+    return s;
+  }
+  /* the Empire State Building: three steps and a mast, 1,250 feet */
+  function empire(x){
+    const h = 1250*S;
+    return box(x, BASE - h*0.4, 78, h*0.4, STONE) + box(x, BASE - h*0.8, 54, h*0.4, STONE) + box(x, BASE - h*0.88, 30, h*0.08, STONE)
+      + '<rect x="'+(x-5)+'" y="'+(BASE - h)+'" width="10" height="'+(h*0.12)+'" fill="'+SILVER+'" stroke="'+INK+'" stroke-width="2"/>';
+  }
+  function feetLabel(x, feet, txt, color){ return A.text(x, BASE - feet*S - 10, 17, txt, color || INK); }
+
+  /* a big close-up of the silver top. needleUp = how many px of the needle stick out; cut = show the hidden space inside */
+  const CX = 200, CTOP = 92, NL = 80;
+  function bigTop(cx, needleUp, cut, pieces){
+    let s = '<rect x="'+(cx-78)+'" y="234" width="156" height="66" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/>';
+    for(let i = 0; i < 7; i++){
+      const rx = 78 - i*10, cy = 236 - i*19;
+      s += '<path d="M'+(cx-rx)+' '+cy+'A'+rx+' 30 0 0 1 '+(cx+rx)+' '+cy+'Z" fill="'+SILVER+'" stroke="'+INK+'" stroke-width="3"/>';
+      if(!cut && i < 6) for(let k = -1; k <= 1; k++){ if(k && i > 3) continue; const tx = cx + k*rx*0.55, ty = cy - (k ? 6 : 8); s += '<path d="M'+(tx-6)+' '+ty+'L'+tx+' '+(ty-10)+'L'+(tx+6)+' '+ty+'Z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"/>'; }
+    }
+    if(cut) s += '<rect x="'+(cx-15)+'" y="'+(CTOP+4)+'" width="30" height="'+(296-CTOP)+'" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    /* the needle: 5 pieces, 16 px each */
+    const bottom = cut ? CTOP + 82 - needleUp : CTOP + 2, L = cut ? NL : needleUp;
+    if(L > 0){
+      const n = pieces || 5;
+      for(let i = 0; i < n; i++){
+        const y1 = bottom - L*i/5, y2 = bottom - L*(i+1)/5, w1 = 11*(1 - i/5), w2 = 11*(1 - (i+1)/5);
+        s += '<path d="M'+(cx-w1)+' '+y1+'L'+(cx-w2)+' '+y2+'L'+(cx+w2)+' '+y2+'L'+(cx+w1)+' '+y1+'Z" fill="'+(i % 2 ? WHITE : SILVER)+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>';
+      }
+    }
+    return s;
+  }
+
+  /* toy 1 picture: the bank tower after c taps */
+  function bankPic(c){
+    const feet = c < 10 ? c*100 : 927;
+    let s = ground() + woolworth(150) + A.text(150, BASE - 792*S - 30, 16, 'old champ', INK) + feetLabel(150, 792, '792 feet');
+    s += line(190, BASE - 792*S, 600, BASE - 792*S, 3, RED, '6 8');
+    s += bank(420, feet);
+    if(c === 0) s += '<rect x="392" y="'+(BASE-6)+'" width="56" height="6" fill="'+TAN+'" stroke="'+INK+'" stroke-width="2"/>';
+    s += A.text(540, 150, 40, feet.toLocaleString('en-US'), c >= 8 ? GREEN : INK) + A.text(540, 176, 18, 'feet', INK);
+    s += A.tag(330, 14, 180, 'the bank tower');
+    return s;
+  }
+  /* toy 2 picture: m = 0 not tried, 1 on the roof, 2 on the street, 3 inside */
+  function sneakPic(m){
+    let s = ground() + bank(150, 927) + kid(150, BASE - 927*S + 1, BLUE, false, 0.9, m === 3);
+    s += A.text(150, 296, 15, 'bank tower', WHITE);
+    const x = 450, top = BASE - 700*S, ct = top - 30;
+    s += chrysler(x, 0);
+    if(m === 1){
+      s += '<path d="M'+(x-3)+' '+ct+'L'+x+' '+(ct - 24)+'L'+(x+3)+' '+ct+'Z" fill="'+WHITE+'" stroke="'+RED+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      s += line(166, BASE - 927*S - 24, x - 12, ct - 12, 3, RED, '3 8');
+      s += line(150, BASE - 927*S - 36, 150, BASE - 927*S - 58, 4, RED, '5 6') + A.text(150, BASE - 927*S - 64, 18, 'higher!', RED);
+    } else if(m === 2){
+      s += '<path d="M500 '+(BASE-4)+'L600 '+(BASE-9)+'L500 '+(BASE-14)+'Z" fill="'+WHITE+'" stroke="'+RED+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      s += kid(530, BASE + 14, GREEN, true, 0.8) + kid(570, BASE + 14, GOLD, true, 0.8) + kid(610, BASE + 14, RED, true, 0.8);
+      s += line(166, BASE - 927*S - 24, 520, BASE - 20, 3, RED, '3 8');
+      s += line(150, BASE - 927*S - 36, 150, BASE - 927*S - 58, 4, RED, '5 6') + A.text(150, BASE - 927*S - 64, 18, 'higher!', RED);
+    } else if(m === 3){
+      s += '<rect x="'+(x-8)+'" y="'+(top+8)+'" width="16" height="52" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2"/><path d="M'+(x-4)+' '+(top+56)+'L'+x+' '+(top+12)+'L'+(x+4)+' '+(top+56)+'Z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="1.5"/>';
+    }
+    s += A.text(450, 296, 15, 'Chrysler Building', WHITE);
+    return s + A.tag(215, 12, 250, ['Where will you build it?', 'They can SEE it!', 'The whole city sees it!', 'Nobody can see it!'][m]);
+  }
+  /* toy 3 picture: the needle after c pulls (0 to 5) */
+  function liftPic(c){
+    let s = bigTop(CX, c*16, true);
+    /* the top edge of the tower closes over the hidden space, with a hole for the needle */
+    s += line(330, 36, 620, 36, 3, RED, '6 8') + A.text(476, 26, 16, 'higher than the bank tower', RED);
+    if(c > 0) s += line(CX + 24, CTOP + 2 - c*16, CX + 60, CTOP + 2 - c*16, 3, INK) + A.text(CX + 66, CTOP + 8 - c*16, 16, 'the tip', INK, 'start');
+    s += A.tag(360, 110, 240, ['The needle is inside', 'Up it goes!', 'Higher...', 'Higher...', 'Almost there!', '1,046 feet. Tallest!'][c]);
+    s += A.text(480, 190, 44, c + ' / 5', c === 5 ? GREEN : INK) + A.text(480, 216, 18, 'pulls', INK);
+    return s;
+  }
+
+  window.SCENES = {
+    champ(){
+      let s = A.sun(585, 46) + ground();
+      s += woolworth(320) + A.tag(250, 60, 140, 'the champ') + feetLabel(320, 792, '792 feet');
+      s += box(120, BASE - 30, 56, 30, TAN) + A.text(120, 232, 34, '?', RED) + A.tag(50, 170, 140, 'the bank team');
+      s += box(520, BASE - 30, 52, 30, GRAY) + A.text(520, 232, 34, '?', RED) + A.tag(440, 170, 160, 'Walter Chrysler');
+      return A.frame(s + A.tag(190, 14, 260, 'Who will be the tallest?'));
+    },
+    fast(){
+      let s = ground() + chrysler(200, 0, 420);
+      /* 4 new floors */
+      const top = BASE - 420*S;
+      s += '<rect x="174" y="'+(top-16)+'" width="52" height="16" fill="'+GOLD+'" opacity=".55"/>';
+      s += line(250, top - 16, 250, top, 3, INK) + line(244, top - 16, 256, top - 16, 3, INK) + line(244, top, 256, top, 3, INK);
+      s += A.tag(262, top - 24, 170, '4 floors a week');
+      s += line(60, BASE - 927*S, 600, BASE - 927*S, 3, RED, '6 8') + A.text(450, BASE - 927*S - 10, 17, 'the bank tower plan: 927 feet', RED);
+      s += line(60, BASE - 860*S, 340, BASE - 860*S, 3, INK, '6 8') + A.text(200, BASE - 860*S + 22, 16, 'Chrysler plan: shorter?', INK);
+      s += kid(520, BASE + 6, GREEN, false, 2.4) + A.tag(440, 150, 160, 'Time for a trick!');
+      return A.frame(s);
+    },
+    inside(){
+      let s = bigTop(CX, 0, true);
+      s += A.tag(330, 60, 120, '5 pieces') + line(330, 82, 216, 150, 3, INK);
+      s += A.tag(330, 110, 150, '185 feet long') + A.tag(330, 160, 110, '27 tons');
+      s += kid(560, 296, BLUE, false, 2.6, true) + A.tag(470, 250, 60, 'Hm?');
+      return A.frame(s + A.tag(20, 14, 240, 'A look inside the top'));
+    },
+    wait(){
+      let s = ground() + bank(160, 927) + kid(160, BASE - 927*S + 1, BLUE, true, 0.9) + A.tag(30, 30, 110, '927 feet');
+      s += chrysler(450, 0.18);
+      const ct = BASE - 700*S - 30;
+      s += '<circle cx="450" cy="'+(ct - 6)+'" r="18" fill="none" stroke="'+RED+'" stroke-width="4"/>' + A.tag(490, ct - 40, 140, 'What is THAT?');
+      s += A.text(160, 296, 15, 'bank tower', WHITE) + A.text(450, 296, 15, 'Chrysler Building', WHITE);
+      return A.frame(s + A.tag(240, 14, 170, 'October 23, 1929'));
+    },
+    top(){
+      let s = A.sun(60, 46) + ground() + bank(160, 927) + feetLabel(160, 927, '927 feet');
+      s += chrysler(400, 1) + A.text(400, BASE - 1046*S - 10, 19, '1,046 feet', RED);
+      /* a clock */
+      s += '<circle cx="550" cy="150" r="40" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="4"/>' + line(550, 150, 550, 122, 4, INK) + line(550, 150, 572, 150, 4, INK);
+      s += A.tag(490, 200, 120, '90 minutes');
+      s += A.text(160, 296, 15, 'bank tower', WHITE) + A.text(400, 296, 15, 'Chrysler Building', WHITE);
+      return A.frame(s);
+    },
+    empire(){
+      let s = ground() + bank(110, 927) + feetLabel(110, 927, '927') + chrysler(280, 1) + A.text(280, BASE - 1046*S - 10, 17, '1,046', INK);
+      s += empire(470) + A.text(470, BASE - 1250*S - 8, 19, '1,250 feet', RED) + A.tag(522, 70, 104, 'new champ');
+      s += A.text(110, 296, 15, 'bank tower', WHITE) + A.text(280, 296, 15, 'Chrysler', WHITE) + A.text(470, 296, 15, 'Empire State', WHITE);
+      return A.frame(s);
+    },
+    spot(){
+      let s = A.skyline(330, [60, 90, 70, 110, 80, 60, 95, 70, 85, 60, 100, 75, 65], GRAY, 300);
+      s += bigTop(CX, NL, false);
+      s += kid(470, 296, GREEN, true, 2.6);
+      s += A.tag(330, 30, 110, 'a needle') + line(330, 44, 214, 44, 3, INK);
+      s += A.tag(330, 80, 170, 'triangle windows') + line(330, 96, 252, 150, 3, INK);
+      s += A.tag(330, 130, 190, '7 arches on each side');
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    bank: {
+      title: 'Your turn: build the bank tower', cap: 'Each tap adds 100 feet. Say the numbers out loud!', hint: 'Keep tapping until the tower is done.',
+      init: counter(10, bankPic, c => c < 9 ? 'Add 100 feet' : (c === 9 ? 'Add the top: 27 feet' : 'Done!'), c => [
+        'The red line is the old champ: 792 feet. Start building!', '100 feet.', '200 feet.', '300 feet.', '400 feet.', '500 feet.', '600 feet.',
+        '700 feet. Almost as tall as the old champ!', '800 feet. You passed the old champ!', '900 feet. Now add the top.',
+        '927 feet! The bank team thinks nobody can beat that.'][c])
+    },
+    sneak: {
+      title: 'Your turn: where do you build the needle?', cap: 'The bank team is watching from its tower. Try all three places!', hint: 'Try all three buttons first.',
+      init: three(['On the roof', 'On the street', 'Inside the tower'], sneakPic, [
+        'The needle must be a surprise. Pick a place to build it!',
+        'On the roof, the bank team can see it. Now they can build higher too. No good!',
+        'On the street, the whole city can see it. The bank team builds higher. No good!',
+        'Inside the tower, nobody can see it. The surprise is safe!'])
+    },
+    lift: {
+      title: 'Your turn: pull the needle up', cap: 'The dark space is inside the tower. Tap Pull! five times.', hint: 'Keep pulling until the needle is all the way up.',
+      init: counter(5, liftPic, c => c < 5 ? 'Pull!' : 'It is up!', c => [
+        'The needle waits in its hidden space. Pull!',
+        'The tip pokes out of the top. The city looks up!',
+        'Higher. It slides up through the top of the tower.',
+        'Higher. It is almost at the red line!',
+        'The tip is higher than the bank tower now!',
+        'Locked in place. The Chrysler Building is 1,046 feet tall: the tallest in the world!'][c])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>

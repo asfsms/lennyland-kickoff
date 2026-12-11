@@ -234,6 +234,19 @@
       "riddle": "a baseball field",
       "golden": "3 x 8",
       "pw": "bGxhYmV2cnVDIG1hbEMgZ25pbm5pcFMgeWthZW5T"
+    },
+    {
+      "n": 19,
+      "code": "LDK-019",
+      "date": "2026-12-11",
+      "week": "2026-W50",
+      "title": "The Tower With a Hidden Needle",
+      "path": "e/019/",
+      "theme": "Bed-Stuy, Brooklyn and New York",
+      "topic": "The 1929 race to be the world's tallest building: the Chrysler Building against a 927-foot bank tower, William Van Alen's 185-foot spire put together in five pieces inside the tower and hoisted out through the top in 90 minutes, the first building over 1,000 feet, and the Empire State Building that passed it 11 months after it opened",
+      "riddle": "a secret",
+      "golden": "3 x 7",
+      "pw": "c2VsZGVlTiByZXZsaVMgeWthZW5TIHl0ZW5pTg=="
     }
   ],
   "weeks": {
