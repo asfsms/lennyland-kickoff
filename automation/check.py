@@ -48,8 +48,10 @@ EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿]")
 
 # Rules that apply from game 7 on (older games keep the rules they were built with).
 NEW_FROM = 7
-# Rules that apply from game 14 on: a warm-up sprint and three quick checks in the story.
+# Rules that apply from game 14 on: three quick checks in the story.
+# (Games 14 to 19 also carry GAME.sprint, a timed warm-up that the engine no longer shows.)
 MATH_FROM = 14
+SPRINT_GONE_FROM = 20
 THEMES = ["How things work", "Physics you can feel", "Bed-Stuy, Brooklyn and New York", "Amazing people", "Music",
           "Food around the world", "Sports science", "Animals", "Earth and space", "America",
           "Jewish traditions next to other traditions", "Traditions around the world"]
@@ -78,9 +80,8 @@ def parse_expr(expr):
 
 
 def lint_math(G, pages):
-    """More math without more reading: the sprint, and three quick checks of three different kinds."""
-    sp = G.get("sprint")
-    if not isinstance(sp, dict) or sp.get("level") not in (1, 2): bad("GAME.sprint is missing: write sprint: { level: 1 } (or level: 2)")
+    """More math without more reading: three quick checks of three different kinds."""
+    if G.get("sprint") and G.get("n", 0) >= SPRINT_GONE_FROM: bad("remove GAME.sprint: the warm-up sprint was taken out of the game")
     qp = [i for i, p in enumerate(pages) if p.get("quick")]
     if len(qp) != 3: bad(f"the story needs exactly 3 pages with a quick check, found {len(qp)}")
     if not any(i < 5 for i in qp) or not any(i >= 5 for i in qp): bad("put at least one quick check in each half of the story")
@@ -244,27 +245,7 @@ def main():
             pg.click("#playerList .track")
         if shots: snap(pg, tag, "00")
         overflow(pg, tag, 0); pg.click("#startBtn")
-        if G.get("sprint"):
-            # warm-up sprint: five facts on the number pad; a wrong answer must not move on
-            if not pg.is_visible(step("w")): bad(f"[{tag}] the warm-up sprint did not open"); return None
-            if not pg.is_disabled("#next-w"): bad(f"[{tag}] sprint: 'To the story' is open before the sprint is run")
-            if shots: snap(pg, tag, "0w-ready")
-            pg.click("#spGo")
-            facts = pg.evaluate("K.sprint.facts.map(f => f.a)")
-            if len(facts) != 5: bad(f"[{tag}] sprint: expected 5 facts, got {len(facts)}")
-            for j, ans in enumerate(facts):
-                if j == 0 and not perfect:
-                    for ch in str(ans + 1): pg.click(f'.sp-key[data-k="{ch}"]')
-                    if pg.evaluate("K.sprint.i") != 0: bad(f"[{tag}] sprint: a wrong answer moved on to the next fact")
-                    if shots: snap(pg, tag, "0w-run")
-                for ch in str(ans):
-                    if perfect: pg.keyboard.press(ch)
-                    else: pg.click(f'.sp-key[data-k="{ch}"]')
-            pg.wait_for_timeout(150)
-            if pg.is_disabled("#next-w"): bad(f"[{tag}] sprint: five right answers did not open the story"); return None
-            if not re.search(r"\d+\.\d seconds", pg.inner_text("#sprint")) or not pg.locator("#sprint .sp-belt .belt").count(): bad(f"[{tag}] sprint: the time and the color are missing")
-            if shots: snap(pg, tag, "0w-done")
-            overflow(pg, tag, "w"); pg.click("#next-w")
+        if pg.locator(step("w")).count() or not pg.is_visible(step(1)): bad(f"[{tag}] a warm-up page is back: Kick off must open the story")
         if not pg.is_disabled("#next-1"): bad(f"[{tag}] page 1: Next is open before the guess")
         pg.fill("#guessIn", str(G["guess"]["answer"] + (0 if perfect else 2))); pg.click("#guessBtn")
         if shots: snap(pg, tag, "01")
@@ -369,7 +350,7 @@ def main():
             from urllib.parse import unquote
             if not mail.startswith("mailto:grownup@example.com,other@example.org?subject="): bad(f"[{tag}] the result email is not addressed to the saved grown-ups")
             line = next((l for l in unquote(mail).splitlines() if l.startswith("KICKOFF|")), "")
-            if not re.match(r"^KICKOFF\|LDK-\d{3}\|\d{4}-\d\d-\d\d\|Tester\|goals=\d+\|shots=\d\|firsts=[01]{4,6}\|coach=[0-3]\|golden=[01s]\|riddle=[01]\|late=[01]\|rating=5\|why=story\|streak=\d+\|total=\d+" + (r"\|sprint=\d+\.\d$" if G.get("sprint") else "$"), line): bad(f"[{tag}] the builder line in the result email is malformed: {line!r}")
+            if not re.match(r"^KICKOFF\|LDK-\d{3}\|\d{4}-\d\d-\d\d\|Tester\|goals=\d+\|shots=\d\|firsts=[01]{4,6}\|coach=[0-3]\|golden=[01s]\|riddle=[01]\|late=[01]\|rating=5\|why=story\|streak=\d+\|total=\d+$", line): bad(f"[{tag}] the builder line in the result email is malformed: {line!r}")
             if shots: snap(pg, tag, "14-rated")
         return {"goals": pg.inner_text("#ringTxt"), "pw": pg.inner_text("#vault .pw") if pg.locator("#vault .pw").count() else "", "vault": pg.inner_text("#vaultTitle")}
 

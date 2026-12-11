@@ -12,13 +12,13 @@ You are welcome to copy this and build your own. See [Make your own](#make-your-
 - `index.html` is the home page. It shows today's game, this week and the weekend passcode.
 - `e/NNN/index.html` is one day's game: its story, pictures, toys and quiz. `e/` lists all games.
 - `editions.json` lists every game and its date.
-- `assets/` is the shared game engine: pages, the warm-up sprint, the shootout, goals, leagues, streaks, the vault.
+- `assets/` is the shared game engine: pages, the shootout, goals, leagues, streaks, the vault.
 - `automation/BUILDER.md` is the rulebook the daily builder follows.
 - `automation/check.py` plays a game start to finish in a real browser before it is published.
 - `automation/RUN-PROMPT.md` is a template of the prompt that starts the builder each morning.
 
-There is no server and no build step. The site is plain files on GitHub Pages. A player's progress (goals, streak,
-sprint record) is saved in the browser on their own device.
+There is no server and no build step. The site is plain files on GitHub Pages. A player's progress (goals, streak)
+is saved in the browser on their own device.
 
 ## How a day works
 

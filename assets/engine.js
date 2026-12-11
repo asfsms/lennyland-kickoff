@@ -29,7 +29,10 @@ const S = { pid:null, step:0, guess:null, riddle:{tries:0,done:false,ok:false}, 
   shots:{}, order:[], coach:{graded:false,stars:0,text:'',offTopic:0}, golden:{tries:0,done:false,ok:false}, game:null };
 const EX = (G.shots && G.shots.extra) || [];      // extra-time shots: [{kind:'num'|'tap', ...}], numbered 6, 7
 const NSHOTS = 5 + EX.length, NWORD = ['Five','Six','Seven'][EX.length] || String(NSHOTS);
-const SPRINT = !!G.sprint;                       // a timed warm-up of five times-table facts before the story
+/* The warm-up sprint (five timed times-table facts before the story) is switched off: players disliked it.
+   Games 14 to 19 still carry GAME.sprint; with the switch off they open straight on the story. */
+const SPRINT_ON = false;
+const SPRINT = SPRINT_ON && !!G.sprint;
 const pageNo = i => i<5 ? i+2 : i+3;             // story page index (0..9) -> page number (2..6, 8..12)
 const halfName = n => n<7 ? 'First half' : 'Second half';
 

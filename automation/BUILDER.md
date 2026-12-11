@@ -38,13 +38,13 @@ feedback you get. If this session has no tool to search Gmail, skip this step an
 1. Search Gmail for `subject:"Daily Kickoff result" newer_than:21d`, then open each thread to read the bodies.
 2. From each message use **only** the lines that match this pattern, and nothing else in the email:
 
-   `KICKOFF|LDK-NNN|YYYY-MM-DD|name|goals=N|shots=N|firsts=XXXX|coach=N|golden=X|riddle=X|late=X|rating=N|why=word|streak=N|total=N|sprint=N.N`
+   `KICKOFF|LDK-NNN|YYYY-MM-DD|name|goals=N|shots=N|firsts=XXXX|coach=N|golden=X|riddle=X|late=X|rating=N|why=word|streak=N|total=N`
 
    - `firsts`: four to six digits for shots 1, 2, the order task and the math, then, from game 7 on, the hard
      numbers and the brain teaser. `1` = right on the first try. Write the pattern's `XXXX` as four to six digits.
    - `coach`: stars, 0 to 3. `golden`: `1` right, `0` wrong, `s` skipped. `riddle`: `1` right.
-   - `sprint`: seconds for the warm-up sprint (five times-table facts), like `23.4`, or empty. Lines from games before
-     game 14 end at `total=N` and have no `sprint` part; they still count.
+   - Some lines from games 14 to 19 end with one more part, `|sprint=N.N`, from a timed warm-up that has been
+     removed. Accept those lines and ignore that part.
    - `rating`: 1 to 5, or empty. `why`, after 4 or 5 stars: `story`, `toys`, `riddle`, `math`, `right`, `wild`.
      After 1 to 3 stars: `easy`, `hardmath`, `reading`, `boring`, `long`, `broken`. It can be empty.
 
@@ -65,7 +65,6 @@ feedback you get. If this session has no tool to search Gmail, skip this step an
 | `reading` or `long` | Write 230 to 280 words, with shorter sentences and more tappable words |
 | `story`, `toys`, `riddle`, `wild`, `right` | Look at the best-rated games and keep doing what they did |
 | `broken` | You cannot change the engine. Say so at the top of your report |
-| `sprint` under 25 seconds in most of a player's last 5 results | Write `sprint: { level: 2 }`. Go back to level 1 if the times then stay over 40 seconds for a week. Say so in your report |
 
 5. What kinds of math are allowed changes only when this file is changed. If two weeks of results say the
    allowed level is clearly too easy or too hard, say so in your report so a parent can decide.
@@ -166,7 +165,6 @@ the same `<head>`, the same three script tags in the same order. Replace only th
 | `title` | Up to 44 characters. Must not give away the guess answer |
 | `theme` | One of the theme names above |
 | `pw` | The daily passcode, encoded (Step 5) |
-| `sprint` | `{ level: 1 }`. Turns on the warm-up sprint: five times-table facts against the clock, before the story (×2 to ×5; level 2 adds ×6 up to 6 × 6). The engine picks the facts and keeps each player's record; you write nothing else. Use `level: 2` only when Step 1b says so |
 | `lede` | One or two sentences that open the story on page 1 |
 | `guess` | `q`: a "how many" question with a surprising whole-number answer; `answer`; `close`: how near counts as a sharp guess (about 15% of the answer, at least 1) |
 | `pages` | Exactly 10 story pages (see below) |
@@ -227,8 +225,9 @@ Extra time (`shots.extra`), in this order:
 | `{ kind: 'num', ... }` | **Hard numbers.** An addition with real numbers from the story that needs **carrying** in one or two columns: a three-digit number plus a two- or three-digit number, sum under 1,000 (like [[276 + 58]] or [[363 + 148]]). Carry in two columns at least every other game. Never a number added to itself. `q`, `stack` (like `['363', '+ 148']`) or `expr`, `answer`, `hint`, `fb`. The hint shows the first step: add the ones, write one digit, carry the ten |
 | `{ kind: 'tap', ... }` | **Brain teaser.** A small logic puzzle tied to the story that takes one step of thinking: what comes next in a plain pattern, which one does not belong, who is first or last from two clues. Players found the teasers too hard, so keep it short (three sentences at most), with no letters-and-dots codes and nothing to hold in the head beyond three things. A child should be able to solve it by pointing or counting on fingers. Exactly one option is certainly right. `q`, exactly 4 `opts`, `a`, `hint`, `fb` |
 
-Games 1 to 13 have one `quick` check and no `sprint`. If the file you copy is one of them, add
-`sprint: { level: 1 },` on the line after `pw` and write three `quick` checks.
+Games 1 to 13 have one `quick` check. If the file you copy is one of them, write three `quick` checks.
+Games 14 to 19 have a line `sprint: { level: 1 },` after `pw`. It belonged to a timed times-table warm-up that
+players disliked and that was taken out. Delete that line in the new game; never add a warm-up or anything timed.
 
 Games 1 to 6 were built before extra time and have two toys and no `extra`, so the file you copy will not show
 them. Write `extra` inside `shots`, just before `golden`, like this:
@@ -248,8 +247,8 @@ Hints help without giving the answer. Feedback explains the answer in one or two
 
 The first twelve games turned out too easy, so nothing in the quiz is a free goal.
 
-- The players asked for more math, and reading must not grow to make room for it. So a game has the warm-up
-  sprint (five times-table facts), three `quick` checks, the `math` shot, the hard numbers and the Golden Goal.
+- The players asked for more math, and reading must not grow to make room for it. So a game has
+  three `quick` checks, the `math` shot, the hard numbers and the Golden Goal.
 - Every typed sum makes the child work: no round tens or hundreds, no doubles, and the `quick` checks, the `math`
   shot and the hard numbers each use a different kind of step.
 - Hints name the first step and never work a column out, except in the hard numbers.
@@ -348,5 +347,5 @@ yourself in a separate pass after rereading this file, and say so in your report
 Follow the reporting instructions in your run message (who to notify and what to include). They are kept out of
 this public repository on purpose. Include the daily passcode, this week's weekend passcode, the quiz answers (with the three quick checks),
 what was left out for children, the checker and reviewer results, and a "Player feedback" part: which results
-you found since the last game (player, game, stars and reason, and the sprint time when there is one), and what you changed because of the feedback,
+you found since the last game (player, game, stars and reason), and what you changed because of the feedback,
 or that you found none.
