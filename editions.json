@@ -247,12 +247,26 @@
       "riddle": "a secret",
       "golden": "3 x 7",
       "pw": "c2VsZGVlTiByZXZsaVMgeWthZW5TIHl0ZW5pTg=="
+    },
+    {
+      "n": 20,
+      "code": "LDK-020",
+      "date": "2026-12-14",
+      "week": "2026-W51",
+      "title": "The Song You Play With Your Feet",
+      "path": "e/020/",
+      "theme": "Music",
+      "topic": "How Queen made the stomp, stomp, clap beat of \"We Will Rock You\" (1977) with no drums: a loud crowd gave Brian May the idea of a song the audience can play, the band stomped on old boards, piled up many recordings and added late copies (delays), because sound from far away reaches the ear a little late",
+      "riddle": "an echo",
+      "golden": "4 x 9",
+      "pw": "dG9wYWVUIHBhbEMgcG1vdFMgcG1vdFM="
     }
   ],
   "weeks": {
     "2026-W47": "ZWRhcmFQIGVsa2NpUCB5bGJib1c=",
     "2026-W48": "ZW5vYm1vclQgZWxkb29OIGduaXplZW5T",
     "2026-W49": "b296YUsgZWxmZmFXIGduaWxnZ3VK",
-    "2026-W50": "YWJ1VCBsZXp0ZXJQIGduaWxibXVU"
+    "2026-W50": "YWJ1VCBsZXp0ZXJQIGduaWxibXVU",
+    "2026-W51": "b2dub0IgbGVnYUIgZ25pbGdnaVc="
   }
 }

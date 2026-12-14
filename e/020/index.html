@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #20 · The Song You Play With Your Feet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 20: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 20, code: 'LDK-020', date: '2026-12-14', week: '2026-W51',
+  title: 'The Song You Play With Your Feet',
+  theme: 'Music',
+  pw: 'dG9wYWVUIHBhbEMgcG1vdFMgcG1vdFM=',
+  lede: 'In 1977, a rock band called Queen had a funny problem. Their fans were SO loud that the band could hardly hear itself play!',
+  guess: { q: 'A famous rock song starts with a giant BOOM, BOOM, CLAP. How many drums did the band use to make that beat?', answer: 0, close: 1 },
+  pages: [
+    { scene: 'loud',   text: 'Queen had four players. One night in England, a huge crowd sang along with every song. After the show, the fans did not just clap. They sang a song for the band!' },
+    { scene: 'idea',   text: 'That night the guitar player, Brian May, fell asleep with a question. What can a whole crowd DO at a show? They are squeezed in tight. But they can stomp and clap!' },
+    { toy: 'beat',     text: 'He woke up with a beat in his head. Stomp, stomp, clap! A song the {audience|The people who come to watch and listen to a show.} could play. Your turn: count the sounds by 3s.' },
+    { scene: 'studio', text: 'In the {studio|A room built for recording music.}, the band found some old boards. The 4 players stomped on them and clapped. Their helpers joined in. Even the tea lady! But Brian wanted the sound of a GIANT crowd. From just a few feet? Hmm.',
+      quick: { q: 'Each of the 4 players stomps 7 times. How many stomps is that?', expr: '4 × 7 =', answer: 28,
+               hint: 'Count by 4s, seven times.', fb: '[[4 × 7 = 28]] stomps on the old boards.' } },
+    { toy: 'layers',   text: 'Trick one: record the stomps again and again. Then play all the {recordings|Sounds that were saved, so you can play them again.} at once. Your turn: pile them up! Count by 10s.' },
+    { scene: 'far',    text: 'One more thing was missing. Brian had studied {physics|The science of how things move, and of sound and light.}. He knew that sound takes time to travel. In a real crowd, a stomp from far away reaches your ear a tiny bit late.' },
+    { toy: 'delay',    text: 'Trick two: play copies of each stomp a tiny bit late, as if they came from far away. A late copy is called a {delay|A copy of a sound that plays a little bit later.}. Your turn: try it!' },
+    { scene: 'zero',   text: 'It worked! A few people now sounded like a giant crowd. And how many drums are in that famous beat? **0**! A guitar joins in only for the last 30 seconds.', guessBack: true,
+      quick: { q: 'The guitar plays for 30 seconds. After 12 seconds, how many seconds are left?', expr: '30 − 12 =', answer: 18,
+               hint: 'Start with the ones. You cannot take 2 from 0, so trade one ten for ten ones first.', fb: '[[30 − 12 = 18]] seconds of guitar to go.' } },
+    { scene: 'stadium', text: 'The song is "We Will Rock You." It is only 122 seconds long and 49 years old. Fans still stomp and clap it at ball games everywhere. The crowd IS the drum!',
+      quick: { q: 'The song is 49 years old. How old will it be in 25 more years?', expr: '49 + 25 =', answer: 74,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[49 + 25 = 74]] years old. Fans will still be stomping!' } },
+    { scene: 'home',   text: '**Try it at home!** Stomp, stomp, clap all alone. Then do it with your whole family. Hear how much bigger it sounds? Listen for it at a ball game in New York!',
+      bonus: 'Bonus fact: Brian built his guitar with his dad. Part of it is wood from an old fireplace!' }
+  ],
+  riddle: { q: 'You shout "hello" at a mountain. I shout "hello" right back, a moment late. But I have no mouth. What am I?', accept: ['echo', 'ecko', 'ekko', 'ecco', 'eko', 'eco', 'ecoh'], answer: 'an echo',
+            hint: 'Think about what sound does when it hits a big wall of rock.', explain: 'An echo! Your shout travels to the mountain and bounces back. Sound takes time to travel, so it comes back a moment late.' },
+  shots: {
+    1: { q: 'Why did Brian add late copies of the stomps?',
+         opts: ['Because the stompers kept missing the beat', 'Because in a real crowd, stomps from far away reach your ear a bit late', 'Because the tea was late', 'Because late copies made the song longer'], a: 1,
+         hint: 'Think about what Brian knew about sound from his physics.', fb: 'Sound takes time to travel. In a real crowd, far-away stomps arrive a tiny bit late, so late copies sound like a crowd.' },
+    2: { q: 'How did a few people get to sound like a giant crowd?',
+         opts: ['They asked a thousand fans to come and stomp in the studio', 'They hit big drums at the same time as the stomps', 'They recorded the stomps many times, played them together, and added late copies', 'They all stomped in giant clown shoes'], a: 2,
+         hint: 'There were two tricks. Think of trick one and trick two.', fb: 'Trick one: many recordings played at the same time. Trick two: late copies, called delays.' },
+    order: { q: 'How was the song made? Tap the cards in order, from first to last.',
+             cards: ['A huge crowd sings so loudly that the band is amazed.', 'Brian wakes up with a beat: stomp, stomp, clap.', 'The band and its helpers stomp on old boards.', 'They pile up recordings and add late copies.', 'Fans stomp and clap the song at ball games.'],
+             hint: 'The idea came after the loud show. The tricks came after the stomping on the boards.', fb: 'A loud crowd, an idea, stomps on old boards, two tricks, and then stadiums full of stomping fans.' },
+    math: { q: 'The song is 122 seconds long. A TV show plays only the first 15 seconds of it. How many seconds of the song are left out?',
+            stack: ['122', '− 15'], answer: 107,
+            hint: 'Start with the ones. You cannot take 5 from 2, so trade one ten for ten ones.',
+            fb: '[[122 − 15 = 107]] seconds are left out.' },
+    coach: { q: 'You are the coach! Tell your team: How did a few people in a studio sound like a giant crowd, and why did the late copies help?', starter: 'They sounded like a crowd because...',
+             ideas: ['they recorded the stomps and claps many times and played all the recordings at the same time', 'they added late copies (delays), because in a real crowd the sound from far away reaches your ear a little late'],
+             rubric: ['I said they recorded the stomps many times and played them together.', 'I said they added late copies of the stomps.', 'I said why: sound from far away gets to your ear a bit late.'],
+             model: 'They recorded the stomps and claps again and again and played them all at once. Then they added late copies. In a real crowd, sound from far away gets to your ear a bit late, so it sounded like a giant crowd.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! The song is 122 seconds long. The fans love it so much that they keep stomping for 89 more seconds. How many seconds do they stomp in all?', stack: ['122', '+ 89'], answer: 211,
+        hint: 'Start with the ones: [[2 + 9 = 11]]. Write the 1 and carry 1 ten.', fb: '[[122 + 89 = 211]] seconds of stomping. Tired feet!' },
+      { kind: 'tap', q: 'Brain teaser! The beat goes: stomp, stomp, clap, stomp, stomp, clap, stomp... What comes next?', opts: ['Clap', 'A drum', 'A guitar', 'Stomp'], a: 3,
+        hint: 'Say the beat out loud and tap it on your knees.', fb: 'Stomp! The beat always goes stomp, stomp, clap. After one stomp comes one more stomp.' }
+    ],
+    golden: { q: 'The beat goes stomp, stomp, clap, rest. That is 4 counts. How many counts are in 9 rounds of the beat?', expr: '4 × 9 =', answer: 36,
+              hint: 'Start from [[4 × 5]]. Then add four more 4s.', fb: '[[4 × 9 = 36]] counts. GOAL!' }
+  },
+  lesson: 'Today\'s story, "The Song You Play With Your Feet": In 1977, the rock band Queen played a show in England where the crowd sang along with every song and then sang a song for the band. The guitar player, Brian May, fell asleep asking what a crowd can do at a show, and woke up with a beat: stomp, stomp, clap. In the studio, the four players, their helpers and the tea lady stomped on old boards and clapped. Brian wanted the sound of a giant crowd from just a few people. Trick one: they recorded the stomps many times and played all the recordings at the same time. Trick two: Brian had studied physics and knew that sound takes time to travel, so in a real crowd a stomp from far away reaches your ear a little late. They added late copies of the stomps, called delays. Now a few people sounded like a giant crowd. The beat has no drums at all. A guitar plays only in the last 30 seconds. The song is "We Will Rock You." It is 122 seconds long, and fans stomp and clap it at ball games around the world.',
+  chips: ['Why are there no drums?', 'What is a delay?', 'Why does a crowd sound so big?', 'Who is Brian May?', 'How fast is sound?'],
+  helperQA: [
+    { q: 'Why are there no drums?', a: 'Brian wanted a beat that a whole crowd could play with feet and hands. So the band stomped and clapped it too.' },
+    { q: 'What is a delay?', a: 'A delay is a copy of a sound that plays a little bit later. It can make a few stomps sound like a crowd.' }
+  ],
+  dinner: [
+    'The famous stomp, stomp, clap beat of the Queen song "We Will Rock You" has no drums in it: the band stomped on old boards and clapped their hands.',
+    'To make a few people sound like a giant crowd, the band recorded the stomps many times and added late copies, because in a real crowd the sound from far away reaches your ear a little late.',
+    'The guitar player, Brian May, built his guitar with his dad as a teenager, and in 2007 he also became a doctor of astrophysics, the science of space.'
+  ],
+  notes: [
+    'As the sources give it: Queen (Freddie Mercury, Brian May, Roger Taylor, John Deacon) played Bingley Hall in Stafford, England, on May 29, 1977 (Radio X). The crowd sang along with every song and then sang "You\'ll Never Walk Alone" to the band; in May\'s own words (documentary "Queen: Days of Our Lives", quoted on brianmay.com and Songfacts) he went to sleep asking what an audience can do, squeezed in as they are, and woke up with the song in his head. The stomps and claps were recorded at Wessex Sound Studios in London by the four band members with roadies, an assistant engineer and the studio\'s tea lady (brianmay.com, Songfacts; the album credits name the four members and two more people). The recordings were overdubbed many times with delays; May has said he asked himself, "being a physicist", what 1,000 people stomping would sound like, and used single repeats at different distances so that it feels like standing in a large crowd (NPR interview quoted by Songfacts; Wikipedia). The song has no drums and no bass; a guitar solo fills the last 30 seconds; the album track runs 2:02, which is 122 seconds (Wikipedia). It came out on a single with "We Are the Champions" on October 7, 1977, so it is 49 years old on this game\'s day. It is one of the most-played songs at sports events.',
+    'The opening line rests on May\'s own words in a 2011 radio interview, quoted by Loudwire: the audience sang everything "quite deafeningly" and "you could hardly hear yourself play". The story tells the two studio tricks one after the other, as steps; the sources do not say the band first tried and found the sound too small. May has said he planned from the start to make a few people sound like a thousand. Where sources differ: (1) What they stomped on. May has said he found "some old boards" in the studio; brianmay.com and Wikipedia mention the studio\'s drum riser. The game says "old boards". (2) Whether the crowd sang after an encore or at the very end of the show; the game says "when the show was over". (3) How many times the stomps were recorded: no source gives a number ("several", "many", "multiple takes"). The game gives none either.',
+    'Simplified or left out: the song that the fans sang and the name of the hall are left out. The words of "We Will Rock You" are not quoted. May\'s delays were spaced by prime numbers so that no two repeats lined up; the game says only "a tiny bit late". The "pile them up" toy imagines 10 stompers recorded 6 times to make counting by 10s; the real numbers are not known. The "late copies" toy draws stomps as bars on a time line and is a sketch of the idea, not a real sound picture. The speed of sound (about 1,130 feet a second in room air, so "a tiny bit late" really is tiny) is not in the story; the helper may mention it. Bonus fact: Brian May and his father Harold built the "Red Special" guitar in 1963 and 1964; its neck is mahogany from an old fireplace mantel, and he still plays it. He handed in his astrophysics thesis at Imperial College London in 2007, more than 30 years after starting it.',
+    'Made-up situations for the math: each player stomping 7 times, 12 seconds of guitar, the song 25 years from now, the TV show that plays 15 seconds, the fans who stomp for 89 more seconds, and 9 rounds of the beat. The pictures use plain stand-in people and are not a likeness of anyone.'
+  ],
+  sources: [
+    { t: 'Brian May (official site): "We Will Rock You", the story behind the song', u: 'https://brianmay.com/queen-news/2026/07/we-will-rock-you-the-story-behind-queens-unbeatable-anthem-remastered-video/' },
+    { t: 'Songfacts: We Will Rock You by Queen (with Brian May interview quotes)', u: 'https://www.songfacts.com/facts/Queen/We-will-rock-you' },
+    { t: 'Wikipedia: We Will Rock You', u: 'https://en.wikipedia.org/wiki/We_Will_Rock_You' },
+    { t: 'Radio X: How an amazing gig gave Queen the idea for We Will Rock You', u: 'https://radiox.co.uk/artists/queen/why-did-queen-write-we-will-rock-you' },
+    { t: 'Imperial College London: Dr Brian May and his 2007 astrophysics thesis', u: 'https://www.imperial.ac.uk/news/21834/zodiacal-dust-stuff-the-annual-alumni/' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', TAN = '#D9B98A', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#A9AEC2', PURPLE = '#7B2CBF', FLOOR = '#8D93A8', DARK = '#3A3F63', SKIN = '#F1C9A5', GRASS = '#4FB07A';
+  const COLORS = [BLUE, GREEN, RED, PURPLE, GOLD, DARK];
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function kid(x, y, color, up, k, q){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up, q)+'</g>'; }
+  function floor(y, color){ return '<rect y="'+y+'" width="640" height="'+(300-y)+'" fill="'+(color||FLOOR)+'"/>'; }
+  /* a shoe seen from the side, about 36 wide and 26 tall at k = 1; (x, y) is its top left corner */
+  function shoe(x, y, k, color){
+    return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><path d="M2 0h13v12h12q9 0 9 9v5H2z" fill="'+(color||BLUE)+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 21h34" stroke="'+INK+'" stroke-width="2.5"/></g>';
+  }
+  /* an open hand, about 26 wide and 30 tall at k = 1 */
+  function hand(x, y, k, color){
+    let s = '<g transform="translate('+x+' '+y+') scale('+(k||1)+')">';
+    for(let i = 0; i < 4; i++) s += '<rect x="'+(5 + i*5.2)+'" y="0" width="4.6" height="16" rx="2.3" fill="'+(color||SKIN)+'" stroke="'+INK+'" stroke-width="1.6"/>';
+    s += '<rect x="0" y="13" width="6" height="12" rx="3" fill="'+(color||SKIN)+'" stroke="'+INK+'" stroke-width="1.6" transform="rotate(-25 3 19)"/>';
+    return s + '<rect x="4" y="11" width="22" height="19" rx="6" fill="'+(color||SKIN)+'" stroke="'+INK+'" stroke-width="2"/></g>';
+  }
+  /* one round of the beat: shoe, shoe, hand (about 118 wide) */
+  function round(x, y, faded){
+    return '<g'+(faded ? ' opacity=".22"' : '')+'>'+shoe(x, y + 4, 1, BLUE)+shoe(x + 40, y + 4, 1, BLUE)+hand(x + 86, y, 1)+'</g>';
+  }
+  /* a music note */
+  function note(x, y, color){ return '<ellipse cx="'+x+'" cy="'+y+'" rx="7" ry="5.5" fill="'+(color||INK)+'"/><path d="M'+(x+6)+' '+y+'v-22l10 4" fill="none" stroke="'+(color||INK)+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  /* sound rings going out from a point toward the left */
+  function rings(x, y, n, color){ let s = ''; for(let i = 1; i <= n; i++){ const r = 10 + i*9; s += '<path d="M'+(x - r*0.5)+' '+(y - r*0.86)+'A'+r+' '+r+' 0 0 0 '+(x - r*0.5)+' '+(y + r*0.86)+'" fill="none" stroke="'+(color||RED)+'" stroke-width="3" stroke-linecap="round"/>'; } return s; }
+  function crowdRow(x0, x1, y, step, k, up, shift){ let s = '', i = shift||0; for(let x = x0; x <= x1; x += step){ s += kid(x, y, COLORS[i % COLORS.length], up, k); i++; } return s; }
+  function guitar(x, y, k){
+    return '<g transform="translate('+x+' '+y+') scale('+(k||1)+') rotate(-35)"><rect x="-5" y="-96" width="10" height="70" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="-8" y="-112" width="16" height="18" rx="3" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="26" ry="32" fill="'+RED+'" stroke="'+INK+'" stroke-width="3"/><rect x="-10" y="-8" width="20" height="7" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/><rect x="-10" y="8" width="20" height="7" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/></g>';
+  }
+  function drum(x, y){
+    return '<rect x="'+(x-55)+'" y="'+y+'" width="110" height="70" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/><ellipse cx="'+x+'" cy="'+(y+70)+'" rx="55" ry="14" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/><ellipse cx="'+x+'" cy="'+y+'" rx="55" ry="14" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>'
+      + line(x-45, y+12, x-25, y+72, 2.5, INK) + line(x-5, y+14, x-5, y+82, 2.5, INK) + line(x+35, y+12, x+25, y+80, 2.5, INK);
+  }
+  function boards(x, y, w){ let s = ''; for(let i = 0; i < 3; i++) s += '<rect x="'+(x + i*w/3)+'" y="'+y+'" width="'+(w/3)+'" height="14" fill="'+TAN+'" stroke="'+INK+'" stroke-width="2.5"/>'; return s; }
+
+  /* toy 1 picture: c rounds of the beat played (0 to 8) */
+  function beatPic(c){
+    let s = '';
+    for(let i = 0; i < 8; i++) s += round(34 + (i % 4)*150, 30 + Math.floor(i/4)*80, i >= c);
+    s += A.text(320, 250, 44, String(c*3), c === 8 ? GREEN : INK) + A.text(320, 280, 18, 'sounds', INK);
+    return s;
+  }
+  /* toy 2 picture: c layers of 10 stompers (0 to 6) */
+  function layersPic(c){
+    let s = '<rect x="20" y="30" width="400" height="252" rx="12" fill="'+WHITE+'" opacity=".55"/>';
+    for(let r = 0; r < c; r++){
+      s += '<g'+(r ? ' opacity=".6"' : '')+'>';
+      for(let i = 0; i < 10; i++) s += kid(48 + i*38, 70 + r*42, r ? DARK : COLORS[i % 4], false, 0.9);
+      s += '</g>';
+    }
+    if(c === 0) s += A.text(220, 160, 18, 'Nobody is recorded yet.', INK);
+    s += A.text(530, 150, 52, String(c*10), c === 6 ? GREEN : INK) + A.text(530, 180, 18, 'stompers', INK) + A.text(530, 202, 18, 'you can hear', INK);
+    s += A.tag(440, 30, 180, c < 2 ? 'recorded: ' + c + ' time' + (c === 1 ? '' : 's') : 'recorded: ' + c + ' times');
+    return s;
+  }
+  /* toy 3 picture: m = 0 not tried, 1 no late copy, 2 one late copy, 3 many late copies */
+  function delayPic(m){
+    const base = 150, bars = [[], [[110, 90, 1]], [[110, 90, 1], [170, 76, 0.55]], [[110, 90, 1], [146, 80, 0.8], [176, 72, 0.65], [222, 62, 0.5], [278, 52, 0.4], [350, 42, 0.3]]][m];
+    let s = '<rect x="30" y="44" width="400" height="126" rx="12" fill="'+WHITE+'" opacity=".6"/>' + line(50, base, 410, base, 3, INK) + A.text(386, base + 16, 15, 'time', INK);
+    bars.forEach(b => { s += '<rect x="'+(b[0]-9)+'" y="'+(base - b[1])+'" width="18" height="'+b[1]+'" rx="4" fill="'+RED+'" opacity="'+b[2]+'" stroke="'+INK+'" stroke-width="2"/>'; });
+    if(m === 0) s += A.text(230, 110, 18, 'One stomp is recorded. Play it!', INK);
+    if(m >= 1) s += A.text(110, base + 17, 15, 'stomp', INK);
+    if(m === 2) s += A.text(178, base + 17, 15, 'late copy', INK, 'start');
+    if(m === 3) s += A.text(250, base + 17, 15, 'late copies', INK);
+    s += A.tag(446, 50, 180, ['How does it sound?', 'BOOM.', 'Boom-BOOM.', 'B-b-b-BOOOM!'][m]);
+    s += A.text(536, 110, 17, ['', 'Sounds like:', 'Sounds like:', 'Sounds like:'][m], INK) + A.text(536, 134, 19, ['', 'a few people', 'a bigger group', 'a giant crowd!'][m], m === 3 ? GREEN : INK);
+    if(m === 1) s += crowdRow(280, 360, 280, 40, 1.5, false);
+    if(m === 2) s += crowdRow(180, 460, 280, 40, 1.5, false);
+    if(m === 3) s += crowdRow(50, 590, 250, 30, 1.1, true, 2) + crowdRow(35, 605, 290, 30, 1.3, true);
+    return s;
+  }
+
+  window.SCENES = {
+    loud(){
+      let s = floor(250, DARK);
+      /* the stage and four players */
+      s += '<rect x="20" y="210" width="240" height="60" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/>';
+      s += kid(60, 210, GOLD, false, 1.7) + kid(115, 210, RED, false, 1.7) + kid(170, 210, WHITE, false, 1.7) + kid(225, 210, GREEN, false, 1.7);
+      /* the crowd, singing */
+      s += crowdRow(330, 610, 250, 40, 1.4, true) + crowdRow(310, 590, 292, 40, 1.6, true, 3);
+      s += note(330, 150, RED) + note(400, 120, WHITE) + note(470, 150, RED) + note(540, 118, WHITE) + note(596, 156, RED);
+      s += A.tag(340, 50, 250, 'The fans sing SO loud!') + A.tag(40, 80, 190, 'Queen: four players');
+      return A.frame(s, true);
+    },
+    idea(){
+      let s = A.nightSky() + floor(260, DARK);
+      /* a bed with a sleeper */
+      s += '<rect x="60" y="212" width="280" height="40" rx="8" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/><rect x="60" y="172" width="18" height="90" rx="5" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/><rect x="322" y="200" width="18" height="62" rx="5" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/>';
+      s += '<rect x="84" y="192" width="64" height="24" rx="10" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="118" cy="186" r="17" fill="'+SKIN+'" stroke="'+INK+'" stroke-width="2.5"/>';
+      s += '<path d="M140 212q0-26 30-26h130q22 0 22 26z" fill="'+BLUE+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      /* a thought bubble */
+      s += '<circle cx="160" cy="150" r="7" fill="'+WHITE+'"/><circle cx="188" cy="128" r="10" fill="'+WHITE+'"/><ellipse cx="330" cy="88" rx="130" ry="56" fill="'+WHITE+'"/>';
+      s += shoe(232, 62, 1.4, BLUE) + shoe(296, 62, 1.4, BLUE) + hand(372, 56, 1.5) + A.text(330, 128, 17, 'stomp, stomp, clap?', INK);
+      s += A.tag(400, 180, 220, 'What can a crowd DO?');
+      return A.frame(s, true);
+    },
+    studio(){
+      let s = floor(262, FLOOR) + '<rect x="0" y="0" width="640" height="262" fill="'+TAN+'" opacity=".35"/>';
+      s += boards(150, 248, 330);
+      s += kid(190, 248, GOLD, true, 1.8) + kid(255, 248, RED, true, 1.8) + kid(320, 248, WHITE, true, 1.8) + kid(385, 248, GREEN, true, 1.8) + kid(445, 248, PURPLE, true, 1.8);
+      /* a microphone on a stand */
+      s += line(560, 262, 560, 150, 4, INK) + line(540, 262, 580, 262, 5, INK) + '<rect x="550" y="124" width="20" height="34" rx="10" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/>';
+      s += A.tag(160, 270, 130, 'old boards');
+      s += A.tag(30, 150, 110, 'stomp!') + A.tag(30, 184, 110, 'clap!');
+      s += A.tag(350, 40, 270, 'How can a few feet sound BIG?') + A.tag(30, 40, 150, 'in the studio');
+      return A.frame(s);
+    },
+    far(){
+      let s = floor(270, GRASS);
+      /* the listener */
+      s += kid(60, 270, GREEN, false, 2.6) + A.tag(14, 130, 92, 'your ear');
+      /* a near stomper and a far stomper */
+      s += kid(250, 270, BLUE, true, 1.6) + rings(230, 240, 2, BLUE) + line(206, 240, 104, 240, 4, BLUE) + '<path d="M104 240l12 -7v14z" fill="'+BLUE+'"/>';
+      s += A.tag(290, 226, 170, 'gets there FIRST');
+      s += kid(580, 270, RED, true, 1.6) + rings(560, 200, 2, RED) + line(536, 200, 104, 200, 4, RED, '10 9') + '<path d="M100 200l12 -7v14z" fill="'+RED+'"/>';
+      s += A.tag(470, 110, 150, 'a tiny bit LATE');
+      s += A.tag(170, 20, 300, 'Sound takes time to travel');
+      return A.frame(s);
+    },
+    zero(){
+      let s = floor(262, DARK);
+      s += drum(150, 150) + '<circle cx="150" cy="184" r="84" fill="none" stroke="'+RED+'" stroke-width="10"/>' + line(92, 244, 208, 124, 10, RED);
+      s += A.text(150, 70, 44, '0 drums', RED);
+      s += shoe(290, 196, 1.5, BLUE) + shoe(352, 196, 1.5, BLUE) + hand(424, 186, 1.6);
+      s += A.tag(290, 120, 190, 'only feet and hands');
+      s += guitar(560, 220, 1) + A.tag(480, 40, 146, 'last 30 seconds');
+      return A.frame(s, true);
+    },
+    stadium(){
+      let s = A.sun(585, 44) + '<rect y="232" width="640" height="68" fill="'+GRASS+'"/>';
+      s += '<path d="M0 232V110l640 -40v162z" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/>';
+      s += crowdRow(40, 600, 148, 40, 1.0, true, 1) + crowdRow(20, 620, 190, 40, 1.15, true, 4) + crowdRow(40, 600, 232, 40, 1.3, true);
+      s += A.tag(190, 248, 260, 'STOMP, STOMP, CLAP!');
+      s += A.tag(30, 20, 230, 'The crowd IS the drum');
+      return A.frame(s);
+    },
+    home(){
+      let s = floor(250, BROWN) + '<rect x="0" y="0" width="640" height="250" fill="'+GOLD+'" opacity=".18"/>';
+      /* a window */
+      s += '<rect x="470" y="50" width="120" height="100" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="4"/>' + line(530, 50, 530, 150, 3, INK) + line(470, 100, 590, 100, 3, INK);
+      s += kid(120, 262, BLUE, true, 2.6) + kid(220, 262, RED, true, 2.0) + kid(310, 262, GREEN, true, 2.8) + kid(400, 262, PURPLE, true, 1.6);
+      s += A.text(120, 286, 17, 'stomp', WHITE) + A.text(220, 286, 17, 'stomp', WHITE) + A.text(310, 286, 17, 'clap!', WHITE);
+      s += A.tag(60, 30, 300, 'One family, one big sound');
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    beat: {
+      title: 'Your turn: play the beat', cap: 'Each tap is one stomp, stomp, clap: 3 sounds. Say the numbers out loud!', hint: 'Keep tapping until you have played the beat 8 times.',
+      init: counter(8, beatPic, c => c < 8 ? 'Stomp, stomp, clap!' : 'Done!', c => [
+        'Two shoes and a hand. Tap to play the beat!', '3 sounds.', '6 sounds.', '9 sounds.', '12 sounds.', '15 sounds.', '18 sounds.', '21 sounds.',
+        '24 sounds! Everybody can play this.'][c])
+    },
+    layers: {
+      title: 'Your turn: pile up the recordings', cap: 'Say 10 people stomp. Each tap records them one more time and plays it all together.', hint: 'Keep tapping until you hear 60 stompers.',
+      init: counter(6, layersPic, c => c === 0 ? 'Record 10 stompers' : (c < 6 ? 'Record them again' : 'Done!'), c => [
+        'The studio is quiet. Record the stompers!',
+        '10 stompers. That is not many yet.',
+        '20! The first recording plays while they stomp again.',
+        '30. The same people, three times over.',
+        '40. It is getting bigger.',
+        '50. Almost there!',
+        '60 stompers from only 10 people! Now for trick two.'][c])
+    },
+    delay: {
+      title: 'Your turn: add late copies', cap: 'Play one recorded stomp in three ways. Try all three!', hint: 'Try all three buttons first.',
+      init: three(['No late copy', 'One late copy', 'Many late copies'], delayPic, [
+        'A red bar is one stomp. Bars to the right play later. Pick a button!',
+        'One stomp, all at once: BOOM. It sounds like a few people close to you.',
+        'The copy plays a tiny bit later, like a stomp from farther away. It sounds like a bigger group.',
+        'Many copies, each a bit later and softer, like stomps from near and far. It sounds like a giant crowd!'])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
