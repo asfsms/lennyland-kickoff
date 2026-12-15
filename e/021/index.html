@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #21 · The Boy Who Caught Snowflakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 21: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 21, code: 'LDK-021', date: '2026-12-15', week: '2026-W51',
+  title: 'The Boy Who Caught Snowflakes',
+  theme: 'Earth and space',
+  pw: 'c3JlaHRhZUYgZWthbGZ3b25TIGhzaWxrY2lUIHhpUw==',
+  lede: 'Willie Bentley was a farm boy in snowy {Vermont|A state north of New York City with long, snowy winters.}. He had a BIG problem. He loved snowflakes, and they kept melting on him!',
+  guess: { q: 'Willie looked at thousands of snow stars under his microscope. How many arms does a snow star grow?', answer: 6, close: 1 },
+  pages: [
+    { scene: 'farm',   text: 'When Willie turned 15, his mom gave him an old {microscope|A tool that makes tiny things look big.}. He put a snowflake under it. WOW! A tiny star of ice!' },
+    { scene: 'draw',   text: 'Try one: draw it! But a snowflake is fancy, and it melts fast. Willie made hundreds of drawings. Each flake was gone before he could get it all down.' },
+    { toy: 'melt',     text: 'Why so fast? A snowflake is very thin ice. A warm hand or one warm puff of air turns it into a drop. Your turn: find a place where a flake can stay!' },
+    { scene: 'camera', text: 'Try two: at 17, Willie got a camera and joined it to the microscope. One photo could take 90 seconds, so the flake had to stay frozen. For two winters, no picture came out clear.' },
+    { scene: 'first',  text: 'So he worked in the cold. He caught flakes on a black board and moved them with a feather. On January 15, 1885, it worked: his first clear photo of a {single|Just one.} snowflake! Willie was 19.',
+      quick: { q: 'That was day 15 of the year. Willie\'s birthday came 25 days later. Which day of the year was his birthday?', expr: '15 + 25 =', answer: 40,
+               hint: 'Add the ones first. If they make ten, one ten moves over.', fb: '[[15 + 25 = 40]]. Day 40 of the year is February 9, his birthday.' } },
+    { toy: 'count',    text: 'Willie did not stop. He took snowflake photos for more than 45 winters! Your turn: count his photos by 1,000s.' },
+    { scene: 'six',    text: 'No two flakes looked the same. But one thing never changed. A snow star grows **6** arms! Why? Water is made of tiny bits called {molecules|The tiniest bits of water. They are far too small to see.}. In ice, they lock into a six-sided pattern.', guessBack: true,
+      quick: { q: 'Willie has 3 snow stars on his board. Each star has 6 arms. How many arms is that?', expr: '3 × 6 =', answer: 18,
+               hint: 'Count by 3s, six times.', fb: '[[3 × 6 = 18]] arms of ice.' } },
+    { toy: 'grow',     text: 'A baby {crystal|A solid with a neat pattern inside, like ice or salt.} is a tiny plate with six corners. The corners stick out, so they catch the most water from the air. An arm grows from each one. Your turn!' },
+    { scene: 'storm',  text: 'All six arms ride through the same bit of cloud, so they grow almost alike. But each flake takes its own path, so flakes differ. In one storm, Willie could take 75 photos!',
+      quick: { q: 'Willie wants 75 photos in this storm. He has 48 so far. How many more does he need?', expr: '75 − 48 =', answer: 27,
+               hint: 'Start with the ones. You cannot take 8 from 5, so trade one ten for ten ones.', fb: '[[75 − 48 = 27]] more photos. Keep catching, Willie!' } },
+    { scene: 'home',   text: '**Try it at home!** Next time it snows in New York, take dark paper outside. Let it get cold. Catch a flake and look fast. Can you count the arms? Do not breathe on it!',
+      bonus: 'Bonus fact: People called him Snowflake Bentley. A museum keeps 500 of his photos.' }
+  ],
+  riddle: { q: 'In summer you cannot see me. In winter I make a little cloud in front of your face. I am warm enough to melt a snowflake. What am I?', accept: ['breath', 'breth', 'breat', 'braeth', 'bref', 'exhal'], answer: 'your breath',
+            hint: 'It comes out of your mouth all day long, and it is warm.', explain: 'Your breath! It is warm and wet. In cold air it turns into a little cloud you can see, and it can melt a snowflake.' },
+  shots: {
+    1: { q: 'Why do the arms of one snow star look almost alike?',
+         opts: ['Because Willie kept only the neat photos', 'Because the wind folds each flake in half', 'Because all the arms ride through the same bit of cloud together', 'Because snow clouds use a cookie cutter'], a: 2,
+         hint: 'Think about the trip a flake takes on its way down.', fb: 'All the arms of one flake go through the same cold and wet air at the same time, so they grow almost the same way.' },
+    2: { q: 'How does a snow star get its arms?',
+         opts: ['Tiny flakes crash and stick together in a star shape', 'An arm grows out from each corner of a tiny six-sided plate', 'The wind carves them out of a ball of ice', 'Raindrops freeze into points as they fall'], a: 1,
+         hint: 'Think about the baby crystal and the parts of it that stick out.', fb: 'A baby crystal is a tiny plate with six corners. The corners catch the most water from the air, so an arm grows from each one.' },
+    order: { q: 'How did Willie do it? Tap the cards in order, from first to last.',
+             cards: ['Willie\'s mom gives him an old microscope.', 'He tries to draw snowflakes, but they melt.', 'He joins a camera to the microscope.', 'After two winters of tries, a photo comes out clear.', 'He takes more than 5,000 snowflake photos.'],
+             hint: 'Drawing was try one. The camera was try two.', fb: 'A microscope, melting drawings, a camera, two winters of tries, and then thousands of photos.' },
+    math: { q: 'Willie\'s first snowflake photo is 141 years old. How old will it be in 85 more years?',
+            stack: ['141', '+ 85'], answer: 226,
+            hint: 'Start with the ones. Then the tens: if they make ten or more, one hundred moves over.',
+            fb: '[[141 + 85 = 226]] years old. People will still be looking at it!' },
+    coach: { q: 'You are the coach! Tell your team: Why does a snow star have six arms, and why do the arms of one star look almost alike?', starter: 'A snow star has six arms because...',
+             ideas: ['in ice the water molecules lock into a six-sided pattern, so a baby crystal is a plate with six corners and an arm grows from each corner', 'all the arms of one flake ride through the same bit of cloud at the same time, so they grow almost the same way'],
+             rubric: ['I said ice has a six-sided pattern, so a baby crystal has six corners.', 'I said an arm grows from each corner.', 'I said the arms match because they ride through the same bit of cloud together.'],
+             model: 'In ice, the tiny bits of water lock into a six-sided pattern. So a baby crystal has six corners, and an arm grows from each corner. All the arms ride through the same bit of cloud together, so they grow almost alike.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! Say Willie takes 75 photos in one big storm and 147 in the other storms of that winter. How many photos is that in all?', stack: ['147', '+ 75'], answer: 222,
+        hint: 'Start with the ones: [[7 + 5 = 12]]. Write the 2 and carry 1 ten.', fb: '[[147 + 75 = 222]] photos in one winter.' },
+      { kind: 'tap', q: 'Brain teaser! Three flakes land on Willie\'s board. The star lands before the plate. The needle lands after the plate. Which one lands last?', opts: ['The star', 'The plate', 'The needle', 'They all land together'], a: 2,
+        hint: 'Put three fingers in a row: first, middle, last. The plate is in the middle.', fb: 'The needle! The star lands first, then the plate, then the needle.' }
+    ],
+    golden: { q: 'A snow star has 6 arms. Willie catches 4 snow stars on his black board. How many arms are on the board?', expr: '6 × 4 =', answer: 24,
+              hint: 'Start from [[5 × 4]]. Then add one more 4.', fb: '[[6 × 4 = 24]] arms of ice. GOAL!' }
+  },
+  lesson: 'Today\'s story, "The Boy Who Caught Snowflakes": Wilson Bentley, called Willie, grew up on a farm in Jericho, Vermont. When he turned 15, his mother gave him an old microscope, and he saw that a snowflake is a tiny star of ice. He tried to draw snowflakes and made hundreds of drawings, but each flake melted before he could finish. At 17 he got a camera and joined it to the microscope. One photo could take 90 seconds, and for two winters no picture came out clear. He worked in the cold, caught flakes on a black board and moved them with a feather. On January 15, 1885, at 19, he took his first clear photo of a single snowflake. He kept going for more than 45 winters and took more than 5,000 photos. He never found two alike. A snow star grows 6 arms, because in ice the water molecules lock into a six-sided pattern. A baby crystal is a tiny plate with six corners, and an arm grows from each corner. The arms of one flake ride through the same bit of cloud, so they grow almost alike. Every flake takes its own path, so flakes differ.',
+  chips: ['Why six arms?', 'Why do snowflakes melt so fast?', 'Are two snowflakes ever the same?', 'What is a molecule?', 'How did Willie catch a flake?'],
+  helperQA: [
+    { q: 'Why six arms?', a: 'In ice, the tiny bits of water lock into a six-sided pattern. So a baby crystal has six corners, and an arm grows from each one.' },
+    { q: 'Are two snowflakes ever the same?', a: 'Willie took more than 5,000 photos and never found two alike. Each flake takes its own path through the cloud.' }
+  ],
+  dinner: [
+    'A Vermont farm boy named Wilson Bentley took his first clear photo of a single snowflake on January 15, 1885, when he was 19, by joining a camera to a microscope.',
+    'A snow star grows six arms because the water molecules in ice lock into a six-sided pattern, and an arm grows from each of the six corners of a baby crystal.',
+    'Bentley took more than 5,000 snowflake photos over more than 45 winters and said he never found two that were alike.'
+  ],
+  notes: [
+    'As the sources give it: Wilson Alwyn Bentley was born on February 9, 1865, on a farm in Jericho, Vermont, and lived there all his life; he is widely known as "Snowflake" Bentley. The game calls him Willie, the name used for him in Vermont accounts of his life (for example the biography text hosted by the University of Vermont); the five sources listed below call him Wilson or Bentley. His mother gave him an old microscope for his 15th birthday (Smithsonian Institution Archives, Guinness World Records, Public Domain Review). He first tried to draw the crystals and had several hundred sketches by 17, but they were "too complex to record before they melted" (Wikipedia, Public Domain Review). His parents bought a bellows camera when he was 17; Guinness speaks of two years of trial and error, other accounts of "over a year" or of three years, and the game says "two winters". The first successful photomicrograph of a snow crystal is dated January 15, 1885, when he was 19 (Guinness, Wikipedia, Farmers\' Almanac; one essay says "at the age of twenty", which does not fit his birth date). The exposure could take a minute and a half (Smithsonian), which the game gives as 90 seconds. He made more than 5,000 photographs up to March 1931 and said that no design was ever repeated. The Public Domain Review gives 70 to 75 photographs per storm; the game says he "could take 75". The Smithsonian holds 500 of his photographs.',
+    'Who was first: Guinness World Records and the Smithsonian credit Bentley with the first photograph of a single snow crystal, but a University of Regensburg library exhibit reports that Johann Heinrich Fl\u00f6gel in Germany photographed snow crystals through a microscope in February 1879, six years earlier. So the game says "his first clear photo" and never "the first in the world". Where sources differ: what he caught the flakes on (a blackboard, black-painted wood or a velvet-covered tray; the game says "a black board"), what he moved them with (a feather, and also a thin wood splint), and whether he worked outdoors or in an unheated shed (the game says only "in the cold"). The year of the Smithsonian gift is given as 1903 or 1904; the game gives no year. "More than 45 winters" counts from the winter of 1884 to 1885 to the winter of 1930 to 1931. Day 40 of the year is February 9, his real birthday. "141 years old" counts from January 1885 to this game\'s day in December 2026.',
+    'The science, simplified: the six-fold shape comes from the hexagonal arrangement of water molecules in ice (NOAA, Caltech, Scientific American). A crystal starts on a speck such as dust, becomes a small six-sided prism, and arms sprout from the six corners, which stick out farther into the damp air (Scientific American; Kenneth Libbrecht, Caltech). The arms of one crystal grow alike because they see the same conditions at the same times, and crystals differ because each takes its own path through the clouds (Libbrecht). Left out: most snow crystals are not neat stars. Many are plain plates, columns or needles, or are lopsided, broken or stuck together in clumps, and near-perfect stars are not common. All single crystals still have the six-sided pattern; rare ones show three or twelve sides. So a child who catches a flake may not see six tidy arms. "No two alike" is Bentley\'s own finding from his photographs and cannot be proved for all snow; scientists call two identical complex flakes astronomically unlikely. The "grow a snow star" toy shows the idea in five steps; real arms grow smoothly and less evenly.',
+    'Left out for children: the end of Bentley\'s life in December 1931. Made-up situations for the math: 3 and 4 snow stars on the board, 48 photos taken so far in a storm, 85 more years, and 147 photos in the other storms of a winter. The "count his photos" toy counts to 5,000 in even boxes of 1,000; the real total is only known as "more than 5,000". The pictures use plain stand-in people and are not a likeness of anyone. Flakes in the first half of the story are drawn as plain dots so that the pictures do not give away the guess.'
+  ],
+  sources: [
+    { t: 'Smithsonian Institution Archives: Wilson A. Bentley, pioneering photographer of snowflakes', u: 'https://siarchives.si.edu/node/34179' },
+    { t: 'Guinness World Records: First photograph of a snowflake', u: 'https://www.guinnessworldrecords.com/world-records/606626-first-photograph-of-a-snowflake' },
+    { t: 'The Public Domain Review: The Snowflake Man of Vermont', u: 'https://publicdomainreview.org/essay/the-snowflake-man-of-vermont' },
+    { t: 'NOAA: How do snowflakes form?', u: 'https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form' },
+    { t: 'Kenneth Libbrecht, Caltech: Snow crystal questions and answers', u: 'https://www.its.caltech.edu/~atomic/snowcrystals/faqs/faqs.htm' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', TAN = '#D9B98A', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#A9AEC2', DARK = '#3A3F63', SKIN = '#F1C9A5', ICE = '#BFE3FA', SNOW = '#F4FAFF', BLACK = '#15172B', ORANGE = '#F28C28';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function kid(x, y, color, up, k, q){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up, q)+'</g>'; }
+  function ground(y, color){ return '<rect y="'+y+'" width="640" height="'+(300-y)+'" fill="'+(color||SNOW)+'"/>'; }
+  /* falling snow, drawn as plain dots */
+  function dots(list, r, color){ return list.map(p => '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r||4)+'" fill="'+(color||WHITE)+'" stroke="'+GRAY+'" stroke-width="1"/>').join(''); }
+  const FALL = [[40,40],[110,90],[180,30],[250,120],[330,50],[410,100],[470,30],[540,130],[600,60],[80,170],[300,180],[590,190]];
+  function pt(cx, cy, r, deg){ const a = deg*Math.PI/180; return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; }
+  function f1(n){ return Math.round(n*10)/10; }
+  /* a six-sided plate with corners where the arms will grow */
+  function plate(cx, cy, r, fill, stroke, w){
+    let d = ''; for(let k = 0; k < 6; k++){ const p = pt(cx, cy, r, k*60 - 90); d += (k ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); }
+    return '<path d="'+d+'z" fill="'+(fill||ICE)+'" stroke="'+(stroke||WHITE)+'" stroke-width="'+(w||3)+'" stroke-linejoin="round"/>';
+  }
+  /* a snow star: six arms of length len, with tw pairs of side twigs on each arm */
+  function star(cx, cy, len, tw, color, w){
+    let s = '';
+    for(let k = 0; k < 6; k++){
+      const deg = k*60 - 90, tip = pt(cx, cy, len, deg);
+      s += line(f1(cx), f1(cy), f1(tip[0]), f1(tip[1]), w||5, color||WHITE);
+      for(let j = 0; j < (tw||0); j++){
+        const f = [0.5, 0.75, 0.28][j], bl = len*[0.3, 0.2, 0.16][j], b = pt(cx, cy, len*f, deg);
+        [-60, 60].forEach(da => { const e = pt(b[0], b[1], bl, deg + da); s += line(f1(b[0]), f1(b[1]), f1(e[0]), f1(e[1]), (w||5)*0.8, color||WHITE); });
+      }
+    }
+    return s + plate(cx, cy, Math.max(6, len*0.16), ICE, color||WHITE, 2.5);
+  }
+  function drop(x, y, k){ return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><path d="M0 -16C8 -4 11 2 11 7a11 11 0 0 1 -22 0c0 -5 3 -11 11 -23z" fill="'+BLUE+'" stroke="'+INK+'" stroke-width="2"/></g>'; }
+  /* a microscope about 70 wide and 110 tall; (x, y) is the middle of its foot */
+  function scope(x, y, k){
+    return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><rect x="-36" y="-10" width="72" height="10" rx="4" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M-22 -10V-70q0 -18 18 -18" fill="none" stroke="'+DARK+'" stroke-width="9" stroke-linecap="round"/><rect x="-30" y="-34" width="56" height="6" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="2"/><rect x="-2" y="-104" width="16" height="62" rx="4" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="-5" y="-112" width="22" height="10" rx="3" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2"/></g>';
+  }
+  /* an old camera with folding sides (a bellows), pointing down; (x, y) is the middle of its top */
+  function bellows(x, y){
+    let s = '<rect x="'+(x-50)+'" y="'+y+'" width="100" height="46" rx="6" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/>';
+    for(let i = 0; i < 4; i++){ const w = 80 - i*12; s += '<rect x="'+(x - w/2)+'" y="'+(y + 46 + i*14)+'" width="'+w+'" height="14" fill="'+(i % 2 ? DARK : BLACK)+'" stroke="'+INK+'" stroke-width="2"/>'; }
+    return s;
+  }
+  function table(x, y, w){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="12" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="'+(x+10)+'" y="'+(y+12)+'" width="10" height="'+(288-y-12)+'" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2"/><rect x="'+(x+w-20)+'" y="'+(y+12)+'" width="10" height="'+(288-y-12)+'" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2"/>'; }
+  function feather(x, y, rot){ return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+')"><ellipse cx="0" cy="-30" rx="11" ry="30" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/>'+line(0, -58, 0, 16, 2.5, INK)+'</g>'; }
+  /* a black board with a few flakes (dots) on it */
+  function board(x, y, w, h, n){ let s = '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+BLACK+'" stroke="'+BROWN+'" stroke-width="5"/>'; for(let i = 0; i < (n||0); i++) s += '<circle cx="'+(x + w*(0.2 + 0.3*(i % 3)))+'" cy="'+(y + h*(0.3 + 0.4*(i % 2)))+'" r="5" fill="'+WHITE+'"/>'; return s; }
+  function hand(x, y, k){
+    let s = '<g transform="translate('+x+' '+y+') scale('+(k||1)+')">';
+    for(let i = 0; i < 4; i++) s += '<rect x="'+(5 + i*5.2)+'" y="0" width="4.6" height="16" rx="2.3" fill="'+SKIN+'" stroke="'+INK+'" stroke-width="1.2"/>';
+    s += '<rect x="0" y="13" width="6" height="12" rx="3" fill="'+SKIN+'" stroke="'+INK+'" stroke-width="1.2" transform="rotate(-25 3 19)"/>';
+    return s + '<rect x="4" y="11" width="22" height="19" rx="6" fill="'+SKIN+'" stroke="'+INK+'" stroke-width="1.4"/></g>';
+  }
+  function cloud(x, y, k){ return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')" fill="'+GRAY+'"><circle cx="0" cy="0" r="30"/><circle cx="36" cy="-12" r="36"/><circle cx="78" cy="0" r="30"/><rect x="0" y="0" width="78" height="30"/></g>'; }
+
+  /* toy 1 picture: m = 0 not tried, 1 warm hand, 2 warm room, 3 cold black board */
+  function meltPic(m){
+    let s = '';
+    if(m === 0){ s += dots(FALL, 5) + A.text(320, 150, 22, 'A snowflake is coming down.', INK) + A.text(320, 182, 20, 'Where should it land?', INK); }
+    if(m === 1){ s += hand(230, 60, 6) + drop(330, 190, 1.8) + A.tag(400, 60, 200, 'A warm hand') + A.text(500, 130, 20, 'Gone in a blink!', RED) + A.text(500, 158, 18, 'Only a drop is left.', INK); }
+    if(m === 2){
+      s += ground(250, TAN) + table(60, 200, 330) + '<rect x="90" y="150" width="110" height="50" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/>' + line(105, 170, 160, 170, 3, GRAY) + line(105, 184, 140, 184, 3, GRAY);
+      s += '<rect x="250" y="190" width="80" height="10" fill="'+ICE+'" stroke="'+INK+'" stroke-width="2"/>' + drop(290, 178, 1);
+      s += '<rect x="470" y="150" width="130" height="100" fill="'+DARK+'" stroke="'+INK+'" stroke-width="3"/><path d="M535 240c-30 -20 -10 -40 0 -66c10 26 30 46 0 66z" fill="'+ORANGE+'" stroke="'+INK+'" stroke-width="2"/>';
+      s += A.tag(30, 30, 200, 'A warm room') + A.text(430, 60, 20, 'The drawing is not done,', INK) + A.text(430, 88, 20, 'and the flake is a drop!', RED) + A.text(535, 140, 16, 'fire', INK);
+    }
+    if(m === 3){
+      s += ground(250) + dots([[60,90],[150,130],[590,190],[40,200]], 5) + board(200, 110, 240, 140, 0) + '<circle cx="320" cy="180" r="12" fill="'+WHITE+'"/>' + line(336, 172, 380, 150, 2, WHITE) + A.text(384, 146, 16, 'flake', WHITE, 'start');
+      s += A.tag(20, 20, 240, 'A cold black board') + A.text(470, 50, 20, 'Still frozen', GREEN) + A.text(470, 76, 20, 'after 90 seconds!', GREEN);
+    }
+    return s;
+  }
+  /* toy 2 picture: c boxes of 1,000 photos (0 to 5) */
+  function countPic(c){
+    let s = ground(262, TAN);
+    for(let i = 0; i < 5; i++){
+      const x = 40 + i*116, on = i < c;
+      s += '<g'+(on ? '' : ' opacity=".18"')+'><rect x="'+x+'" y="176" width="96" height="86" rx="6" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3"/><rect x="'+(x+26)+'" y="186" width="44" height="34" fill="'+BLACK+'" stroke="'+WHITE+'" stroke-width="2"/><circle cx="'+(x+48)+'" cy="203" r="7" fill="'+WHITE+'"/>'+A.text(x+48, 248, 19, '1,000', WHITE)+'</g>';
+    }
+    s += A.text(320, 96, 56, c ? (c*1000).toLocaleString('en-US') : '0', c === 5 ? GREEN : INK) + A.text(320, 130, 20, c === 5 ? 'photos, and then some more!' : 'snowflake photos', INK);
+    return s;
+  }
+  /* toy 3 picture: the crystal after c steps of growing (0 to 5) */
+  function growPic(c){
+    const cx = 210, cy = 150;
+    let s = '';
+    if(c === 0) s += '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+TAN+'"/>' + line(cx + 10, cy - 8, cx + 50, cy - 40, 2, WHITE) + A.text(cx + 56, cy - 44, 16, 'a speck of dust', WHITE, 'start');
+    if(c === 1) s += plate(cx, cy, 30, ICE, WHITE, 3);
+    if(c >= 2) s += star(cx, cy, [0, 0, 54, 78, 98, 112][c], [0, 0, 0, 1, 2, 3][c], WHITE, 5);
+    const big = ['Cold, damp cloud', 'A tiny plate', 'Arms begin', 'Arms get long', 'Side twigs grow', 'A snow star!'][c];
+    const small = ['Water freezes on the speck.', 'It has six corners.', 'One arm from each corner.', 'Corners still catch the most water.', 'All arms grow almost alike.', 'Count the arms: 1, 2, 3, 4, 5, 6.'][c];
+    s += A.text(500, 120, 24, big, c === 5 ? GOLD : WHITE) + A.text(500, 152, 15, small, WHITE);
+    if(c === 5) for(let k = 0; k < 6; k++){ const p = pt(cx, cy, 128, k*60 - 90); s += A.text(f1(p[0]), f1(p[1] + 6), 17, String(k + 1), GOLD); }
+    return s;
+  }
+
+  window.SCENES = {
+    farm(){
+      let s = ground(236) + dots(FALL.slice(0, 9), 4);
+      /* a barn */
+      s += '<rect x="440" y="150" width="150" height="90" fill="'+RED+'" stroke="'+INK+'" stroke-width="3"/><path d="M430 152l85 -50l85 50z" fill="'+DARK+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><rect x="495" y="190" width="40" height="50" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="2.5"/>';
+      s += table(150, 196, 190) + scope(250, 196, 1) + kid(90, 262, GREEN, false, 2.6);
+      s += A.tag(30, 20, 280, 'A gift from Mom: a microscope') + A.text(380, 120, 30, 'WOW!', RED);
+      return A.frame(s);
+    },
+    draw(){
+      let s = ground(250, TAN) + table(40, 206, 560);
+      /* the paper with a half-done drawing */
+      s += '<rect x="90" y="70" width="190" height="136" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>';
+      s += line(185, 138, 185, 92, 4, DARK) + line(185, 138, 225, 115, 4, DARK) + line(185, 112, 174, 104, 3, DARK) + line(185, 112, 196, 104, 3, DARK) + A.text(160, 180, 30, '?', RED);
+      /* the glass with a drop on it */
+      s += '<rect x="400" y="194" width="130" height="12" fill="'+ICE+'" stroke="'+INK+'" stroke-width="2.5"/>' + drop(465, 180, 1.3);
+      s += A.tag(60, 24, 250, 'Try one: draw it, quick!') + A.tag(400, 110, 130, 'Melted!') + A.text(465, 92, 17, 'Too late.', INK);
+      return A.frame(s);
+    },
+    camera(){
+      let s = ground(250, TAN) + table(180, 216, 250);
+      s += bellows(300, 40) + '<rect x="290" y="142" width="20" height="30" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2.5"/>' + '<rect x="262" y="198" width="76" height="8" fill="'+ICE+'" stroke="'+INK+'" stroke-width="2"/><rect x="250" y="206" width="100" height="10" rx="3" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2"/>' + line(232, 216, 232, 60, 7, DARK);
+      s += kid(110, 262, GREEN, false, 2.6, true);
+      s += A.tag(372, 50, 100, 'camera') + A.tag(336, 142, 140, 'microscope') + A.tag(450, 216, 170, '90 seconds a photo');
+      s += A.tag(20, 20, 230, 'Try two: take a photo');
+      return A.frame(s);
+    },
+    first(){
+      let s = ground(250) + dots([[40,50],[120,110],[600,40],[560,150],[300,30],[30,180]], 4);
+      s += kid(110, 262, GREEN, false, 2.6) + board(150, 170, 120, 70, 4) + feather(310, 220, 25);
+      /* the photo: a dark glass plate with a bright dot of light */
+      s += '<rect x="410" y="90" width="150" height="150" fill="'+BLACK+'" stroke="'+GOLD+'" stroke-width="6"/><circle cx="485" cy="165" r="34" fill="'+WHITE+'" opacity=".35"/><circle cx="485" cy="165" r="18" fill="'+WHITE+'"/>';
+      s += A.tag(400, 50, 170, 'January 15, 1885') + A.tag(385, 254, 220, 'his first snowflake photo') + A.tag(120, 130, 120, 'black board') + A.tag(280, 130, 90, 'feather');
+      s += A.text(150, 60, 30, 'It worked!', RED);
+      return A.frame(s);
+    },
+    six(){
+      let s = star(170, 152, 108, 2, WHITE, 6);
+      for(let k = 0; k < 6; k++){ const p = pt(170, 152, 128, k*60 - 90); s += A.text(f1(p[0]), f1(p[1] + 7), 20, String(k + 1), GOLD); }
+      /* six molecules locked in a ring */
+      for(let k = 0; k < 6; k++){ const a = pt(490, 170, 60, k*60 - 90), b = pt(490, 170, 60, k*60 - 30); s += line(f1(a[0]), f1(a[1]), f1(b[0]), f1(b[1]), 5, ICE); }
+      for(let k = 0; k < 6; k++){ const a = pt(490, 170, 60, k*60 - 90); s += '<circle cx="'+f1(a[0])+'" cy="'+f1(a[1])+'" r="15" fill="'+BLUE+'" stroke="'+WHITE+'" stroke-width="3"/>'; }
+      s += A.text(490, 54, 19, 'bits of water in ice', WHITE) + A.text(490, 78, 19, 'lock in a six-sided ring', WHITE) + A.text(490, 276, 15, '(far too small to see)', WHITE);
+      s += A.text(330, 160, 34, '6', GOLD) + A.text(330, 184, 17, 'arms', GOLD);
+      return A.frame(s, true);
+    },
+    storm(){
+      let s = cloud(40, 40, 1.3) + cloud(250, 30, 1.5) + cloud(470, 44, 1.2);
+      s += '<path d="M170 80c40 30 -50 60 0 90s-20 50 10 62" fill="none" stroke="'+GOLD+'" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>';
+      s += '<path d="M470 84c-60 20 50 50 -10 84s40 40 0 66" fill="none" stroke="'+GOLD+'" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>';
+      s += star(182, 250, 38, 2, WHITE, 4) + star(458, 250, 36, 0, WHITE, 4) + plate(458, 250, 20, ICE, WHITE, 3);
+      s += A.tag(210, 130, 220, 'Each flake, its own path') + A.tag(230, 236, 180, 'so they differ');
+      return A.frame(s, true);
+    },
+    home(){
+      let s = A.skyline(330, [70, 110, 84, 130, 96, 120, 76, 104, 90, 124, 80, 100, 70], GRAY, 250) + ground(250) + dots(FALL, 4);
+      s += kid(150, 268, RED, false, 3);
+      /* dark paper with flakes on it */
+      s += '<rect x="190" y="190" width="110" height="60" fill="'+BLACK+'" stroke="'+INK+'" stroke-width="3" transform="rotate(-8 245 220)"/><circle cx="225" cy="218" r="5" fill="'+WHITE+'"/><circle cx="258" cy="208" r="5" fill="'+WHITE+'"/><circle cx="270" cy="230" r="5" fill="'+WHITE+'"/>';
+      s += A.tag(30, 20, 260, 'Dark paper. Cold air. Look fast!') + A.tag(320, 262, 180, 'Count the arms!');
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn, night){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c), night); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    melt: {
+      title: 'Your turn: where can a flake stay?', cap: 'Let one snowflake land in three places. Try all three!', hint: 'Try all three buttons first.',
+      init: three(['A warm hand', 'A warm room', 'A cold black board'], meltPic, [
+        'Pick a place for the snowflake to land.',
+        'Your hand is warm. The thin flake melts right away.',
+        'Inside, the air is warm. The flake melts long before a drawing is done.',
+        'Outside in the cold, on a cold board, the flake stays frozen. Now there is time for a photo!'])
+    },
+    count: {
+      title: 'Your turn: count the photos', cap: 'Each tap fills one more box with 1,000 photos. Say the numbers out loud!', hint: 'Keep tapping until all five boxes are full.',
+      init: counter(5, countPic, c => c < 5 ? 'Add 1,000 photos' : 'Done!', c => [
+        'Five empty boxes. Start filling them!', '1,000 photos.', '2,000 photos.', '3,000 photos.', '4,000 photos.',
+        '5,000! Willie took even a few more than that.'][c])
+    },
+    grow: {
+      title: 'Your turn: grow a snow star', cap: 'Each tap lets the crystal fall a bit farther through the cloud.', hint: 'Keep tapping until the snow star is done.',
+      init: counter(5, growPic, c => c === 0 ? 'Start to freeze' : (c < 5 ? 'Grow some more' : 'Done!'), c => [
+        'High in a cloud, water starts to freeze on a tiny speck.',
+        'First comes a tiny plate of ice. Count its corners!',
+        'The corners stick out, so they grow fastest. Each one becomes an arm.',
+        'The arms get longer as more water freezes on.',
+        'Little twigs grow on every arm at the same time.',
+        'A snow star! Six corners made six arms.'][c], true)
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
