@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #23 · The Giant Who Arrived in Pieces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 23: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 23, code: 'LDK-023', date: '2026-12-17', week: '2026-W51',
+  title: 'The Giant Who Arrived in Pieces',
+  theme: 'Bed-Stuy, Brooklyn and New York',
+  pw: 'ZXNvTiByZXBwb0MgZ25pbGdnaUcgdG5haUc=',
+  lede: 'It was 1884. In Paris, France, a {copper|A reddish-brown metal. Pennies are coated with it.} giant stood taller than the houses: the Statue of Liberty! She was a gift for America. One problem: how do you send a GIANT across an ocean?',
+  guess: { q: 'The giant statue was taken apart and packed in wooden crates for the trip. How many crates did it take?', answer: 214, close: 32 },
+  pages: [
+    { scene: 'paris',  text: 'She was 151 feet tall. Just her nose was 54 inches long! No ship could carry her standing up. So the workers made a wild plan: take her apart.',
+      quick: { q: 'Her nose is 54 inches long. Say your arm is 19 inches long. How many inches longer is her nose?', expr: '54 − 19 =', answer: 35,
+               hint: 'Start with the ones. You cannot take 9 from 4, so trade one ten for ten ones.', fb: '[[54 − 19 = 35]] inches longer. That is one big nose!' } },
+    { toy: 'pack',     text: 'Workers took her apart, bit by bit. Torch, crown, head and arm: every part went into a {crate|A big wooden box for shipping things.}. Your turn: pack the giant!' },
+    { scene: 'ship',   text: 'A ship named the Isère carried the crates across the ocean. In June 1885 it sailed into New York. Hooray! But wait. Here comes a surprise.' },
+    { scene: 'nobase', text: 'She had nowhere to stand! Her tall stone base, the {pedestal|A base that a statue stands on.}, was not finished. So the giant had to nap in her crates.' },
+    { scene: 'coins',  text: 'A newspaper asked everyone to help pay for the base. More than 120,000 people sent coins! Most gave a dollar or less. The paper printed their names.' },
+    { scene: 'unpack', text: 'In 1886 the base was ready at last. Time to unpack! How many crates? **214**, with 350 pieces inside. It was like a giant puzzle!', guessBack: true },
+    { toy: 'build',    text: 'First the workers built an iron {skeleton|The strong frame inside a body or a building. It holds everything up.}. Then they hung the copper skin on it. The skin is as thin as two pennies! Your turn: build her three ways!' },
+    { scene: 'done',   text: 'On October 28, 1886, she stood tall, with 7 rays on her crown. Her frame can bend a little, so wind does not break her. She sways up to 3 inches. Her torch sways up to 6!',
+      quick: { q: 'Her crown has 7 rays. Say 3 gulls land on each ray. How many gulls is that?', expr: '3 × 7 =', answer: 21,
+               hint: 'Count by 3s, seven times.', fb: '[[3 × 7 = 21]] gulls on the crown. What a hat!' } },
+    { toy: 'green',    text: 'Back then she was brown, like a penny! But rain and air slowly change copper. Your turn: watch 30 years go by!' },
+    { scene: 'spot',   text: '**Spot it in New York!** Look for her from the shore or from a ferry. Her green coat is called a {patina|A thin green layer that grows on old copper and keeps it safe.}. Her crown has 25 windows. Can you find green copper on old roofs, too?',
+      quick: { q: 'Her crown has 25 windows. Say 25 kids look out and 38 kids wait in line. How many kids is that?', expr: '25 + 38 =', answer: 63,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[25 + 38 = 63]] kids. That crown is busy!' },
+      bonus: 'Bonus fact: Her pointer finger is 8 feet long. That is taller than a door!' }
+  ],
+  riddle: { q: 'I hold you up from the inside, but nobody sees me. Without me you would flop like an empty coat. The statue has one made of iron. Yours is made of bones. What am I?', accept: ['skeleton', 'skelet', 'skeliton', 'skelton', 'skeleten', 'skelaton', 'skelliton', 'skellet', 'frame'], answer: 'a skeleton',
+            hint: 'Feel your arm. What hard thing inside you holds you up?', explain: 'A skeleton! The statue\'s thin copper skin hangs on an iron skeleton. Your skin and muscles hang on a skeleton of bones.' },
+  shots: {
+    1: { q: 'Why did the giant stay in her crates for months after she got to New York?',
+         opts: ['Because the pieces got mixed up on the ship', 'Because her stone base was not finished', 'Because the crates were nailed shut too tight', 'Because she was scared of seagulls'], a: 1,
+         hint: 'Think about the surprise after the ship came in. What was missing?', fb: 'The pedestal was not finished, so she had nowhere to stand. More than 120,000 people sent coins to help finish it.' },
+    2: { q: 'How can a skin as thin as two pennies stand 151 feet tall?',
+         opts: ['The copper is filled with heavy stone', 'Thick ropes tie it to the ground', 'It hangs on a strong iron skeleton inside', 'The copper gets thicker every year'], a: 2,
+         hint: 'Think about what the workers built first, before they hung the skin.', fb: 'The thin copper skin hangs on an iron skeleton. The skin makes the shape, and the skeleton holds it up.' },
+    order: { q: 'How did it happen? Tap the cards in order, from first to last.',
+             cards: ['The giant stands in Paris.', 'Workers take her apart and pack the crates.', 'A ship carries the crates to New York.', 'Workers finish the stone base.', 'Workers hang her skin on the iron skeleton.'],
+             hint: 'She had to be packed before the ship could sail. The base had to be done before she could stand.', fb: 'Built in Paris, packed in crates, shipped to New York, the base finished in 1886, then the skin hung on the skeleton.' },
+    math: { q: 'The base lifts her feet 154 feet off the ground. She is 151 feet tall. How many feet above the ground is the top of her torch?',
+            stack: ['154', '+ 151'], answer: 305,
+            hint: 'Start with the ones. Then add the tens: if they make ten or more, one hundred moves over.',
+            fb: '[[154 + 151 = 305]] feet from the ground to the top of the torch!' },
+    coach: { q: 'You are the coach! Tell your team: Why did the builders give the giant a thin skin and an iron skeleton, and not make her from solid copper?', starter: 'They gave her a thin skin because...',
+             ideas: ['a thin copper skin is light, so the statue could be taken apart, shipped in crates and lifted up, while solid copper would be far too heavy', 'thin skin cannot stand by itself, so an iron skeleton inside holds it up and lets it stand in the wind'],
+             rubric: ['I said a thin skin is light (or that solid copper is too heavy).', 'I said the thin skin could be taken apart and shipped.', 'I said the iron skeleton inside holds the skin up.'],
+             model: 'A solid copper giant would be far too heavy to ship or to lift. A thin skin is light, so it could go in crates. But thin skin is floppy, so an iron skeleton inside holds it up.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! The giant came in 214 crates. Say a moving truck brings 97 boxes to your new home. How many crates and boxes is that in all?', stack: ['214', '+ 97'], answer: 311,
+        hint: 'Start with the ones: [[4 + 7 = 11]]. Write the 1 and carry 1 ten.', fb: '[[214 + 97 = 311]] crates and boxes.' },
+      { kind: 'tap', q: 'Brain teaser! Three crates stand in a row. The torch crate is left of the crown crate. The nose crate is left of the torch crate. Which crate is first on the left?', opts: ['The torch crate', 'The crown crate', 'The nose crate', 'The toe crate'], a: 2,
+        hint: 'Put three fingers on the table. Which crate has no crate on its left?', fb: 'The nose crate! The row is nose, torch, crown.' }
+    ],
+    golden: { q: 'Workers stack crates by the base in 7 rows. Each row has 4 crates. How many crates are in the stack?', expr: '4 × 7 =', answer: 28,
+              hint: 'Start from [[4 × 5]]. Then add two more 4s.', fb: '[[4 × 7 = 28]] crates. GOAL!' }
+  },
+  lesson: 'Today\'s story, "The Giant Who Arrived in Pieces": The Statue of Liberty was built in Paris, France, as a gift from the people of France to America. By 1884 it stood finished in Paris, 151 feet tall. Its nose alone is 54 inches long. It was too big to ship standing up, so workers took it apart into 350 pieces and packed them in 214 wooden crates. A ship named the Isère brought the crates to New York in June 1885. But the stone base, called the pedestal, was not finished. A newspaper asked people to help pay for it, and more than 120,000 people sent money, most of them a dollar or less. The paper printed their names. In 1886 the base was ready. Workers built an iron skeleton and hung the copper skin on it. The skin is only as thin as two pennies. The statue was finished on October 28, 1886. It can sway up to 3 inches in the wind, and the torch up to 6. The copper was brown like a penny at first. Rain and air slowly turned it green in about 30 years. The green layer is called a patina. The crown has 7 rays and 25 windows. From the ground to the top of the torch is 305 feet.',
+  chips: ['Why is the statue green?', 'How was she shipped?', 'What is inside the statue?', 'How tall is she?', 'Who paid for the base?'],
+  helperQA: [
+    { q: 'Why is the statue green?', a: 'Her skin is copper, which starts out brown like a penny. Rain and air slowly turned it green in about 30 years.' },
+    { q: 'What is inside the statue?', a: 'An iron skeleton! The thin copper skin hangs on it, the way your skin hangs on your bones.' }
+  ],
+  dinner: [
+    'The Statue of Liberty was built in Paris, then taken apart into 350 pieces and shipped to New York in 214 wooden crates in 1885.',
+    'Her copper skin is only as thin as two pennies, and it hangs on an iron skeleton inside.',
+    'She was brown like a penny when she was new, and it took about 30 years of rain and air to turn her green.'
+  ],
+  notes: [
+    'As the sources give it: the statue was designed by the French sculptor Frédéric-Auguste Bartholdi, and its iron framework by the engineer Gustave Eiffel; the game names neither, to keep the reading short. The National Park Service (NPS) says the whole statue was completed and assembled in Paris between 1881 and 1884, and the Statue of Liberty-Ellis Island Foundation says it was finished in France in July 1884. It was a gift from the people of France. The Foundation and Smithsonian Magazine both give 350 pieces in 214 crates, carried by the French Navy ship Isère, which reached New York Harbor on June 17, 1885. The pedestal was completed in April 1886 (the Foundation) and the statue was dedicated on October 28, 1886. So the crates waited about ten months; the game says "months".',
+    'The pedestal: work on it had stopped for lack of money. The publisher Joseph Pulitzer asked readers of his newspaper, the New York World, to give, and printed the names of those who did. The Foundation says 120,000 people gave more than 100,000 dollars; the NPS says roughly 125,000 people, most giving about a dollar or less. The game says "more than 120,000 people" and "most gave a dollar or less", and does not name the newspaper or its owner. The newspaper appeal began in March 1885, before the ship arrived in June, and passed 100,000 dollars that August; the game tells it after the ship for simplicity. The game does not say that the builders ran out of money, only that the base was not finished and people helped pay for it.',
+    'Numbers, from the NPS statistics page: base to torch 151 feet 1 inch (the game says 151 feet); ground to the top of the pedestal 154 feet; ground to the tip of the torch 305 feet 1 inch (the game says 305); nose 4 feet 6 inches (54 inches); index finger 8 feet; 25 windows and 7 rays in the crown; copper 3/32 of an inch thick, "the thickness of two pennies placed together"; the statue can sway up to 3 inches and the torch up to 6 inches (in strong wind). The NPS says the statue was brown like a penny when new and took about thirty years to oxidize fully and form its green patina, which protects the copper under it. Today\'s pennies are zinc coated with copper.',
+    'Toys and made-up numbers: the "pack the giant" toy shows six big parts going into six crates; the real statue came apart into 350 pieces. The "build her three ways" toy is a thought experiment: nobody tried a solid copper statue or a skin with nothing inside. It shows why the real one is a thin skin on a frame. The frame in the picture is a few plain lines, not the real tower of iron bars. The "30 years" toy shows the color change in four simple steps; real copper darkens and turns green in patches, at a speed that depends on the weather. The drawings show a simple pedestal without the star-shaped fort under it. Made up for the math: an arm 19 inches long, 3 gulls on each ray, 25 and 38 children, 97 moving boxes, and 7 rows of 4 crates. A typical door is under 7 feet tall. Left out: what the statue stands for, and the speeches and crowds of the opening day.'
+  ],
+  sources: [
+    { t: 'National Park Service: Statue of Liberty, statue statistics', u: 'https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm' },
+    { t: 'National Park Service: Creating the Statue of Liberty', u: 'https://www.nps.gov/stli/learn/historyculture/places_creating_statue.htm' },
+    { t: 'National Park Service: Statue of Liberty, frequently asked questions', u: 'https://www.nps.gov/stli/faqs.htm' },
+    { t: 'National Park Service: Joseph Pulitzer', u: 'https://www.nps.gov/stli/learn/historyculture/joseph-pulitzer.htm' },
+    { t: 'Statue of Liberty-Ellis Island Foundation: Overview and history', u: 'https://www.statueofliberty.org/statue-of-liberty/overview-history/' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', TAN = '#D9B98A', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#A9AEC2', DARK = '#3A3F63', CREAM = '#FFF6DD', STONE = '#CFC8B8', SEA = '#4A90D9', GRASS = '#9CCB8B', COPPER = '#C4703A', PATINA = '#7FC8B2', WOOD = '#D8A866';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function kid(x, y, color, up, k, q){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up, q)+'</g>'; }
+  function ground(y, color){ return '<rect y="'+y+'" width="640" height="'+(300-y)+'" fill="'+(color||TAN)+'"/>'; }
+  function sea(y){ let s = '<rect y="'+y+'" width="640" height="'+(300-y)+'" fill="'+SEA+'"/>'; for(let i = 0; i < 6; i++) s += '<path d="M'+(20 + i*110)+' '+(y + 22 + (i%2)*16)+'q12 -9 24 0t24 0" fill="none" stroke="'+WHITE+'" stroke-width="3" stroke-linecap="round" opacity=".7"/>'; return s; }
+  /* the statue, our own simple drawing: feet at (x, y), about 160 tall at k = 1. hide = parts to leave out */
+  function lady(x, y, k, col, hide, op){
+    const h = hide || {}; col = col || PATINA;
+    let s = '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"'+(op ? ' opacity="'+op+'"' : '')+' stroke="'+INK+'" stroke-width="2" stroke-linejoin="round">';
+    if(!h.arm) s += '<path d="M-14 -88L-30 -134L-20 -137L-4 -92z" fill="'+col+'"/>';
+    if(!h.torch) s += '<rect x="-31" y="-146" width="12" height="11" rx="2" fill="'+col+'"/><path d="M-25 -146q-9 -10 0 -20q9 10 0 20z" fill="'+GOLD+'"/>';
+    if(!h.body) s += '<path d="M-24 0L-13 -94L13 -94L24 0z" fill="'+col+'"/><path d="M-8 -90L-14 -4M6 -90L10 -4" fill="none" stroke-width="1.5" opacity=".5"/>';
+    if(!h.tablet) s += '<path d="M10 -88L22 -66L14 -60L4 -80z" fill="'+col+'"/><rect x="14" y="-84" width="13" height="22" rx="2" fill="'+col+'" transform="rotate(12 20 -73)"/>';
+    if(!h.crown){ for(let i = 0; i < 7; i++){ const a = (-160 + i*23.3) * Math.PI/180; s += '<path d="M'+(Math.cos(a)*9).toFixed(1)+' '+(-108 + Math.sin(a)*9).toFixed(1)+'L'+(Math.cos(a)*24).toFixed(1)+' '+(-108 + Math.sin(a)*24).toFixed(1)+'" stroke-width="3.5" stroke="'+INK+'" stroke-linecap="round"/><path d="M'+(Math.cos(a)*9).toFixed(1)+' '+(-108 + Math.sin(a)*9).toFixed(1)+'L'+(Math.cos(a)*23).toFixed(1)+' '+(-108 + Math.sin(a)*23).toFixed(1)+'" stroke-width="1.8" stroke="'+col+'" stroke-linecap="round"/>'; } }
+    if(!h.head) s += '<circle cx="0" cy="-105" r="11" fill="'+col+'"/>';
+    return s + '</g>';
+  }
+  function pedestal(x, y, w, h, color){ return '<path d="M'+(x - w/2)+' '+y+'L'+(x - w*0.36)+' '+(y - h)+'L'+(x + w*0.36)+' '+(y - h)+'L'+(x + w/2)+' '+y+'z" fill="'+(color||STONE)+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><rect x="'+(x - w*0.42)+'" y="'+(y - h - 8)+'" width="'+(w*0.84)+'" height="10" rx="2" fill="'+(color||STONE)+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="'+(x - 9)+'" y="'+(y - h*0.5)+'" width="18" height="'+(h*0.5)+'" fill="'+DARK+'"/>'; }
+  function crate(x, y, w, label, h){ h = h || w*0.7; return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+WOOD+'" stroke="'+INK+'" stroke-width="2.5"/>'+line(x + 4, y + h*0.28, x + w - 4, y + h*0.28, 1.5, BROWN)+line(x + 4, y + h*0.72, x + w - 4, y + h*0.72, 1.5, BROWN)+(label ? A.text(x + w/2, y + h/2 + 6, 15, label, INK) : ''); }
+  function coin(x, y, r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||10)+'" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2"/>'; }
+  function wind(x, y, w){ return '<path d="M'+x+' '+y+'h'+w+'q16 0 16 -12" fill="none" stroke="'+GRAY+'" stroke-width="4" stroke-linecap="round"/>'; }
+  /* the iron frame, a few plain lines; feet at (x, y) */
+  function bones(x, y, k){ return '<g transform="translate('+x+' '+y+') scale('+k+')" fill="none" stroke="'+DARK+'" stroke-width="4" stroke-linecap="round"><path d="M-8 0L-4 -100M8 0L4 -100M-8 -4L7 -30M8 -30L-6 -56M-6 -56L5 -80M-4 -92L-24 -138"/></g>'; }
+
+  /* toy 1 picture: c parts packed (0 to 6) */
+  const PARTS = ['torch', 'arm', 'crown', 'head', 'tablet', 'body'];
+  function packPic(c){
+    let s = ground(262);
+    const hide = {}; for(let i = 0; i < c; i++) hide[PARTS[i]] = true;
+    s += lady(150, 262, 1.4, COPPER, hide);
+    if(c === 6) s += A.text(150, 200, 18, 'All packed!', GREEN);
+    for(let i = 0; i < 6; i++){
+      const on = i < c, x = 300 + (i % 3)*108, y = 176 - Math.floor(i / 3)*84;
+      s += '<g'+(on ? '' : ' opacity=".18"')+'>'+crate(x, y, 96, on ? PARTS[i] : '', 72)+'</g>';
+    }
+    s += A.tag(400, 30, 200, c + ' of 6 parts packed');
+    return s;
+  }
+  /* toy 2 picture: m = 0 not tried, 1 solid copper, 2 skin only, 3 skin on a skeleton */
+  function buildPic(m){
+    let s = ground(262);
+    if(m === 0) s += lady(320, 262, 1.3, COPPER, null, 0.3) + A.text(320, 286, 18, 'Pick a way to build her.', INK);
+    if(m === 1){
+      s += '<path d="M240 262l30 14l26 -10l30 16l34 -14l40 12" fill="none" stroke="'+INK+'" stroke-width="3"/>';
+      s += lady(320, 274, 1.3, '#9A4E1F');
+      s += line(510, 164, 510, 204, 5, RED) + line(510, 204, 498, 190, 5, RED) + line(510, 204, 522, 190, 5, RED);
+      s += A.text(510, 150, 24, 'Too heavy!', RED) + A.text(510, 226, 17, 'No ship or crane', INK) + A.text(510, 248, 17, 'could lift her.', INK);
+    }
+    if(m === 2){
+      s += wind(40, 90, 110) + wind(60, 140, 100) + wind(30, 190, 110);
+      s += '<g transform="rotate(38 330 262)">' + lady(330, 262, 1.3, COPPER) + '</g>';
+      s += A.text(520, 110, 26, 'Flop!', RED) + A.text(520, 150, 17, 'Light, but the', INK) + A.text(520, 172, 17, 'wind bends her.', INK);
+    }
+    if(m === 3){
+      s += wind(40, 90, 110) + wind(60, 140, 100) + wind(30, 190, 110);
+      s += bones(320, 262, 1.3) + lady(320, 262, 1.3, COPPER, null, 0.5);
+      s += A.text(490, 110, 22, 'Light AND strong!', GREEN) + line(420, 150, 345, 170, 3, INK) + A.text(480, 156, 17, 'iron skeleton', INK) + A.text(320, 288, 17, 'The skeleton holds the thin skin up.', INK);
+    }
+    if(m) s += A.tag(20, 16, 230, ['', 'Solid copper', 'Thin skin, nothing inside', 'Thin skin on a skeleton'][m]);
+    return s;
+  }
+  /* toy 3 picture: c = tens of years gone by (0 to 3) */
+  function greenPic(c){
+    const col = ['#C4703A', '#6E4A2C', '#7C9479', PATINA][c];
+    let s = sea(240) + '<ellipse cx="320" cy="246" rx="170" ry="22" fill="'+GRASS+'" stroke="'+INK+'" stroke-width="2.5"/>' + pedestal(320, 244, 110, 60) + lady(320, 178, 0.98, col);
+    if(c === 2) s += '<g fill="'+PATINA+'"><circle cx="312" cy="120" r="6"/><circle cx="328" cy="150" r="7"/><circle cx="318" cy="76" r="4"/><circle cx="300" cy="60" r="3.5"/></g>';
+    if(c === 1 || c === 2) s += '<g stroke="'+SEA+'" stroke-width="3" stroke-linecap="round"><path d="M200 50l-6 16M230 90l-6 16M420 60l-6 16M450 110l-6 16M180 130l-6 16"/></g>';
+    s += A.text(530, 70, 44, String(c*10), INK) + A.text(530, 96, 18, 'years', INK);
+    s += A.tag(20, 16, 190, ['Shiny brown', 'Dull and dark', 'Green patches', 'Green all over!'][c]);
+    return s;
+  }
+
+  window.SCENES = {
+    paris(){
+      let s = ground(262) + A.skyline(30, [70, 96, 80, 104, 76, 90], '#B9A58C', 262) + A.skyline(410, [84, 100, 72, 96, 80, 68, 92], '#B9A58C', 262);
+      s += lady(310, 262, 1.45, COPPER) + kid(230, 290, BLUE, false, 1.6) + kid(390, 290, RED, true, 1.6);
+      s += A.tag(20, 16, 130, 'Paris, 1884') + A.tag(440, 16, 170, '151 feet tall');
+      return A.frame(s);
+    },
+    ship(){
+      let s = A.sun(80, 56) + A.skyline(420, [40, 62, 50, 76, 58, 44, 66, 52], GRAY, 212) + sea(210);
+      s += '<path d="M90 186h300l-34 56h-232z" fill="'+DARK+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + line(240, 186, 240, 60, 5, BROWN) + '<path d="M246 70h70l-70 50z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      s += crate(120, 144, 56, '', 42) + crate(180, 144, 56, '', 42) + crate(260, 144, 56, '', 42) + crate(320, 144, 56, '', 42) + crate(150, 102, 56, '', 42) + crate(290, 102, 56, '', 42);
+      s += A.tag(150, 256, 180, 'The ship Isère') + A.tag(410, 100, 210, 'New York, June 1885');
+      return A.frame(s);
+    },
+    nobase(){
+      let s = sea(250) + '<path d="M0 300V236q320 -30 640 0V300z" fill="'+GRASS+'" stroke="'+INK+'" stroke-width="2.5"/>';
+      /* the half-built base */
+      s += '<path d="M80 236L92 176h30v-14h34v14h30v-22h34v22h20L252 236z" fill="'+STONE+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + A.text(166, 214, 17, 'the base', INK);
+      s += crate(350, 190, 70, '', 50) + crate(424, 190, 70, '', 50) + crate(498, 190, 70, '', 50) + crate(386, 138, 70, '', 50) + crate(460, 138, 70, '', 50);
+      s += A.text(520, 110, 30, 'Zzz', BLUE) + A.text(556, 84, 22, 'z', BLUE);
+      s += A.tag(20, 16, 190, 'Nowhere to stand!') + A.tag(60, 108, 150, 'Not finished');
+      return A.frame(s);
+    },
+    coins(){
+      let s = ground(240);
+      s += '<g transform="rotate(-6 150 140)"><rect x="60" y="60" width="180" height="150" rx="4" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>' + A.text(150, 96, 24, 'HELP!', RED) + line(80, 116, 220, 116, 3, GRAY) + line(80, 136, 220, 136, 3, GRAY) + line(80, 156, 220, 156, 3, GRAY) + line(80, 176, 180, 176, 3, GRAY) + '</g>';
+      s += '<path d="M330 150h110l-12 90h-86z" fill="'+CREAM+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      [[360,224],[384,226],[408,222],[372,206],[398,206],[385,188]].forEach(p => { s += coin(p[0], p[1]); });
+      [[350,110],[392,84],[424,116]].forEach(p => { s += coin(p[0], p[1], 11); });
+      s += kid(500, 290, BLUE, true, 2.6) + kid(560, 290, GREEN, false, 2.2) + kid(290, 292, RED, false, 2);
+      s += A.tag(300, 16, 320, 'More than 120,000 people helped') + A.text(150, 250, 16, 'the newspaper', INK);
+      return A.frame(s);
+    },
+    unpack(){
+      let s = ground(240);
+      /* open crates with parts sticking out */
+      s += '<circle cx="110" cy="150" r="46" fill="'+COPPER+'" stroke="'+INK+'" stroke-width="3"/><path d="M104 140l-8 30h16" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="134" r="4" fill="'+INK+'"/><circle cx="128" cy="134" r="4" fill="'+INK+'"/>' + crate(50, 176, 120, '', 76);
+      s += '<path d="M268 180v-70q0 -9 9 -9t9 9v40v-56q0 -9 9 -9t9 9v56v-50q0 -9 9 -9t9 9v52v-36q0 -9 9 -9t9 9v64z" fill="'+COPPER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + crate(250, 176, 120, '', 76);
+      s += '<path d="M510 178q-34 -44 0 -92q34 48 0 92z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/>' + crate(450, 176, 120, '', 76);
+      s += kid(210, 290, BLUE, true, 2) + kid(410, 290, GREEN, false, 2);
+      s += A.tag(20, 16, 130, '214 crates') + A.tag(470, 16, 150, '350 pieces') + A.text(110, 280, 16, 'face', INK) + A.text(310, 280, 16, 'hand', INK) + A.text(510, 280, 16, 'flame', INK);
+      return A.frame(s);
+    },
+    done(){
+      let s = sea(250) + '<ellipse cx="320" cy="254" rx="190" ry="22" fill="'+GRASS+'" stroke="'+INK+'" stroke-width="2.5"/>' + pedestal(320, 252, 120, 62);
+      s += lady(320, 184, 1, COPPER);
+      s += wind(40, 80, 120) + wind(70, 130, 110) + wind(40, 180, 100);
+      s += line(262, 34, 322, 34, 3, RED) + line(262, 34, 272, 27, 3, RED) + line(262, 34, 272, 41, 3, RED) + line(322, 34, 312, 27, 3, RED) + line(322, 34, 312, 41, 3, RED);
+      s += A.tag(400, 20, 220, 'The torch sways 6 inches') + A.tag(400, 70, 180, 'October 28, 1886') + A.text(470, 130, 17, '7 rays on her crown', INK) + line(388, 124, 346, 92, 2.5, INK);
+      return A.frame(s);
+    },
+    spot(){
+      let s = A.sun(70, 54) + sea(200) + '<ellipse cx="400" cy="206" rx="130" ry="16" fill="'+GRASS+'" stroke="'+INK+'" stroke-width="2.5"/>' + pedestal(400, 204, 90, 46) + lady(400, 154, 0.82, PATINA);
+      s += '<path d="M0 300V250q130 -22 250 0V300z" fill="'+TAN+'" stroke="'+INK+'" stroke-width="2.5"/>' + kid(120, 282, RED, true, 2.6) + kid(190, 284, BLUE, false, 2.2);
+      s += '<path d="M500 236h110l-14 26h-82z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><rect x="524" y="218" width="60" height="18" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2.5"/>';
+      s += A.tag(20, 100, 190, 'Spot her green coat!') + A.tag(450, 60, 170, '25 crown windows') + A.text(556, 286, 16, 'ferry', WHITE);
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    pack: {
+      title: 'Your turn: pack the giant', cap: 'Each tap takes one part off and puts it in a crate.', hint: 'Keep tapping until every part is packed.',
+      init: counter(6, packPic, c => c < 6 ? 'Pack the ' + PARTS[c] : 'Done!', c => c === 0 ? 'She is in one piece. Start packing!' : (c < 6 ? 'The ' + PARTS[c-1] + ' is in a crate. What is next?' : 'All packed! The real giant came apart into 350 pieces.'))
+    },
+    build: {
+      title: 'Your turn: build her three ways', cap: 'Which way makes a giant that is light and strong? Try all three!', hint: 'Try all three buttons first.',
+      init: three(['Solid copper', 'Skin only', 'Skin + skeleton'], buildPic, [
+        'Pick a way to build her.',
+        'Solid copper all the way through is far too heavy. No ship or crane could lift her.',
+        'A thin skin with nothing inside is light. But it flops over in the wind!',
+        'A thin skin on an iron skeleton is light and strong. That is how she was built!'])
+    },
+    green: {
+      title: 'Your turn: watch 30 years go by', cap: 'Each tap is 10 years of rain and air. Count by 10s out loud!', hint: 'Keep tapping until 30 years have gone by.',
+      init: counter(3, greenPic, c => c < 3 ? '10 more years' : 'Done!', c => [
+        'Brand new: shiny brown, like a new penny.',
+        '10 years: rain and air make the copper dull and dark.',
+        '20 years: green patches show up.',
+        '30 years: green all over! The green coat keeps the copper under it safe.'][c])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
