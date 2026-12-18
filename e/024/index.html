@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #24 · The Train That Copied a Bird</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 24: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 24, code: 'LDK-024', date: '2026-12-18', week: '2026-W51',
+  title: 'The Train That Copied a Bird',
+  theme: 'Animals',
+  pw: 'bmlhclQgcmVoc2lmZ25pSyBoc3VIIGhzdUg=',
+  lede: 'Japan, the 1990s. A new train was going to be the fastest in the country. But it had a giant problem: it was too LOUD. Who could fix it? A man who loved birds!',
+  guess: { q: 'The new train was the fastest in Japan. How many miles could it go in one hour at top speed?', answer: 186, close: 28 },
+  pages: [
+    { scene: 'loud',   text: 'He was Eiji Nakatsu, an {engineer|A person who plans and builds machines.}. His team tested the train. Each car was about 82 feet long. But trains must be quiet near homes. This one made two loud noises!',
+      quick: { q: 'A train car is 82 feet long. Say a school bus is 45 feet long. How many feet longer is the train car?', expr: '82 − 45 =', answer: 37,
+               hint: 'Start with the ones. You cannot take 5 from 2, so trade one ten for ten ones.', fb: '[[82 − 45 = 37]] feet longer. One car beats a whole bus!' } },
+    { scene: 'roof',   text: 'Noise one came from the roof. A metal arm up there takes electricity from a wire. It is called a {pantograph|The arm on a train roof that touches the wire and brings electricity down.}. At top speed, the wind ROARED around it.' },
+    { toy: 'wing',     text: 'Nakatsu was a bird-watcher. He knew a very quiet flyer: the owl! Its wing feathers have a tiny comb on the front edge. Your turn: test the edges!' },
+    { scene: 'teeth',  text: 'So the team gave the roof arm tiny teeth, like the owl\'s comb. The teeth chop the wind into tiny {swirls|Little spins of air, like mini whirlpools.}. Tiny swirls make less noise. Noise one: fixed!' },
+    { scene: 'boom',   text: 'Noise two was worse. When the train shot into a tunnel, a giant BOOM burst out the far end. People heard it 400 meters away. That is about four soccer fields!' },
+    { toy: 'squeeze',  text: 'Why? A tunnel is like a straw. The train\'s {blunt|Not pointed. Flat or round at the end.} nose shoved the air ahead of it and squeezed it tight. Your turn: push the train in!' },
+    { scene: 'dive',   text: 'Nakatsu knew a bird with the same problem. The {kingfisher|A small blue bird that dives into water to catch fish.} dives from thin air into thick water. It makes almost no splash! Its secret is a long, pointed beak.' },
+    { toy: 'noses',    text: 'Could a train use that trick? The team tested lots of nose shapes. They even shot shapes into a pipe, like tiny trains! Your turn: try three noses.' },
+    { scene: 'beak',   text: 'The beak shape won! In 1997 the new train rolled out: 16 cars and one long beak nose. No more boom. How fast? **186** miles an hour! It even used less electricity.', guessBack: true,
+      quick: { q: 'The beak train has 16 cars. Say a freight train with 47 cars rolls by, too. How many cars is that in all?', expr: '16 + 47 =', answer: 63,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[16 + 47 = 63]] cars. That is a lot of wheels!' } },
+    { scene: 'bath',   text: '**Try it at home!** In the bath, slap a flat hand into the water. SPLASH! Now slide your fingers in, pointed like a beak. Make 5 splashes each way.',
+      quick: { q: 'Say 7 friends make 5 splashes each. How many splashes is that?', expr: '5 × 7 =', answer: 35,
+               hint: 'Count by 5s, seven times.', fb: '[[5 × 7 = 35]] splashes. Time to mop the floor!' },
+      bonus: 'Bonus fact: A third bird helped! Part of the roof arm is shaped like a penguin\'s smooth body.' }
+  ],
+  riddle: { q: 'I wear a comb, but I have no hair. I hunt at night, and my wings make no sound. I showed a train how to hush its roof. Who am I?', accept: ['owl', 'oul', 'owel', 'awl', 'olw'], answer: 'an owl',
+            hint: 'Which bird in the story has a tiny comb on its wing feathers?', explain: 'An owl! The comb on its wing feathers chops the air into tiny swirls, so it flies quietly. The train\'s roof arm copied it.' },
+  shots: {
+    1: { q: 'Why did a BOOM burst out of the far end of the tunnel?',
+         opts: ['The motor was louder inside the tunnel', 'The blunt nose squeezed the air in the tunnel and pushed it out', 'The wheels hit the rails harder in the dark', 'A dragon in the tunnel sneezed'], a: 1,
+         hint: 'Think about the straw. What did the nose do to the air ahead of it?', fb: 'The blunt nose shoved the air ahead of it and squeezed it tight. The squeezed air burst out the far end: BOOM!' },
+    2: { q: 'How does the comb on an owl\'s wing make it fly so quietly?',
+         opts: ['It makes the owl flap more slowly', 'It keeps the feathers dry and light', 'It chops the air into tiny swirls', 'It makes the wing heavier'], a: 2,
+         hint: 'Think about what the teeth on the roof arm did to the wind.', fb: 'The comb chops the air into tiny swirls. Tiny swirls make much less noise than big ones.' },
+    order: { q: 'How did it happen? Tap the cards in order, from first to last.',
+             cards: ['The fast new train is too loud.', 'An owl\'s comb gives the idea for a quiet roof arm.', 'The team turns to the tunnel boom.', 'The team shoots nose shapes into a pipe.', 'The train gets a long beak nose.'],
+             hint: 'The roof noise was fixed first. The nose shapes had to be tested before one could win.', fb: 'Too loud, then the owl fix for the roof arm, then the tunnel boom, the tests in a pipe, and at last the beak nose.' },
+    math: { q: 'One trip on the beak train took 137 minutes. Say you have looked out the window for 85 minutes. How many minutes are left?',
+            stack: ['137', '− 85'], answer: 52,
+            hint: 'Start with the ones. In the tens, you cannot take 8 from 3, so trade the hundred for ten tens.',
+            fb: '[[137 − 85 = 52]] minutes left. Keep watching for tunnels!' },
+    coach: { q: 'You are the coach! Tell your team: Why does a long, pointed nose stop the tunnel boom, when a blunt nose makes one?', starter: 'A pointed nose stops the boom because...',
+             ideas: ['a blunt nose shoves the air in the tunnel all at once and squeezes it, and the squeezed air bursts out the far end as a boom', 'a long, pointed nose slides in and pushes the air aside little by little, the way a kingfisher\'s beak slides into water with almost no splash'],
+             rubric: ['I said a blunt nose squeezes (or shoves) the air in the tunnel.', 'I said a pointed nose pushes the air aside little by little.', 'I said it works like the kingfisher\'s beak going into water.'],
+             model: 'A blunt nose shoves all the air in the tunnel at once, so the air gets squeezed and booms out the end. A pointed nose slides in and moves the air aside bit by bit. It is the same trick the kingfisher uses to dive with no splash.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! In one hour the beak train can go 186 miles. The older train can go 168 miles. How many miles is that in all?', stack: ['186', '+ 168'], answer: 354,
+        hint: 'Start with the ones: [[6 + 8 = 14]]. Write the 4 and carry 1 ten.', fb: '[[186 + 168 = 354]] miles.' },
+      { kind: 'tap', q: 'Brain teaser! Three trains race. The beak train finishes before the round train. The flat train finishes after the round train. Which train is last?', opts: ['The beak train', 'The round train', 'The flat train', 'They all tie'], a: 2,
+        hint: 'Put three fingers on the table: first, middle, last. Where does the round train go?', fb: 'The flat train! The order is beak, round, flat.' }
+    ],
+    golden: { q: 'Three birds helped the train: an owl, a kingfisher and a penguin. Say the team takes 9 photos of each bird. How many photos is that?', expr: '3 × 9 =', answer: 27,
+              hint: 'Start from [[3 × 10]]. Then take one 3 away.', fb: '[[3 × 9 = 27]] photos. GOAL!' }
+  },
+  lesson: 'Today\'s story, "The Train That Copied a Bird": In the 1990s Japan built a new bullet train, the fastest in the country. The engineer Eiji Nakatsu, a bird-watcher, led the team that tested it. It was too loud for the homes near the tracks. Noise one came from the pantograph, the metal arm on the roof that takes electricity from a wire. Wind roared around it. An owl flies quietly because a tiny comb on the front edge of its wing feathers chops the air into tiny swirls. The team gave the roof arm tiny teeth like that comb, and it got quieter. Noise two was the tunnel boom. The train\'s blunt nose squeezed the air in a tunnel, and a boom burst out the far end. People heard it 400 meters away. A kingfisher dives from air into water with almost no splash, thanks to its long, pointed beak. The team tested many nose shapes, and the beak shape won. The new train started in 1997 with 16 cars and a long beak nose. Its top speed was 186 miles an hour, and it used less electricity. Part of the roof arm is shaped like a penguin\'s body.',
+  chips: ['Why did the tunnel go BOOM?', 'How does an owl fly so quietly?', 'Why does the train have a beak?', 'What is a pantograph?', 'How fast is the train?'],
+  helperQA: [
+    { q: 'Why did the tunnel go BOOM?', a: 'The train\'s blunt nose squeezed the air inside the tunnel. The squeezed air burst out the far end with a boom.' },
+    { q: 'How does an owl fly so quietly?', a: 'A tiny comb on the front edge of its wing feathers chops the air into tiny swirls. Tiny swirls make very little noise.' }
+  ],
+  dinner: [
+    'A bullet train in Japan has a long nose shaped like a kingfisher\'s beak, so it does not make a boom when it shoots into a tunnel.',
+    'An owl flies so quietly because a tiny comb on its wing feathers chops the air into tiny swirls.',
+    'The beak-nosed train started in 1997 and could go 186 miles an hour.'
+  ],
+  notes: [
+    'The train is the 500 Series Shinkansen of the West Japan Railway Company (JR West). Eiji Nakatsu was general manager of its technical development department and led the test runs; he was a member of the Wild Bird Society of Japan and, as the story is told, got the idea of looking at birds after a 1990 lecture by an aviation engineer. The game gives him no words or thoughts. Service began on March 22, 1997, with 16-car trains. Top speed in service was 300 km/h, which is 186 miles an hour; it was the first train in Japan to run that fast with passengers. The older train in the math is the 300 Series, top speed 270 km/h (168 miles an hour). A middle car is 25 meters long, which is 82 feet (the two end cars are 27 meters).',
+    'Sources disagree or are thin in a few places. The noise limit is given as 70 decibels in one source and 75 in another (the rule is stricter in housing areas), so the game only says that trains must be quiet near homes. The boom "heard 400 meters away" comes from accounts of Nakatsu\'s own telling; 400 meters is about a quarter of a mile, and a soccer field is roughly 100 meters long. The 137-minute trip in the math (2 hours 17 minutes, down from 2 hours 32 on the older train) is Shin-Osaka to Hakata, from one source. Sources say the new train used about 13 to 15 percent less electricity; the game says "less electricity". The nose is often said to be 15 meters long; we could not confirm that number in a strong source, so the game only says "long". The penguin detail (the shaft of the roof arm shaped after an Adelie penguin\'s body) rests mainly on Nakatsu\'s own account.',
+    'Simplified for children: the owl-inspired part was a new wing-shaped current collector (a "wing-graph") with small serrations that act as vortex generators; the game calls them "tiny teeth" on the "roof arm". An owl\'s quiet flight also comes from a velvety feather surface and a soft fringe on the back edge of the wing; the game tells only the comb. The tunnel boom: the nose pushes a pressure wave through the tunnel at the speed of sound, and it leaves the far end as a "micro-pressure wave"; the game says the nose "squeezed the air" and compares the tunnel to a straw. The older trains had a rounded bullet nose, called "blunt" here; the boom came from those trains and from test trains, and the game tells it as one train\'s problem. The engineers shot bullet-shaped models into a pipe, dropped shapes into water and used computer models; the game tells the pipe test.',
+    'Toys and made-up numbers: the "test the edges" toy shows big and tiny swirls as simple curls; real air is far messier. The "push the train in" toy shows the air as dots that crowd together over four taps; the real pressure wave races ahead of the train. The "three noses" toy compares a flat, a round and a beak nose; the real tests used many shapes, and nobody built a flat-nosed bullet train. Made up for the math: 85 minutes at the window, a 45-foot school bus (large school buses are about 35 to 45 feet long), a freight train of 47 cars, 7 friends making 5 splashes each, 9 photos of each bird, and the three-train race. Left out: the train\'s name, the company, and that these trains are now being retired.'
+  ],
+  sources: [
+    { t: 'Trellis (GreenBiz): How one engineer\'s birdwatching made Japan\'s bullet train better', u: 'https://trellis.net/article/how-one-engineers-birdwatching-made-japans-bullet-train-better' },
+    { t: 'Web Japan, Japan Atlas: The 500 Series bullet trains', u: 'https://web-japan.org/atlas/technology/tec08.html' },
+    { t: 'Audubon Magazine: The silent flight of owls, explained', u: 'https://www.audubon.org/magazine/silent-flight-of-owls-explained' },
+    { t: 'Gigazine: The leading car of the Shinkansen changed shape to counter the tunnel boom', u: 'https://gigazine.net/gsc_news/en/20171110-shinkansen-500-series-biomimetics' },
+    { t: 'Wikipedia: 500 Series Shinkansen', u: 'https://en.wikipedia.org/wiki/500_Series_Shinkansen' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', TAN = '#D9B98A', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#A9AEC2', DARK = '#3A3F63', CREAM = '#FFF6DD', STONE = '#CFC8B8', SEA = '#4A90D9', GRASS = '#9CCB8B', HILL = '#7DB36E', TEAL = '#2AA7B8', ORANGE = '#F08A3C', SKIN = '#F1C9A5', AIR = '#5B8DEF';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function kid(x, y, color, up, k, q){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up, q)+'</g>'; }
+  function ground(y, color){ return '<rect y="'+y+'" width="640" height="'+(300-y)+'" fill="'+(color||GRASS)+'"/>'; }
+  function rail(y, x1, x2){ return line(x1 === undefined ? 0 : x1, y, x2 === undefined ? 640 : x2, y, 5, DARK); }
+  /* a train seen from the side: back end at x, wheels on the line y, body len long, then the nose (flat, round or beak) */
+  function train(x, y, len, nose, col){
+    const t = y - 50, b = y - 6, x1 = x + len; col = col || WHITE;
+    let d = 'M'+x+' '+b+'L'+x+' '+(t + 8)+'Q'+x+' '+t+' '+(x + 8)+' '+t+'L'+x1+' '+t;
+    if(nose === 'flat') d += 'L'+x1+' '+b;
+    else if(nose === 'round') d += 'Q'+(x1 + 34)+' '+(t + 2)+' '+(x1 + 36)+' '+b;
+    else d += 'Q'+(x1 + 60)+' '+(t + 6)+' '+(x1 + 118)+' '+(b - 6)+'Q'+(x1 + 124)+' '+b+' '+(x1 + 112)+' '+b;
+    let s = '<path d="'+d+'z" fill="'+col+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<rect x="'+(x + 2)+'" y="'+(b - 14)+'" width="'+(len - 4)+'" height="6" fill="'+BLUE+'"/>';
+    for(let wx = x + 14; wx + 20 <= x1 - 6; wx += 32) s += '<rect x="'+wx+'" y="'+(t + 10)+'" width="20" height="12" rx="3" fill="'+DARK+'"/>';
+    for(let wx = x + 22; wx <= x1 - 10; wx += 46) s += '<circle cx="'+wx+'" cy="'+(y - 5)+'" r="5" fill="'+DARK+'"/>';
+    return s;
+  }
+  /* a hill with a tunnel through it: the hill sits on the line y, the tunnel mouth shows at both ends */
+  function hill(x1, x2, y, h){ return '<path d="M'+(x1 - 30)+' '+y+'Q'+((x1 + x2)/2)+' '+(y - h*2)+' '+(x2 + 30)+' '+y+'z" fill="'+HILL+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'; }
+  function tube(x1, x2, y){ return '<rect x="'+x1+'" y="'+(y - 62)+'" width="'+(x2 - x1)+'" height="62" fill="#E7E9F2" stroke="'+INK+'" stroke-width="3"/>'; }
+  function burst(x, y, r, color){ let d = ''; for(let i = 0; i < 16; i++){ const a = i*Math.PI/8, q = i % 2 ? r*0.55 : r; d += (i ? 'L' : 'M')+(x + Math.cos(a)*q).toFixed(1)+' '+(y + Math.sin(a)*q).toFixed(1); } return '<path d="'+d+'z" fill="'+(color||GOLD)+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'; }
+  function swirl(x, y, r, color){ return '<path d="M'+(x + r)+' '+y+'a'+r+' '+r+' 0 1 1 '+(-r)+' '+(-r)+'a'+(r*0.55)+' '+(r*0.55)+' 0 1 1 '+(-r*0.2)+' '+(r*1.05)+'" fill="none" stroke="'+(color||AIR)+'" stroke-width="'+(r > 12 ? 4 : 2.5)+'" stroke-linecap="round"/>'; }
+  function wind(x, y, w){ return '<path d="M'+x+' '+y+'h'+w+'m-10 -7l10 7l-10 7" fill="none" stroke="'+AIR+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function house(x, y, col){ return '<rect x="'+x+'" y="'+(y - 34)+'" width="44" height="34" fill="'+(col||CREAM)+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M'+(x - 6)+' '+(y - 34)+'L'+(x + 22)+' '+(y - 58)+'L'+(x + 50)+' '+(y - 34)+'z" fill="'+RED+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><rect x="'+(x + 16)+'" y="'+(y - 18)+'" width="12" height="18" fill="'+BROWN+'"/>'; }
+  function noise(x, y, k){ let s = ''; for(let i = 1; i <= 3; i++) s += '<path d="M'+(x + i*14*k)+' '+(y - i*12*k)+'q'+(10*k)+' '+(i*12*k)+' 0 '+(i*24*k)+'" fill="none" stroke="'+RED+'" stroke-width="4" stroke-linecap="round"/>'; return s; }
+  /* our own simple owl, standing with feet at (x, y) */
+  function owl(x, y, k){
+    return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round">'
+      + '<path d="M-22 -86L-14 -70M22 -86L14 -70" stroke-width="5" stroke-linecap="round"/>'
+      + '<ellipse cx="0" cy="-42" rx="30" ry="40" fill="'+BROWN+'"/><ellipse cx="0" cy="-30" rx="17" ry="24" fill="'+TAN+'"/>'
+      + '<ellipse cx="-27" cy="-36" rx="9" ry="24" fill="#6E4722"/><ellipse cx="27" cy="-36" rx="9" ry="24" fill="#6E4722"/>'
+      + '<circle cx="-11" cy="-60" r="10" fill="'+WHITE+'"/><circle cx="11" cy="-60" r="10" fill="'+WHITE+'"/><circle cx="-11" cy="-60" r="4.5" fill="'+INK+'"/><circle cx="11" cy="-60" r="4.5" fill="'+INK+'"/>'
+      + '<path d="M-5 -52L5 -52L0 -42z" fill="'+GOLD+'"/><path d="M-12 -2v6M-6 -2v6M6 -2v6M12 -2v6" stroke="'+GOLD+'" stroke-width="3.5" stroke-linecap="round"/></g>';
+  }
+  /* our own simple kingfisher: the middle of its body at (x, y), beak pointing right; rot turns it */
+  function fisher(x, y, k, rot){
+    return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+') scale('+(k||1)+')" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round">'
+      + '<path d="M-26 -4L-48 -12L-46 6z" fill="'+BLUE+'"/><ellipse cx="-4" cy="0" rx="28" ry="17" fill="'+ORANGE+'"/><path d="M-30 -2Q-6 -26 24 -8Q0 -2 -30 4z" fill="'+TEAL+'"/>'
+      + '<path d="M30 -12L84 -3L30 4z" fill="'+DARK+'"/><circle cx="24" cy="-6" r="14" fill="'+TEAL+'"/><circle cx="29" cy="-9" r="3.5" fill="'+INK+'" stroke="none"/></g>';
+  }
+  /* the roof arm: it stands on the roof line y at x and touches the wire at y - 120; teeth = little teeth on it */
+  function arm(x, y, teeth){
+    let s = line(x - 40, y, x + 10, y - 60, 9, DARK) + line(x + 10, y - 60, x - 30, y - 114, 9, DARK) + '<rect x="'+(x - 80)+'" y="'+(y - 124)+'" width="100" height="12" rx="6" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    if(teeth){ for(let i = 0; i < 6; i++) s += '<path d="M'+(x - 78 + i*16)+' '+(y - 123)+'l7 -15l7 15z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>'; }
+    return s;
+  }
+  function roofBase(y){ return '<path d="M0 300V'+(y + 10)+'Q320 '+(y - 14)+' 640 '+(y + 10)+'V300z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/><path d="M0 '+(y + 44)+'Q320 '+(y + 22)+' 640 '+(y + 44)+'" fill="none" stroke="'+BLUE+'" stroke-width="8"/>'; }
+  function wire(y){ return line(0, y, 640, y, 4, INK) + A.text(600, y - 10, 16, 'wire', INK); }
+
+  /* toy 1 picture: m = 0 not tried, 1 smooth edge, 2 owl comb, 3 roof arm with teeth */
+  function wingPic(m){
+    let s = '';
+    if(m === 0) return owl(320, 250, 1.9) + A.text(320, 284, 18, 'Pick an edge. The wind comes from the left.', INK);
+    s += wind(30, 90, 90) + wind(20, 150, 100) + wind(30, 210, 90);
+    if(m === 1 || m === 2){
+      s += A.text(110, 44, 17, m === 1 ? 'a plain feather' : 'an owl feather', INK);
+      /* one big feather, standing up, its front edge to the wind */
+      s += '<path d="M250 262Q170 150 250 34Q300 150 250 262z" fill="'+(m === 1 ? GRAY : BROWN)+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + line(250, 262, 250, 40, 3, INK);
+      if(m === 2){ for(let i = 0; i < 9; i++){ const yy = 70 + i*21, xx = 250 - 40*Math.sin((yy - 34)/228*Math.PI) - 1; s += '<path d="M'+xx.toFixed(1)+' '+(yy - 7)+'l-18 7l18 7z" fill="'+TAN+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>'; } }
+    }
+    if(m === 1){ s += swirl(370, 100, 34) + swirl(450, 190, 38) + swirl(540, 110, 30) + A.text(470, 282, 30, 'WHOOSH!', RED) + A.tag(330, 14, 290, 'Smooth edge: big swirls, loud'); }
+    if(m === 2){ for(let i = 0; i < 9; i++) s += swirl(330 + (i % 3)*70 + (i > 5 ? 20 : 0), 80 + Math.floor(i / 3)*62, 9); s += A.text(480, 282, 26, 'shh...', GREEN) + A.tag(330, 14, 290, 'Owl comb: tiny swirls, quiet') + A.text(180, 284, 16, 'the comb', INK) + line(196, 268, 214, 240, 2.5, INK); }
+    if(m === 3){
+      s += roofBase(250) + wire(118) + arm(300, 250, true);
+      for(let i = 0; i < 6; i++) s += swirl(370 + (i % 3)*70, 150 + Math.floor(i / 3)*50, 9);
+      s += A.text(500, 104, 26, 'shh...', GREEN) + A.tag(310, 14, 310, 'Roof arm with teeth: quiet, too') + A.text(214, 96, 16, 'teeth', INK);
+    }
+    return s;
+  }
+  /* toy 2 picture: c = pushes (0 to 4). The air in the tunnel is 10 dots; they crowd together */
+  function squeezePic(c){
+    const y = 236, x1 = 170, x2 = 520, front = [120, 215, 300, 380, 450][c];
+    let s = ground(y) + hill(x1, x2, y, 96) + tube(x1, x2, y) + rail(y);
+    s += train(front - 36 - 150, y, 150, 'round');
+    const gap = x2 - 14 - (front + 12);
+    for(let i = 0; i < 10; i++){ const dx = front + 12 + gap*(i + 0.5)/10; s += '<circle cx="'+Math.max(dx, x1 + 8).toFixed(1)+'" cy="'+(y - 44 + (i % 2)*24)+'" r="6" fill="'+AIR+'" stroke="'+INK+'" stroke-width="1.5"/>'; }
+    if(c === 4) s += burst(580, y - 36, 52) + A.text(580, y - 30, 16, 'BOOM!', RED);
+    s += A.tag(20, 14, 250, ['The air has lots of room.', 'The nose shoves the air.', 'The air gets squeezed.', 'Squeezed tighter!', 'It bursts out the end!'][c]);
+    s += A.text(345, 284, 16, 'Blue dots = the air in the tunnel', INK);
+    return s;
+  }
+  /* toy 3 picture: m = 0 not tried, 1 flat, 2 round, 3 beak */
+  function nosePic(m){
+    const y = 236, x1 = 290, x2 = 500;
+    let s = ground(y) + hill(x1, x2, y, 90) + tube(x1, x2, y) + rail(y);
+    if(m === 0) return s + A.text(150, 150, 18, 'Pick a nose shape.', INK) + A.text(150, 176, 18, 'Which one is quiet?', INK);
+    const kind = ['', 'flat', 'round', 'beak'][m], len = m === 3 ? 150 : 200;
+    s += train(m === 3 ? 60 : 100, y, len, kind);
+    if(m === 1) s += burst(566, y - 44, 68) + A.text(566, y - 37, 21, 'BOOM!', RED);
+    if(m === 2) s += burst(560, y - 36, 46, '#F7D36B') + A.text(560, y - 31, 15, 'Boom', RED);
+    if(m === 3) s += '<circle cx="545" cy="'+(y - 34)+'" r="12" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/>' + A.text(585, y - 28, 17, 'puff', GREEN);
+    s += A.tag(20, 14, 300, ['', 'Flat nose: shoves the air. Loud!', 'Round nose: still a boom.', 'Beak nose: slides in. Quiet!'][m]);
+    return s;
+  }
+
+  window.SCENES = {
+    loud(){
+      let s = A.sun(580, 50) + ground(236) + rail(236);
+      s += train(30, 236, 300, 'round') + noise(380, 190, 1.5);
+      s += house(500, 236) + house(570, 236, '#DDEBFF') + kid(450, 290, RED, true, 1.7) + kid(540, 292, BLUE, true, 1.5);
+      s += A.tag(20, 16, 130, 'Too LOUD!') + A.tag(60, 120, 250, 'Each car: about 82 feet long');
+      return A.frame(s);
+    },
+    roof(){
+      let s = roofBase(250) + wire(118) + arm(300, 250, false);
+      s += wind(20, 150, 110) + wind(40, 200, 100) + swirl(400, 170, 30) + swirl(490, 200, 34) + swirl(560, 150, 26);
+      s += A.text(480, 96, 34, 'ROAR!', RED) + A.tag(20, 16, 200, 'On top of the train');
+      s += A.text(150, 96, 17, 'pantograph', INK) + line(196, 100, 246, 126, 2.5, INK) + A.text(110, 240, 17, 'the roof', INK);
+      return A.frame(s);
+    },
+    teeth(){
+      let s = roofBase(250) + wire(118) + arm(300, 250, true);
+      s += wind(20, 150, 110) + wind(40, 200, 100);
+      for(let i = 0; i < 6; i++) s += swirl(360 + (i % 3)*52, 156 + Math.floor(i / 3)*46, 9);
+      s += owl(570, 240, 1.25) + A.text(470, 96, 26, 'shh...', GREEN) + A.tag(20, 16, 220, 'Tiny teeth, tiny swirls');
+      s += A.text(170, 96, 17, 'teeth', INK) + line(196, 100, 232, 122, 2.5, INK);
+      return A.frame(s);
+    },
+    boom(){
+      const y = 236;
+      let s = ground(y) + hill(150, 400, y, 100) + '<path d="M150 '+y+'v-40q0 -22 22 -22t22 22v40z" fill="'+INK+'"/><path d="M356 '+y+'v-40q0 -22 22 -22t22 22v40z" fill="'+INK+'"/>' + rail(y);
+      s += train(-70, y, 200, 'round') + burst(450, y - 44, 58) + A.text(450, y - 38, 18, 'BOOM!', RED);
+      s += house(540, y) + house(590, y, '#DDEBFF');
+      s += line(404, 268, 560, 268, 3, INK, '8 7') + A.text(482, 290, 16, 'heard 400 meters away', INK) + A.tag(20, 16, 300, 'In one end, BOOM out the other');
+      return A.frame(s);
+    },
+    dive(){
+      let s = '<rect y="170" width="640" height="130" fill="'+SEA+'"/>' + line(0, 170, 640, 170, 3, INK);
+      s += '<path d="M0 60h130" stroke="'+BROWN+'" stroke-width="12" stroke-linecap="round"/>' + fisher(90, 36, 0.8, 20);
+      s += '<path d="M150 60Q300 60 318 120" fill="none" stroke="'+INK+'" stroke-width="2.5" stroke-dasharray="7 7"/>';
+      s += fisher(320, 110, 1.15, 90);
+      s += '<path d="M300 168q-8 -14 -14 -4M340 168q8 -14 14 -4" fill="none" stroke="'+WHITE+'" stroke-width="3.5" stroke-linecap="round"/>';
+      s += '<g stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="330" cy="250" rx="26" ry="11" fill="'+GOLD+'"/><path d="M356 250l18 -11v22z" fill="'+GOLD+'"/><circle cx="314" cy="247" r="2.5" fill="'+INK+'"/></g>';
+      s += A.tag(400, 16, 220, 'Almost no splash!') + A.text(520, 120, 18, 'thin air', INK) + A.text(520, 230, 18, 'thick water', WHITE) + A.text(196, 140, 17, 'long, pointed beak', INK) + line(262, 146, 306, 168, 2.5, INK);
+      return A.frame(s);
+    },
+    beak(){
+      const y = 236;
+      let s = A.sun(70, 52) + ground(y) + hill(-60, 150, y, 96) + '<path d="M106 '+y+'v-40q0 -22 22 -22t22 22v40z" fill="'+INK+'"/>' + rail(y);
+      s += train(130, y, 270, 'beak') + fisher(470, 110, 0.8, 0);
+      s += house(560, y) + kid(540, 290, GREEN, false, 1.6);
+      s += A.tag(190, 16, 90, '1997') + A.tag(300, 16, 230, '186 miles an hour') + A.tag(150, 120, 100, '16 cars') + A.text(470, 282, 17, 'beak nose', INK) + line(470, 264, 480, 232, 2.5, INK) + A.text(250, 282, 20, 'No boom!', GREEN);
+      return A.frame(s);
+    },
+    bath(){
+      let s = '<rect width="640" height="300" fill="'+CREAM+'"/>';
+      s += '<path d="M40 150h560v90q0 40 -40 40h-480q-40 0 -40 -40z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><path d="M48 172h544v66q0 34 -34 34h-476q-34 0 -34 -34z" fill="'+SEA+'"/>';
+      /* a flat hand, slapping down */
+      s += '<g stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"><rect x="110" y="140" width="120" height="26" rx="12" fill="'+SKIN+'"/><rect x="150" y="70" width="34" height="76" rx="12" fill="'+SKIN+'"/></g>';
+      s += '<path d="M96 168q-26 -40 -40 -8M100 160q-8 -44 -30 -40M244 168q26 -40 40 -8M240 160q8 -44 30 -40" fill="none" stroke="'+SEA+'" stroke-width="5" stroke-linecap="round"/>';
+      s += A.text(170, 50, 26, 'SPLASH!', RED) + A.text(170, 226, 18, 'flat hand', WHITE);
+      /* a pointed hand, sliding in */
+      s += '<g stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"><path d="M446 70h38v70l-19 62l-19 -62z" fill="'+SKIN+'"/></g>';
+      s += '<path d="M440 170q-6 -8 -12 -2M490 170q6 -8 12 -2" fill="none" stroke="'+WHITE+'" stroke-width="3.5" stroke-linecap="round"/>';
+      s += A.text(465, 50, 24, 'plip', GREEN) + A.text(465, 250, 18, 'beak hand', WHITE);
+      s += A.text(320, 110, 22, 'or', INK);
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    wing: {
+      title: 'Your turn: test the edges', cap: 'Change the front edge and watch the swirls. Try all three!', hint: 'Try all three buttons.',
+      init: three(['Smooth edge', 'Owl comb', 'Roof arm + teeth'], wingPic, [
+        'Pick an edge.',
+        'A smooth edge lets the wind roll into big swirls. Big swirls are loud: WHOOSH!',
+        'The owl\'s comb chops the wind into tiny swirls. Tiny swirls are quiet.',
+        'Tiny teeth on the roof arm do the same job. The roar is gone!'])
+    },
+    squeeze: {
+      title: 'Your turn: push the train in', cap: 'Each tap pushes the train deeper into the tunnel. Watch the blue dots!', hint: 'Keep tapping until the train is deep in the tunnel.',
+      init: counter(4, squeezePic, c => c < 4 ? 'Push the train' : 'Done!', c => [
+        'The blue dots are the air in the tunnel. Push the train in!',
+        'The blunt nose shoves the air ahead of it.',
+        'The air has less room. It gets squeezed.',
+        'Squeezed tighter and tighter!',
+        'BOOM! The squeezed air bursts out the far end.'][c])
+    },
+    noses: {
+      title: 'Your turn: try three noses', cap: 'Change the nose and listen at the far end of the tunnel. Try all three!', hint: 'Try all three buttons.',
+      init: three(['Flat nose', 'Round nose', 'Beak nose'], nosePic, [
+        'Pick a nose shape.',
+        'A flat nose shoves all the air at once. A giant BOOM!',
+        'A round nose is a bit better. But it still makes a boom.',
+        'A long beak nose pushes the air aside little by little. Just a puff!'])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
