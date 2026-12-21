@@ -312,6 +312,19 @@
       "riddle": "an owl",
       "golden": "3 x 9",
       "pw": "bmlhclQgcmVoc2lmZ25pSyBoc3VIIGhzdUg="
+    },
+    {
+      "n": 25,
+      "code": "LDK-025",
+      "date": "2026-12-21",
+      "week": "2026-W52",
+      "title": "The Sunbeam That Comes Once a Year",
+      "path": "e/025/",
+      "theme": "Traditions around the world",
+      "topic": "How people mark the shortest day of the year: the 5,200-year-old mound of Newgrange in Ireland, whose stone window lets a sunbeam down a 62-foot tunnel into a dark room for 17 minutes around the winter solstice (seen by Michael O'Kelly on December 21, 1967), why a winter day is short (Earth's tilt), and the rice balls of Dongzhi in China and the pomegranates of Yalda night in Iran",
+      "riddle": "the night",
+      "golden": "3 x 8",
+      "pw": "c21hZWJudVMgeWthZW5TIHlwZWVsUyBuZWV0bmV2ZVM="
     }
   ],
   "weeks": {
@@ -319,6 +332,7 @@
     "2026-W48": "ZW5vYm1vclQgZWxkb29OIGduaXplZW5T",
     "2026-W49": "b296YUsgZWxmZmFXIGduaWxnZ3VK",
     "2026-W50": "YWJ1VCBsZXp0ZXJQIGduaWxibXVU",
-    "2026-W51": "b2dub0IgbGVnYUIgZ25pbGdnaVc="
+    "2026-W51": "b2dub0IgbGVnYUIgZ25pbGdnaVc=",
+    "2026-W52": "b2puYUIgbmlmZnVNIGduaXB1Y2NpSA=="
   }
 }

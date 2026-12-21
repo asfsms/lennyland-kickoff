@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #25 · The Sunbeam That Comes Once a Year</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 25: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 25, code: 'LDK-025', date: '2026-12-21', week: '2026-W52',
+  title: 'The Sunbeam That Comes Once a Year',
+  theme: 'Traditions around the world',
+  pw: 'c21hZWJudVMgeWthZW5TIHlwZWVsUyBuZWV0bmV2ZVM=',
+  lede: 'Brr! It is the shortest day of the year. An old story said that on this one morning, the sun sneaks into a dark stone room. Was it TRUE?',
+  guess: { q: 'Once a year, a sunbeam lights up a dark stone room. How many minutes does the light stay?', answer: 17, close: 3 },
+  pages: [
+    { scene: 'mound',  text: 'The room hides inside a giant grass mound in Ireland. Farmers built it about 5,200 years ago. That is older than the pyramids! A ring of 97 giant stones goes around it.',
+      quick: { q: 'The ring has 97 giant stones. If you have counted 58 of them, how many are left to count?', expr: '97 − 58 =', answer: 39,
+               hint: 'Start with the ones. You cannot take 8 from 7, so trade one ten for ten ones.', fb: '[[97 − 58 = 39]] stones to go. Keep counting!' } },
+    { scene: 'box',    text: 'In the 1960s, Michael O\'Kelly and his team dug there. Above the door they found a stone window. A window over a door? Odd! An old {legend|An old story that people pass on. Nobody knows for sure if it is true.} said sunlight fills the room on the shortest day.' },
+    { toy: 'tilt',     text: 'The shortest day is the winter {solstice|The shortest day of the year. In New York it comes on December 21 or 22.}. Why is it short? Earth is {tilted|Leaning to one side, not standing straight up.}. In winter, our part leans away from the sun. Your turn: change the month!' },
+    { scene: 'wait',   text: 'So on December 21, 1967, O\'Kelly went into the room before sunrise. It was pitch dark. He waited. And waited.' },
+    { toy: 'beam',     text: 'Outside, the sun peeked over a far hill. The tunnel to the room is 62 feet long. Your turn: bring the sunbeam in!' },
+    { scene: 'lit',    text: 'A thin beam slid through the stone window and down the tunnel. It crossed the floor, and the dark room glowed gold! It lasted only **17** minutes. The old story was TRUE.', guessBack: true,
+      quick: { q: 'The beam shines for 17 minutes. If you first waited 45 minutes in the dark, how many minutes is that in all?', expr: '45 + 17 =', answer: 62,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[45 + 17 = 62]] minutes. Worth the wait!' } },
+    { toy: 'aim',      text: 'How did the builders do it, with no clocks and no {compass|A tool with a needle that points north.}? The sun rises in a new spot as the year goes by. Your turn: aim the tunnel!' },
+    { scene: 'rice',   text: 'Why this day? After it, the days grow longer. The sun is coming back! People all over the world mark it. In China, families share round rice balls or dumplings at {Dongzhi|A winter festival in China. The name means "winter arrives".}.' },
+    { scene: 'yalda',  text: 'In Iran, families stay up late on {Yalda|A festival on the longest night of the year, in Iran and other countries.} night. They read poems and eat pomegranates and watermelon. The red fruit stands for the dawn.' },
+    { scene: 'sunset', text: '**Spot it in New York!** On the shortest day, the sun sets at about 4:30. Watch from a window! Then check for 5 more days. Does it set a tiny bit later?',
+      quick: { q: 'Say 6 friends each watch 5 sunsets. How many sunsets is that?', expr: '5 × 6 =', answer: 30,
+               hint: 'Count by 5s, six times.', fb: '[[5 × 6 = 30]] sunsets. So much orange sky!' },
+      bonus: 'Bonus fact: Thousands of people sign up each year to see the sunbeam. A lucky draw picks who gets in!' }
+  ],
+  riddle: { q: 'I come when the sun goes down, and I keep changing my size. In June I am short. In December I am long. When the day is at its shortest, I am at my longest. What am I?', accept: ['night', 'nite', 'nigt', 'niht', 'nihgt', 'dark'], answer: 'the night',
+            hint: 'A day has two parts. When the light part shrinks, which part grows?', explain: 'The night! On the shortest day, the sun is up for the fewest hours, so the night is the longest of the whole year.' },
+  shots: {
+    1: { q: 'Why is a winter day so short?',
+         opts: ['The sun moves farther away from Earth', 'Earth spins faster in winter', 'Earth is tilted, and our part leans away from the sun', 'The sun gets sleepy in the cold'], a: 2,
+         hint: 'Think about the toy with the months. What did the Earth do in December?', fb: 'Earth is tilted. In winter our part leans away from the sun, so the sun makes a low, short trip across the sky.' },
+    2: { q: 'How did the builders get the sunbeam to reach the room on the shortest day?',
+         opts: ['They aimed the tunnel at the spot where the sun rises that day', 'They used a compass to point the tunnel north', 'They put a shiny mirror by the door', 'They made the room with a hole in the roof'], a: 0,
+         hint: 'Think about the toy where you aimed the tunnel. Which way worked?', fb: 'The sun rises in a different spot as the year goes by. The builders aimed the tunnel at the shortest-day sunrise.' },
+    order: { q: 'How did it happen? Tap the cards in order, from first to last.',
+             cards: ['Farmers build a giant mound with a tunnel.', 'Diggers find a stone window above the door.', 'O\'Kelly waits in the dark room before sunrise.', 'A sunbeam slides down the tunnel.', 'The room glows gold for 17 minutes.'],
+             hint: 'The mound is very old. The diggers came much later, and the glow came last.', fb: 'The mound, then the stone window, the wait in the dark, the sunbeam in the tunnel, and at last the golden glow.' },
+    math: { q: 'On the shortest day, New York gets 555 minutes of daylight. Say 372 of them go by while you are at school. How many minutes of daylight are left?',
+            stack: ['555', '− 372'], answer: 183,
+            hint: 'Start with the ones. In the tens, you cannot take 7 from 5, so trade one hundred for ten tens.',
+            fb: '[[555 − 372 = 183]] minutes left. Run outside!' },
+    coach: { q: 'You are the coach! Tell your team: Why is the shortest day a day that people all over the world mark?', starter: 'People mark the shortest day because...',
+             ideas: ['the day is short because Earth is tilted and in winter our part leans away from the sun', 'after the shortest day the days grow longer again, so the sun is coming back, and people mark it with a sunbeam mound, rice balls or a late night with red fruit'],
+             rubric: ['I said our part of Earth leans away from the sun in winter.', 'I said the days grow longer after the shortest day.', 'I said how people mark it (the sunbeam room, Dongzhi or Yalda).'],
+             model: 'The shortest day comes because Earth is tilted and our part leans away from the sun. After that day the days get longer, so the sun is coming back. That is why people built the sunbeam room, and why families eat rice balls or stay up late with red fruit.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! At its widest, the mound is 279 feet across. The tunnel is 62 feet long. How many feet is that in all?', stack: ['279', '+ 62'], answer: 341,
+        hint: 'Start with the ones: [[9 + 2 = 11]]. Write the 1 and carry 1 ten.', fb: '[[279 + 62 = 341]] feet.' },
+      { kind: 'tap', q: 'Brain teaser! A sunbeam creeps along the floor. It reaches 3 feet, then 6, then 9, then 12. What comes next?', opts: ['13 feet', '14 feet', '15 feet', '18 feet'], a: 2,
+        hint: 'How big is each jump? Count it on your fingers.', fb: '15 feet! The beam jumps 3 feet each time.' }
+    ],
+    golden: { q: 'On Yalda night, say 8 cousins each eat 3 slices of watermelon. How many slices is that?', expr: '3 × 8 =', answer: 24,
+              hint: 'Start from [[3 × 4]]. Then double it.', fb: '[[3 × 8 = 24]] slices. GOAL!' }
+  },
+  lesson: 'Today\'s story, "The Sunbeam That Comes Once a Year": Newgrange is a giant grass mound in Ireland. Stone Age farmers built it about 5,200 years ago, before the pyramids. It is 279 feet across at its widest, and 97 giant stones ring it. A tunnel 62 feet long leads to a dark room inside. In the 1960s Michael O\'Kelly and his team dug there and found a stone window above the door. An old legend said sunlight fills the room on the shortest day. On December 21, 1967, O\'Kelly waited in the dark room before sunrise. A thin sunbeam came through the stone window, down the tunnel and across the floor. The light lasted 17 minutes. The shortest day is the winter solstice. It is short because Earth is tilted and in winter our part leans away from the sun. The sun rises in a different spot through the year, and the builders aimed the tunnel at the shortest-day sunrise. After the solstice the days grow longer. In China families eat rice balls or dumplings at Dongzhi. In Iran families stay up late on Yalda night with poems, pomegranates and watermelon.',
+  chips: ['Why is today so short?', 'How did the sunbeam get in?', 'Who built the mound?', 'What is Dongzhi?', 'What is Yalda night?'],
+  helperQA: [
+    { q: 'Why is today so short?', a: 'Earth is tilted. In winter our part leans away from the sun, so the sun makes a low, short trip across the sky.' },
+    { q: 'How did the sunbeam get in?', a: 'The tunnel points at the spot where the sun rises on the shortest day. The light comes in through a stone window above the door.' }
+  ],
+  dinner: [
+    'A mound in Ireland that is older than the pyramids lets a sunbeam into its dark room around the shortest day of the year, for just 17 minutes.',
+    'A winter day is short because Earth is tilted, and in winter our part leans away from the sun.',
+    'On the longest night, families in Iran stay up late with pomegranates and watermelon, and families in China share rice balls or dumplings.'
+  ],
+  notes: [
+    'The mound is Newgrange in the Boyne Valley, Ireland, built by Stone Age (Neolithic) farmers about 3200 BC, before Stonehenge and the pyramids of Giza. Left out for children: it is a passage tomb, a place where the builders laid their dead to rest. The game calls it a mound with a room. Michael J. O\'Kelly of University College Cork led the dig and repair from 1962 to 1975. The "stone window" is the roof-box above the entrance, uncovered in 1963. The game gives O\'Kelly no words or thoughts.',
+    'Where sources differ: the mound is not a perfect circle, and its width is given as 76 to 85 meters; 279 feet (85 meters) is "at its widest". The passage is 19 meters (62 feet) in most sources and 17 in one. One site says O\'Kelly stood alone in the room in 1967 and the national museum says "O\'Kelly and his team", so the game does not say he was alone. Sources agree the light lasts about 17 minutes, starting around 9 in the morning; the game gives no clock time. The beam does not come on one day only: it enters at dawn from about December 19 to 23. The title says "once a year" and the riddle says "when winter turns". The old local tradition is from the museum\'s account: people said the room filled with sunlight at the winter solstice, but nobody had seen it.',
+    'The 2026 winter solstice is on Monday, December 21, at 3:50 p.m. in New York. That day the sun rises there at about 7:17 and sets at about 4:32, which makes 9 hours 15 minutes, or 555 minutes, of daylight. Sunsets in New York are already creeping later by then (the earliest sunset comes in early December), so a child who checks over five days can see about three minutes of change. Dongzhi means "winter\'s arrival"; families eat tangyuan (sticky rice balls) or dumplings, depending on the part of China. Yalda is kept in Iran and in other countries such as Afghanistan and Azerbaijan; families read poets such as Hafez, and the red of the fruit stands for dawn and life.',
+    'Toys and made-up numbers: the "change the month" toy shows about 15, 12 and 9 hours of daylight for New York in June, March and December, and draws March with the Earth standing straight, because then the tilt points neither toward the sun nor away from it. The "bring the sunbeam in" toy counts the 62-foot tunnel by tens to "about 60 feet"; in the toy the beam creeps deeper with each tap as the sun climbs, but the real beam reaches the room soon after sunrise and then widens and narrows. The "aim the tunnel" toy shows three sunrise spots on the horizon, looking east; how the builders found the spot is not known, and the game only says they aimed the tunnel there. Made up for the math: 58 stones counted, a 45-minute wait, 6 friends and 5 sunsets, 372 minutes at school, the beam creeping 3 feet at a time, and 8 cousins with 3 slices each. The lucky draw in the bonus fact is free; it drew more than 16,000 entries in 2025 and about 30,000 in some earlier years, so the game says \"thousands\".'
+  ],
+  sources: [
+    { t: 'National Museum of Ireland: The winter solstice at Newgrange', u: 'https://museum.ie/en-IE/Collections-Research/Irish-Antiquities-Division-Collections/Irish-Antiquities-Articles/The-Winter-solstice-at-Newgrange' },
+    { t: 'RTE Brainstorm: How the Newgrange winter solstice light show was discovered', u: 'https://www.rte.ie/brainstorm/2025/1219/1549633-newgrange-winter-solstice-light-show-sunrise-discovery-michael-j-okelly' },
+    { t: 'Newgrange.com: Newgrange, World Heritage Site', u: 'https://www.newgrange.com/' },
+    { t: 'World History Encyclopedia: Newgrange', u: 'https://www.worldhistory.org/Newgrange/' },
+    { t: 'NPR: Winter solstice celebrations around the world', u: 'https://www.npr.org/2023/12/21/1220925326/winter-solstice-celebrations-around-the-world' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#A9AEC2', DARK = '#3A3F63', CREAM = '#FFF6DD', STONE = '#CFC8B8', SEA = '#4A90D9', GRASS = '#9CCB8B', HILL = '#7DB36E', ORANGE = '#F08A3C', SUN = '#FFD34D', NIGHT = '#141A38', PINK = '#F7B6C8';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function kid(x, y, color, up, k, q){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up, q)+'</g>'; }
+  function ground(y, color){ return '<rect y="'+y+'" width="640" height="'+(300-y)+'" fill="'+(color||GRASS)+'"/>'; }
+  function rays(x, y, r, n){ let s = ''; for(let i = 0; i < n; i++){ const a = i*2*Math.PI/n; s += line((x + Math.cos(a)*(r + 6)).toFixed(1), (y + Math.sin(a)*(r + 6)).toFixed(1), (x + Math.cos(a)*(r + 20)).toFixed(1), (y + Math.sin(a)*(r + 20)).toFixed(1), 4, GOLD); } return s; }
+  function rock(x, y, w, h, col){ return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+(col||GRAY)+'" stroke="'+INK+'" stroke-width="2.5"/>'; }
+
+  /* the mound seen from the front, sitting on the line y */
+  function moundFront(cx, y, w, h){
+    let s = '<path d="M'+(cx - w)+' '+y+'Q'+(cx - w)+' '+(y - h*1.5)+' '+cx+' '+(y - h*1.5)+'Q'+(cx + w)+' '+(y - h*1.5)+' '+(cx + w)+' '+y+'z" fill="'+HILL+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<rect x="'+(cx - w + 14)+'" y="'+(y - 46)+'" width="'+(2*w - 28)+'" height="40" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    for(let x = cx - w + 16; x <= cx + w - 16; x += 31) s += rock(x, y - 2, 15, 11);
+    s += '<rect x="'+(cx - 13)+'" y="'+(y - 44)+'" width="26" height="34" fill="'+INK+'"/><rect x="'+(cx - 12)+'" y="'+(y - 62)+'" width="24" height="10" fill="'+INK+'" stroke="'+STONE+'" stroke-width="3"/>';
+    return s;
+  }
+  /* the mound cut open, seen from the side: door at the left (x1), room at x2; lit = 0..1 how far the beam has come; glow = room lit */
+  function cut(lit, glow, sunY){
+    const y = 236, x1 = 150, x2 = 450;
+    let s = '';
+    if(sunY !== null) s += '<circle cx="60" cy="'+sunY+'" r="26" fill="'+SUN+'" stroke="'+GOLD+'" stroke-width="3"/>';
+    s += ground(y) + '<path d="M40 '+y+'L40 208Q70 190 100 208L100 '+y+'z" fill="'+HILL+'"/>';
+    s += '<path d="M'+x1+' '+y+'Q'+(x1 + 20)+' 70 350 66Q560 70 600 '+y+'z" fill="'+HILL+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    /* tunnel and room */
+    s += '<rect x="'+(x1 + 4)+'" y="'+(y - 40)+'" width="'+(x2 - x1)+'" height="40" fill="'+NIGHT+'" stroke="'+STONE+'" stroke-width="4"/>';
+    s += '<path d="M'+(x2 - 6)+' '+y+'v-70q0 -34 44 -34t44 34v70z" fill="'+(glow ? '#FFE9A0' : NIGHT)+'" stroke="'+STONE+'" stroke-width="4" stroke-linejoin="round"/>';
+    /* the stone window above the door */
+    s += '<rect x="'+(x1 + 4)+'" y="'+(y - 62)+'" width="40" height="16" fill="'+NIGHT+'" stroke="'+STONE+'" stroke-width="4"/>';
+    if(lit > 0){
+      const bx = x1 + 44 + (x2 + 40 - x1 - 44)*lit;
+      s += '<path d="M86 '+(y - 58)+'L'+(x1 + 44)+' '+(y - 54)+'L'+bx.toFixed(0)+' '+(y - 6)+'" fill="none" stroke="'+SUN+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    return s;
+  }
+
+  /* toy 1 picture: m = 0 not tried, 1 June, 2 March, 3 December */
+  function tiltPic(m){
+    let s = '<circle cx="80" cy="150" r="44" fill="'+SUN+'" stroke="'+GOLD+'" stroke-width="3"/>' + rays(80, 150, 44, 12) + A.text(80, 157, 18, 'Sun', INK);
+    const rot = [0, -23, 0, 23][m];
+    s += '<g transform="rotate('+rot+' 250 150)"><circle cx="250" cy="150" r="52" fill="'+SEA+'" stroke="'+INK+'" stroke-width="3"/><path d="M222 122q20 -18 44 -6q10 18 -8 30q-26 6 -36 -24z" fill="'+GREEN+'"/>' + line(250, 84, 250, 216, 4, INK) + '<circle cx="232" cy="128" r="7" fill="'+RED+'" stroke="'+WHITE+'" stroke-width="2"/></g>';
+    s += A.text(250, 244, 16, 'Earth', INK) + A.text(250, 266, 15, 'red dot = New York', RED);
+    if(m === 0) return s + A.text(480, 140, 18, 'Pick a month.', INK) + A.text(480, 166, 18, 'How long is the day?', INK);
+    /* the sun's trip across the New York sky */
+    const h = [0, 150, 100, 52][m], half = [0, 120, 100, 74][m], cx = 480, by = 236;
+    s += '<rect x="340" y="'+by+'" width="290" height="40" fill="'+GRASS+'"/>' + line(340, by, 630, by, 3, INK);
+    s += '<path d="M'+(cx - half)+' '+by+'Q'+cx+' '+(by - 2*h)+' '+(cx + half)+' '+by+'" fill="none" stroke="'+ORANGE+'" stroke-width="4" stroke-dasharray="9 8"/>';
+    s += '<circle cx="'+cx+'" cy="'+(by - h)+'" r="17" fill="'+SUN+'" stroke="'+GOLD+'" stroke-width="3"/>';
+    s += A.skyline(420, m === 3 ? [12, 20, 14, 24, 16] : [26, 40, 30, 48, 34], DARK, by);
+    s += A.text(485, 266, 16, ['', 'A high, long trip', 'A middle trip', 'A low, short trip'][m], INK);
+    s += A.tag(340, 14, 290, ['', 'June: about 15 hours of light', 'March: about 12 hours of light', 'December: about 9 hours of light'][m]);
+    s += A.text(170, 40, 16, ['', 'leans toward the sun', 'leans to the side', 'leans away from the sun'][m], INK);
+    return s;
+  }
+  /* toy 2 picture: c = taps (0 to 6) */
+  function beamPic(c){
+    let s = cut(c/6*0.86, false, 232 - c*7);
+    s += A.text(300, 190, 16, 'tunnel', WHITE) + A.text(488, 150, 16, 'room', WHITE) + A.text(84, 120, 16, 'stone window', INK) + line(110, 128, 158, 176, 2.5, INK);
+    s += A.tag(20, 14, 270, c === 0 ? 'The sun is still hiding.' : (c < 6 ? 'The beam is '+(c*10)+' feet in.' : 'About 60 feet: at the room!'));
+    return s;
+  }
+  /* toy 3 picture: m = 0 not tried, 1 aim left, 2 middle, 3 right. We look east from above the mound. */
+  function aimPic(m){
+    const hy = 104, cx = 320, cy = 214, R = 62, spots = [130, 320, 510];
+    let s = '<rect y="'+hy+'" width="640" height="'+(300 - hy)+'" fill="'+GRASS+'"/>' + line(0, hy, 640, hy, 3, INK);
+    s += '<circle cx="130" cy="'+hy+'" r="20" fill="none" stroke="'+DARK+'" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="320" cy="'+hy+'" r="20" fill="none" stroke="'+DARK+'" stroke-width="2.5" stroke-dasharray="5 5"/>';
+    s += '<circle cx="510" cy="'+hy+'" r="22" fill="'+SUN+'" stroke="'+GOLD+'" stroke-width="3"/>' + rays(510, hy, 22, 10);
+    s += '<rect y="'+(hy + 1.5)+'" width="640" height="46" fill="'+GRASS+'"/>' + line(0, hy, 640, hy, 3, INK);
+    s += A.text(130, 66, 15, 'summer sunrise', INK) + A.text(320, 66, 15, 'spring and fall', INK) + A.text(500, 50, 15, 'shortest-day sunrise', INK);
+    s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="'+HILL+'" stroke="'+INK+'" stroke-width="3"/>';
+    if(m === 0) return s + '<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="'+NIGHT+'" stroke="'+STONE+'" stroke-width="4"/>' + A.text(110, 200, 17, 'It is the shortest day.', INK) + A.text(110, 224, 17, 'Aim the tunnel!', INK);
+    const tx = spots[m - 1], dx = tx - cx, dy = hy - cy, d = Math.sqrt(dx*dx + dy*dy), ux = dx/d, uy = dy/d;
+    s += line(cx, cy, (cx + ux*R).toFixed(1), (cy + uy*R).toFixed(1), 17, STONE) + line(cx, cy, (cx + ux*R).toFixed(1), (cy + uy*R).toFixed(1), 10, NIGHT);
+    s += line((cx + ux*(R + 6)).toFixed(1), (cy + uy*(R + 6)).toFixed(1), (cx + ux*(d - 26)).toFixed(1), (cy + uy*(d - 26)).toFixed(1), 2.5, DARK, '6 6');
+    /* the sunbeam from the shortest-day sunrise toward the mound */
+    const sx = 510 - cx, sy = hy - cy, sd = Math.sqrt(sx*sx + sy*sy), vx = sx/sd, vy = sy/sd;
+    if(m === 3){
+      s += line(510, hy, cx, cy, 5, SUN) + '<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="#FFE9A0" stroke="'+STONE+'" stroke-width="4"/>';
+      s += A.tag(20, 14, 290, 'The beam runs down the tunnel!') + A.text(130, 250, 20, 'Gold room!', INK);
+    } else {
+      const ex = cx + vx*(R + 3), ey = cy + vy*(R + 3);
+      s += line(510, hy, ex.toFixed(1), ey.toFixed(1), 5, SUN) + '<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="'+NIGHT+'" stroke="'+STONE+'" stroke-width="4"/>';
+      s += line(ex - 9, ey - 9, ex + 9, ey + 9, 5, RED) + line(ex - 9, ey + 9, ex + 9, ey - 9, 5, RED);
+      s += A.tag(20, 14, 290, 'The beam hits the grass. Miss!') + A.text(130, 250, 20, 'Dark room.', INK);
+    }
+    return s;
+  }
+
+  function fruit(x, y, r){ return '<g stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+RED+'"/><path d="M'+(x - 7)+' '+(y - r - 9)+'l4 9h6l4 -9l-7 5z" fill="'+RED+'"/></g>'; }
+
+  window.SCENES = {
+    mound(){
+      let s = A.sun(570, 50) + ground(236) + moundFront(300, 236, 230, 100);
+      s += kid(585, 288, RED, false, 1.5, true);
+      s += A.tag(20, 16, 250, 'About 5,200 years old') + A.tag(350, 104, 170, '97 giant stones') + A.text(300, 284, 16, 'the door', INK) + line(300, 268, 300, 240, 2.5, INK);
+      return A.frame(s);
+    },
+    box(){
+      let s = '<rect width="640" height="300" fill="'+HILL+'"/><rect x="70" y="60" width="500" height="240" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>';
+      [[110, 150], [200, 176], [110, 270], [210, 280], [430, 100], [520, 80], [440, 190], [540, 150], [430, 270]].forEach(r => { s += rock(r[0], r[1], 13, 9, STONE); });
+      s += '<rect x="262" y="150" width="116" height="150" fill="'+NIGHT+'" stroke="'+GRAY+'" stroke-width="10"/>';
+      s += '<rect x="262" y="76" width="116" height="44" fill="'+NIGHT+'" stroke="'+GRAY+'" stroke-width="10"/>';
+      s += rock(320, 296, 120, 22);
+      s += kid(510, 296, BLUE, false, 2.2, true);
+      s += A.text(150, 104, 17, 'stone window', INK) + line(206, 100, 250, 98, 2.5, INK) + A.text(170, 230, 17, 'door', INK) + line(194, 226, 250, 226, 2.5, INK);
+      s += A.tag(20, 16, 250, 'A window above a door?');
+      return A.frame(s);
+    },
+    wait(){
+      let s = '<rect width="640" height="300" fill="'+NIGHT+'"/>';
+      s += '<path d="M150 300V150Q150 40 320 40T490 150V300z" fill="#0A0E24" stroke="'+DARK+'" stroke-width="8" stroke-linejoin="round"/>';
+      for(let i = 0; i < 7; i++) s += '<rect x="'+(96 + (i % 2)*18)+'" y="'+(70 + i*34)+'" width="40" height="26" rx="8" fill="'+DARK+'"/><rect x="'+(504 - (i % 2)*18)+'" y="'+(70 + i*34)+'" width="40" height="26" rx="8" fill="'+DARK+'"/>';
+      s += kid(320, 290, '#5B6BB5', false, 2.6);
+      s += A.text(320, 110, 22, 'Pitch dark...', '#C9D0F0') + A.tag(20, 16, 200, 'December 21, 1967') + A.text(320, 150, 17, 'waiting for sunrise', '#C9D0F0');
+      return A.frame(s, true);
+    },
+    lit(){
+      let s = cut(1, true, 170);
+      s += kid(506, 236, RED, true, 1.5);
+      s += A.tag(330, 14, 290, 'Gold light for 17 minutes!') + A.text(300, 190, 16, 'tunnel', WHITE) + A.text(84, 120, 16, 'stone window', INK) + line(110, 128, 158, 176, 2.5, INK) + A.text(60, 284, 16, 'sunrise', INK);
+      return A.frame(s);
+    },
+    rice(){
+      let s = '<rect width="640" height="300" fill="'+CREAM+'"/><rect y="210" width="640" height="90" fill="'+BROWN+'"/>' + line(0, 210, 640, 210, 3, INK);
+      /* two round paper lanterns */
+      [90, 560].forEach(x => { s += line(x, 0, x, 40, 3, INK) + '<ellipse cx="'+x+'" cy="74" rx="34" ry="36" fill="'+RED+'" stroke="'+INK+'" stroke-width="3"/><rect x="'+(x - 14)+'" y="34" width="28" height="8" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2"/><rect x="'+(x - 14)+'" y="106" width="28" height="8" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2"/>'; });
+      /* a big bowl of rice balls */
+      s += '<path d="M190 170h260q0 90 -130 90t-130 -90z" fill="'+SEA+'" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><ellipse cx="320" cy="170" rx="130" ry="20" fill="#FBE7C6" stroke="'+INK+'" stroke-width="4"/>';
+      [[250, 164, WHITE], [292, 158, PINK], [334, 164, WHITE], [376, 158, WHITE], [272, 174, WHITE], [314, 176, PINK], [356, 176, WHITE], [398, 170, PINK]].forEach(b => { s += '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="17" fill="'+b[2]+'" stroke="'+INK+'" stroke-width="2.5"/>'; });
+      s += '<path d="M280 120q-12 -16 0 -30q12 -14 0 -30M350 124q-12 -16 0 -30q12 -14 0 -30" fill="none" stroke="'+GRAY+'" stroke-width="4" stroke-linecap="round"/>';
+      s += A.tag(195, 16, 250, 'Dongzhi: winter arrives') + A.text(540, 200, 17, 'round rice balls', INK) + line(466, 188, 424, 174, 2.5, INK);
+      return A.frame(s);
+    },
+    yalda(){
+      let s = '<rect width="640" height="300" fill="#3B2F5C"/>';
+      s += '<rect x="400" y="30" width="200" height="130" rx="8" fill="'+NIGHT+'" stroke="'+CREAM+'" stroke-width="6"/><circle cx="540" cy="76" r="22" fill="#FFF3B8"/><circle cx="440" cy="60" r="2.5" fill="#FFF6C9"/><circle cx="470" cy="120" r="2.5" fill="#FFF6C9"/><circle cx="500" cy="52" r="2.5" fill="#FFF6C9"/>';
+      s += '<rect y="216" width="640" height="84" fill="'+BROWN+'"/>' + line(0, 216, 640, 216, 3, INK);
+      /* pomegranates */
+      s += fruit(110, 200, 30) + fruit(176, 210, 26);
+      /* a slice of watermelon */
+      s += '<path d="M230 226a75 75 0 0 1 150 0z" fill="'+GREEN+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M243 225a62 62 0 0 1 124 0z" fill="'+RED+'"/>';
+      [[280, 206], [305, 190], [330, 206], [305, 214]].forEach(p => { s += '<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="3" ry="5" fill="'+INK+'"/>'; });
+      /* an open book of poems */
+      s += '<g stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"><path d="M430 250l80 -14l80 14v-40l-80 -14l-80 14z" fill="'+WHITE+'"/><path d="M510 196v40"/></g>' + line(446, 222, 496, 214, 2, GRAY) + line(446, 234, 496, 226, 2, GRAY) + line(524, 214, 574, 222, 2, GRAY) + line(524, 226, 574, 234, 2, GRAY);
+      s += A.tag(20, 16, 270, 'Yalda: the longest night') + A.text(140, 270, 16, 'pomegranates', WHITE) + A.text(305, 270, 16, 'watermelon', WHITE) + A.text(510, 276, 16, 'poems', WHITE);
+      return A.frame(s);
+    },
+    sunset(){
+      let s = '<rect width="640" height="300" fill="#F7B267"/><rect width="640" height="110" fill="#F4845F" opacity="0.55"/>';
+      s += '<circle cx="330" cy="206" r="44" fill="'+SUN+'" stroke="'+ORANGE+'" stroke-width="4"/>';
+      s += A.skyline(20, [70, 110, 84, 140, 96, 60, 120, 90, 150, 76, 112], DARK, 236);
+      s += A.skyline(404, [96, 130, 70, 150, 88, 116, 64, 104, 80, 124], DARK, 236);
+      s += '<rect y="236" width="640" height="64" fill="'+INK+'"/>';
+      s += kid(330, 296, RED, true, 1.6);
+      s += A.tag(215, 16, 230, 'Sunset: about 4:30');
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    tilt: {
+      title: 'Your turn: change the month', cap: 'Change the month and watch the Earth lean. Try all three!', hint: 'Try all three buttons.',
+      init: three(['June', 'March', 'December'], tiltPic, [
+        'Pick a month.',
+        'In June, New York leans toward the sun. The sun takes a high, long trip: about 15 hours of light!',
+        'In March, we lean neither way. Day and night are about the same: 12 hours each.',
+        'In December, New York leans away from the sun. The sun takes a low, short trip: about 9 hours of light.'])
+    },
+    beam: {
+      title: 'Your turn: bring the sunbeam in', cap: 'Each tap sends the beam 10 feet deeper. Count by 10s!', hint: 'Keep tapping until the beam reaches the room.',
+      init: counter(6, beamPic, c => c < 6 ? 'Send the beam' : 'Done!', c => c === 0 ? 'The tunnel is dark. Send the beam in!' : (c < 6 ? c*10+' feet down the tunnel...' : 'About 60 feet. The beam is at the room! What will happen?'))
+    },
+    aim: {
+      title: 'Your turn: aim the tunnel', cap: 'It is the shortest day. Point the tunnel at a sunrise spot. Try all three!', hint: 'Try all three buttons.',
+      init: three(['Aim left', 'Aim at the middle', 'Aim right'], aimPic, [
+        'Where should the tunnel point?',
+        'That is where the sun rises in summer. Today the beam misses. The room stays dark.',
+        'That is where the sun rises in spring and fall. Today the beam misses again.',
+        'Yes! That is where the sun rises on the shortest day. The beam runs right down the tunnel.'])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
