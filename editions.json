@@ -325,6 +325,19 @@
       "riddle": "the night",
       "golden": "3 x 8",
       "pw": "c21hZWJudVMgeWthZW5TIHlwZWVsUyBuZWV0bmV2ZVM="
+    },
+    {
+      "n": 26,
+      "code": "LDK-026",
+      "date": "2026-12-22",
+      "week": "2026-W52",
+      "title": "The Ice Machine That Flopped Twice",
+      "path": "e/026/",
+      "theme": "How things work",
+      "topic": "How Frank Zamboni built the first ice resurfacing machine: fixing rink ice by hand took three or four workers about 90 minutes, a sled behind a tractor (1942) and a slipping two-wheel-drive machine flopped, the four-wheel-drive Model A worked in 1949 after 7 years, and how the machine shaves the ice with a blade, lifts the snow with an auger, washes the grooves and lays hot water that freezes smooth",
+      "riddle": "an ice skate",
+      "golden": "4 x 9",
+      "pw": "c3JvdGNhclQgZ25pcHBvbEYgeXJlcHBpbFMgbmV2ZVM="
     }
   ],
   "weeks": {

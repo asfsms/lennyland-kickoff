@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #26 · The Ice Machine That Flopped Twice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 26: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 26, code: 'LDK-026', date: '2026-12-22', week: '2026-W52',
+  title: 'The Ice Machine That Flopped Twice',
+  theme: 'How things work',
+  pw: 'c3JvdGNhclQgZ25pcHBvbEYgeXJlcHBpbFMgbmV2ZVM=',
+  lede: 'Scratch, scrape, bump! Every day, skaters turned a smooth ice rink into a snowy, bumpy mess. And fixing it took FOREVER.',
+  guess: { q: 'Frank wanted ONE machine that could fix bumpy ice. How many years did he work on it before it worked?', answer: 7, close: 1 },
+  pages: [
+    { scene: 'rink',   text: 'Frank Zamboni ran a giant ice rink in California. It had room for 800 skaters! But sharp skates cut {grooves|Long, thin scratches cut into something.} into the ice and scraped up snow.' },
+    { toy: 'oldway',   text: 'The fix was slow. A tractor scraped the ice. Then three or four workers shoveled the snow, sprayed water and waited for it to freeze. Your turn: fix the ice the old way!' },
+    { scene: 'sled',   text: 'In 1942, Frank began to {tinker|To build a thing and fix it again and again until it works.}. Could ONE machine do the whole job? First he pulled a sled behind a tractor. Flop! The ice stayed bumpy, and the snow stayed put.' },
+    { scene: 'slip',   text: 'Next he built a machine that drove itself. Flop again! Only 2 of its 4 wheels pushed, so it slipped. It had no {traction|Grip. It stops wheels and shoes from slipping.}. And its snow box was too small.',
+      quick: { q: 'Each machine has 4 wheels. How many wheels are on 6 machines?', expr: '4 × 6 =', answer: 24,
+               hint: 'Count by 4s, six times.', fb: '[[4 × 6 = 24]] wheels. That is a lot of tires!' } },
+    { toy: 'drive',    text: 'Ice is slippery! How do you get a heavy machine to grip? Frank had one more idea. Your turn: test the wheels!' },
+    { scene: 'modela', text: 'In 1949, it worked at last! The Model A had four pushing wheels, parts from old army trucks and a big wooden snow box. Frank had tinkered for **7** years.', guessBack: true },
+    { scene: 'inside', text: 'How does it work? A sharp {blade|The flat, sharp part of a tool that cuts.} shaves off the bumpy top. The blade weighs 57 pounds! A big screw called an {auger|A big screw that turns to lift or push things.} lifts the snow into a tank.',
+      quick: { q: 'The blade weighs 57 pounds and its carry box weighs 26. How many pounds is that in all?', expr: '57 + 26 =', answer: 83,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[57 + 26 = 83]] pounds. Lift with a friend!' } },
+    { toy: 'steps',    text: 'Then water washes the dirt out of the grooves. Last comes the trick: HOT water, about 145 degrees! It melts the top of the old ice a tiny bit. Then it all freezes smooth as glass. Your turn: run the machine!' },
+    { scene: 'fast',   text: 'Now ONE driver could fix the ice in about 15 minutes, not 90. In 1950, a famous skater named Sonja Henie saw the machine. She ordered two!',
+      quick: { q: 'The old way took 90 minutes and the machine took 15. How many minutes did it save?', expr: '90 − 15 =', answer: 75,
+               hint: 'Start with the ones. You cannot take 5 from 0, so trade one ten for ten ones.', fb: '[[90 − 15 = 75]] minutes saved. More time to skate!' } },
+    { scene: 'spot',   text: '**Spot it in New York!** At an ice rink, wait for the big machine. Look for the towel at the back. Can you see the shiny wet stripe it leaves?',
+      bonus: 'Bonus fact: One ice cleaning is a drive of about three quarters of a mile. In a year, a machine can drive close to 2,000 miles, round and round!' }
+  ],
+  riddle: { q: 'I have a blade, but I am no knife. My twin rides on your other foot. Together we cut thin lines into something cold. What am I?', accept: ['skate', 'skat', 'scate', 'sk8'], answer: 'an ice skate',
+            hint: 'What cut the grooves into the ice? You wear two of them.', explain: 'An ice skate! Each skate has a thin metal blade under the boot. You wear two, and they cut grooves into the ice.' },
+  shots: {
+    1: { q: 'Why did the machine that drove itself flop?',
+         opts: ['All four wheels pushed, so it went too fast to steer', 'Only two of its four wheels pushed, so it could not grip', 'Its wheels were so heavy that they cracked the ice', 'It was scared of the cold'], a: 1,
+         hint: 'Think about the try before the Model A. What was different about how it drove?', fb: 'Only two of its four wheels pushed, so it had no traction on the ice. And the snow box filled up too fast.' },
+    2: { q: 'How does the hot water help to make the ice smooth?',
+         opts: ['It washes the snow off the old ice and into the tank', 'It melts all of the old ice away, so new ice can be made', 'It turns the rink into a warm pool', 'It melts the top of the old ice a bit, then it all freezes flat'], a: 3,
+         hint: 'Think about the last job in the toy. How much of the ice did the hot water melt?', fb: 'The hot water melts the top of the old ice a tiny bit. The old ice and the new water freeze together, smooth as glass.' },
+    order: { q: 'How did it happen? Tap the cards in order, from first to last.',
+             cards: ['Workers fix the ice by hand. It takes 90 minutes.', 'Frank pulls a sled behind a tractor. Flop!', 'A machine with two pushing wheels slips.', 'The Model A works, with four pushing wheels.', 'A famous skater orders two machines.'],
+             hint: 'The slow old way came first. Then think: which of Frank\'s tries came before the one that worked?', fb: 'The slow old way, then the sled, the slipping machine, the Model A that worked, and at last the skater who ordered two.' },
+    math: { q: 'A big ice machine carries 264 gallons of water. Say the driver adds 218 gallons more later that day. How many gallons is that in all?',
+            stack: ['264', '+ 218'], answer: 482,
+            hint: 'Start with the ones. If they make ten or more, one ten moves over to the tens.',
+            fb: '[[264 + 218 = 482]] gallons. That is a LOT of new ice!' },
+    coach: { q: 'You are the coach! Tell your team: Why did Frank\'s first tries flop, and how does his machine make bumpy ice smooth?', starter: 'The first tries flopped because...',
+             ideas: ['the sled left the ice bumpy and the snow behind, and the next machine slipped because only two wheels pushed, so Frank kept fixing it until four wheels pushed', 'the machine shaves the ice with a blade, lifts the snow into a tank, washes the grooves and spreads hot water that freezes smooth'],
+             rubric: ['I said why a try flopped (the sled left the snow, or two pushing wheels slipped).', 'I said the machine shaves the ice and picks up the snow.', 'I said hot water goes on last and freezes smooth.'],
+             model: 'The sled did not smooth the ice, and the next machine slipped because only two wheels pushed. Frank kept fixing it until all four wheels pushed. His machine shaves the ice, lifts the snow into a tank, washes the grooves and spreads hot water that freezes smooth.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! The hot water in the machine is about 145 degrees Fahrenheit. Water boils when it is 67 degrees hotter than that. At how many degrees does water boil?', stack: ['145', '+ 67'], answer: 212,
+        hint: 'Start with the ones: [[5 + 7 = 12]]. Write the 2 and carry 1 ten.', fb: '[[145 + 67 = 212]] degrees Fahrenheit. That is boiling!' },
+      { kind: 'tap', q: 'Brain teaser! Three ice machines have a race. Red is faster than Blue. Blue is faster than Green. Which one comes in last?', opts: ['Red', 'Blue', 'Green', 'It is a tie'], a: 2,
+        hint: 'Put them in a line with your fingers: who is in front of Blue, and who is behind?', fb: 'Green! Red beats Blue, and Blue beats Green. So Green is last.' }
+    ],
+    golden: { q: 'At a hockey game, the ice machine cleans the ice 4 times. How many ice cleanings is that in 9 games?', expr: '4 × 9 =', answer: 36,
+              hint: 'Double 9 first. Then double it again.', fb: '[[4 × 9 = 36]] ice cleanings. GOAL!' }
+  },
+  lesson: 'Today\'s story, "The Ice Machine That Flopped Twice": Frank Zamboni ran a big ice rink in California with room for 800 skaters. Fixing the bumpy ice by hand was slow: a tractor scraped it, then three or four workers shoveled the snow, sprayed water and waited for it to freeze. It took about 90 minutes. In 1942 Frank began to build one machine for the whole job. A sled pulled by a tractor did not smooth the ice or pick up the snow. A machine that drove itself slipped, because only two of its four wheels pushed, and its snow box was too small. In 1949, after 7 years, the Model A worked. It had four pushing wheels, parts from old army trucks and a wooden snow box. The machine shaves the ice with a sharp blade that weighs 57 pounds. A big screw called an auger lifts the snow into a tank. Water washes the grooves. Then hot water, about 145 degrees, melts the top of the old ice a little and freezes smooth. One driver could fix the ice in about 15 minutes. In 1950 the skater Sonja Henie saw the machine and ordered two.',
+  chips: ['Why did the first machines flop?', 'How does the machine work?', 'Why is the water hot?', 'What is an auger?', 'Who was Frank Zamboni?'],
+  helperQA: [
+    { q: 'Why did the first machines flop?', a: 'The sled left the ice bumpy and the snow behind. The next machine slipped, because only two of its four wheels pushed.' },
+    { q: 'Why is the water hot?', a: 'Hot water melts the top of the old ice a tiny bit. Then the old ice and the new water freeze together, nice and smooth.' }
+  ],
+  dinner: [
+    'Before the ice machine, it took three or four workers about 90 minutes to fix the ice at a skating rink.',
+    'Frank Zamboni worked for 7 years, and flopped more than once, before his ice machine worked in 1949.',
+    'An ice machine spreads HOT water, because it melts the top of the old ice a little and then freezes smooth.'
+  ],
+  notes: [
+    'Frank J. Zamboni (1901 to 1988) and his family opened the Iceland rink in Paramount, California; the company says 1940, other sources 1939. It had 20,000 square feet of ice, "enough room for 800 skaters". His company\'s history says he bought a tractor and began experimenting in March 1942, and that he could "get a good sheet of ice consistently" by the summer of 1949, which is where the 7 years come from. The game tells two flops; the company says there were more ("repeated experiments"). The self-driving machine of 1947 was given up because its blade chattered, its snow tank was too small and its two-wheel drive had no traction, even with tire chains. The game leaves out the chattering blade. The game gives Frank Zamboni and Sonja Henie no words or thoughts.',
+    'Where sources differ: the company says the old way took "three or four workers" and "more than an hour"; TIME says "about 90 minutes" and Smithsonian quotes the family with "1 1/2 hours". TIME gives 15 minutes for the Model A; the company\'s figure for a machine today is about 12 minutes. The Model A was built on war-surplus axles and engine parts (the company also lists a hydraulic cylinder from a Douglas bomber); the game says "parts from old army trucks". It first steered with all four wheels; that was changed later and is left out. Sonja Henie saw the machine in 1950, asked for one for a show in Chicago and ordered two. "Zamboni" is a company trademark; the story needs the name because it is the inventor\'s.',
+    'How it works, simplified: on a machine of today the wash water is sprayed and sucked back up, and the ice-making water is spread by a cloth towel. Hot water of 140 to 145 degrees Fahrenheit is given by the Exploratorium and HowStuffWorks; one arena says 150 to 160. Why hot? Rink operators say it melts the top layer so the surface comes out even, and that hot water holds less air. That is the operators\' explanation and is not settled science; the game gives only the melting reason. The blade weight (57 pounds), about three quarters of a mile per resurfacing, close to 2,000 miles a year and four resurfacings in a hockey game are the company\'s numbers. A big machine of today carries about 264 gallons of water in all (ice-making water and wash water); smaller models carry less. Degrees in the game are degrees Fahrenheit. Water boils at 212 degrees Fahrenheit.',
+    'Toys and made-up numbers: the "old way" toy counts 90 minutes by tens and splits them into scraping, shoveling, spraying and waiting; how long each part took is made up. The "test the wheels" toy shows two pushing wheels, two pushing wheels with chains, and four pushing wheels; the drawing puts the two pushing wheels at the back, which the sources do not say. The "run the machine" toy shows the four jobs one after another; the real machine does them all at once as it drives. Made up for the math: 6 machines, a 26-pound carry box for the blade, 218 more gallons, the race of three machines, and 9 hockey games. In the wheels toy, "more grip" with four pushing wheels is the plain idea; no source gives a number for it.'
+  ],
+  sources: [
+    { t: 'Zamboni Company: The Zamboni Story (the experiments, 1942 to 1949)', u: 'https://zamboni.com/about/zamboni-archives/the-zamboni-story/2/' },
+    { t: 'Zamboni Company: The Zamboni Story (the Model A and Sonja Henie)', u: 'https://zamboni.com/about/zamboni-archives/the-zamboni-story/3/' },
+    { t: 'Zamboni Company: Fun facts', u: 'https://zamboni.com/about/fun-facts/' },
+    { t: 'TIME: The history of the Zamboni', u: 'https://time.com/4508517/zamboni-history/' },
+    { t: 'Exploratorium: Science of Hockey, making the ice', u: 'https://annex.exploratorium.edu/hockey/ice3.html' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#A9AEC2', DARK = '#3A3F63', CREAM = '#FFF6DD', WOOD = '#C99A5B', ICE = '#DDF1FB', DEEP = '#BFE0F3', SCR = '#7FB4D6', WATER = '#4A90D9', SHINE = '#8FD3F4', ORANGE = '#F08A3C';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function kid(x, y, color, up, k, q){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up, q)+'</g>'; }
+  /* the ice floor from the line y down */
+  function ice(y){ return '<rect y="'+y+'" width="640" height="'+(300 - y)+'" fill="'+ICE+'"/>' + line(0, y, 640, y, 3, INK); }
+  /* scratches and little snow lumps on the ice between x1 and x2 */
+  function mess(x1, x2, y){
+    let s = '';
+    for(let x = x1, i = 0; x < x2; x += 34, i++){
+      s += line(x, y + 16 + (i % 3)*14, x + 22, y + 22 + (i % 3)*14, 3, SCR);
+      if(i % 2 === 0) s += '<ellipse cx="'+(x + 12)+'" cy="'+(y + 2)+'" rx="12" ry="6" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/>';
+    }
+    return s;
+  }
+  function shine(x1, x2, y){ let s = '<rect x="'+x1+'" y="'+(y + 2)+'" width="'+(x2 - x1)+'" height="16" fill="'+SHINE+'"/>'; for(let x = x1 + 20; x < x2 - 10; x += 60) s += line(x, y + 13, x + 22, y + 7, 3, WHITE); return s; }
+  function wheel(x, y, r, push, chain, spin){
+    let s = '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+INK+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*0.45).toFixed(1)+'" fill="'+(push ? GOLD : GRAY)+'"/>';
+    if(chain) s += '<circle cx="'+x+'" cy="'+y+'" r="'+(r + 3)+'" fill="none" stroke="'+GRAY+'" stroke-width="4" stroke-dasharray="5 5"/>';
+    if(spin) s += '<path d="M'+(x - r - 12)+' '+(y + 2)+'q-4 -'+(r + 8)+' '+(r + 4)+' -'+(r + 14)+'M'+(x - r - 24)+' '+(y + 6)+'q-6 -'+(r + 16)+' '+(r + 8)+' -'+(r + 26)+'" fill="none" stroke="'+RED+'" stroke-width="3.5" stroke-linecap="round"/>';
+    return s;
+  }
+  /* a little tractor facing right, wheels on the line y */
+  function tractor(x, y){
+    let s = '<g transform="translate('+x+' '+y+')">';
+    s += '<rect x="0" y="-62" width="96" height="34" rx="6" fill="'+GREEN+'" stroke="'+INK+'" stroke-width="3"/><rect x="6" y="-96" width="40" height="38" rx="4" fill="'+CREAM+'" stroke="'+INK+'" stroke-width="3"/>' + line(86, -62, 86, -84, 5, DARK);
+    s += A.person(26, -62, RED);
+    s += wheel(22, -24, 24, false) + wheel(84, -15, 15, false) + '</g>';
+    return s;
+  }
+  /* Frank's machine seen from the side, facing right, wheels on the line y.
+     o.push = 'rear' or 'all' (gold hubs show the pushing wheels), o.spin, o.chain, o.full (snow box), o.towel, o.k (size) */
+  function machine(x, y, o){
+    o = o || {};
+    let s = '<g transform="translate('+x+' '+y+') scale('+(o.k || 1)+')">';
+    if(o.towel) s += '<path d="M-4 -12l-30 8v6l30 -4z" fill="'+CREAM+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+    s += '<rect x="-6" y="-26" width="46" height="16" rx="3" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    s += '<rect x="20" y="-74" width="150" height="50" rx="8" fill="'+BLUE+'" stroke="'+INK+'" stroke-width="3"/>';
+    s += '<rect x="104" y="-124" width="84" height="70" fill="'+WOOD+'" stroke="'+INK+'" stroke-width="3"/>' + line(104, -101, 188, -101, 2, BROWN) + line(104, -78, 188, -78, 2, BROWN);
+    if(o.full) s += '<path d="M106 -124q12 -22 40 -22t40 22z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="198" cy="-60" rx="10" ry="6" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/><ellipse cx="204" cy="-34" rx="9" ry="5" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/>';
+    s += A.person(56, -74, RED) + line(66, -88, 82, -98, 4, INK) + '<circle cx="84" cy="-100" r="6" fill="none" stroke="'+INK+'" stroke-width="3"/>';
+    s += wheel(58, -20, 20, o.push === 'rear' || o.push === 'all', o.chain, o.spin) + wheel(150, -20, 20, o.push === 'all', false, false);
+    return s + '</g>';
+  }
+  function boxes(x, y, n, done){ let s = ''; for(let i = 0; i < n; i++) s += '<rect x="'+(x + i*26)+'" y="'+y+'" width="22" height="22" rx="5" fill="'+(i < done ? GOLD : WHITE)+'" stroke="'+INK+'" stroke-width="2.5"/>'; return s; }
+  function pile(x, y, r){ return '<path d="M'+(x - r)+' '+y+'q'+r+' -'+(r*1.5)+' '+(2*r)+' 0z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'; }
+
+  /* toy 1 picture: c = taps (0 to 9), each tap is 10 minutes of the old way */
+  function oldPic(c){
+    const y = 226;
+    let s = ice(y) + boxes(390, 18, 9, c) + A.tag(20, 14, 200, c === 0 ? 'Start the clock!' : c*10 + ' minutes gone');
+    if(c === 0) s += mess(40, 600, y) + A.text(320, 130, 20, 'Bumpy ice. Snow all over!', INK);
+    else if(c <= 2){
+      const tx = c === 1 ? 150 : 400;
+      s += mess(tx + 110, 600, y) + [80, 180, 280, 380].filter(x => x < tx - 20).map(x => pile(x, y + 1, 16)).join('');
+      s += tractor(tx, y) + '<path d="M'+(tx - 26)+' '+(y - 26)+'l20 0l-6 24h-22z" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>' + line(tx - 6, y - 26, tx + 2, y - 40, 4, INK);
+      s += A.text(320, 90, 20, 'A tractor scrapes the ice.', INK);
+    } else if(c <= 5){
+      const left = 6 - c;
+      for(let i = 0; i < left*2; i++) s += pile(90 + i*70, y + 1, 20);
+      [470, 530, 590].forEach((x, i) => { s += kid(x, y, [RED, BLUE, GREEN][i], false, 1.7) + line(x - 14, y - 34, x - 34, y - 4, 4, BROWN) + '<rect x="'+(x - 44)+'" y="'+(y - 8)+'" width="18" height="10" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="2"/>'; });
+      s += A.text(300, 90, 20, 'Workers shovel the snow.', INK);
+    } else if(c <= 7){
+      const w = c === 6 ? 200 : 420;
+      s += '<rect x="'+(560 - w)+'" y="'+(y + 2)+'" width="'+w+'" height="14" fill="'+WATER+'"/>';
+      s += kid(590, y, BLUE, false, 1.7) + '<path d="M574 '+(y - 34)+'Q'+(520 - w/4)+' '+(y - 120)+' '+(560 - w + 20)+' '+(y - 4)+'" fill="none" stroke="'+WATER+'" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>';
+      s += A.text(300, 90, 20, 'A hose sprays water.', INK);
+    } else if(c === 8){
+      s += '<rect x="40" y="'+(y + 2)+'" width="560" height="14" fill="'+WATER+'"/>';
+      s += kid(250, y, RED, false, 1.7, true) + kid(320, y, BLUE, false, 1.7, true) + kid(390, y, GREEN, false, 1.7, true);
+      s += A.text(320, 90, 20, 'Wait for it to freeze...', INK);
+    } else {
+      s += shine(40, 600, y) + kid(250, y, RED, true, 1.7) + kid(320, y, BLUE, true, 1.7) + kid(390, y, GREEN, true, 1.7);
+      s += A.text(320, 90, 20, 'Smooth at last!', INK);
+    }
+    return s;
+  }
+  /* toy 2 picture: m = 0 not tried, 1 two wheels push, 2 two wheels with chains, 3 four wheels push */
+  function drivePic(m){
+    const y = 236;
+    let s = ice(y) + line(596, y, 596, y - 110, 4, INK) + '<path d="M596 '+(y - 110)+'h-44l12 15l-12 15h44z" fill="'+RED+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+    const mx = [40, 50, 120, 370][m];
+    if(m === 3) s += shine(40, mx, y);
+    s += machine(mx, y, { k: 0.95, push: m === 3 ? 'all' : (m === 0 ? '' : 'rear'), chain: m === 2, spin: m === 1 || m === 2, towel: m === 3 });
+    s += A.tag(20, 14, 300, ['Can it cross the ice?', '2 wheels push: stuck!', 'Chains on: still slipping!', '4 wheels push: it grips!'][m]);
+    if(m > 0) s += A.text(470, 60, 16, 'gold wheel = a wheel that pushes', INK);
+    if(m === 1) s += A.text(420, 150, 22, 'Spin, spin, spin...', RED);
+    if(m === 2) s += A.text(440, 150, 22, 'Slip, slip, slip...', RED);
+    if(m === 3) s += A.text(160, 150, 22, 'Off it goes!', GREEN);
+    return s;
+  }
+  /* toy 3 picture: c = steps done (0 to 4). The ice seen from the side, very close. */
+  function stepPic(c){
+    const top = 190, xs = [90, 170, 250, 330, 410, 490, 570];
+    const d = c === 0 ? 30 : (c < 4 ? 16 : 0);
+    let s = '<rect x="30" y="'+top+'" width="580" height="90" fill="'+DEEP+'" stroke="'+INK+'" stroke-width="3"/>';
+    if(c === 4) s += '<rect x="31.5" y="'+(top - 8)+'" width="577" height="12" fill="'+SHINE+'" stroke="'+INK+'" stroke-width="2.5"/>' + xs.map(x => line(x - 20, top - 2, x - 4, top - 2, 3, WHITE)).join('');
+    xs.forEach((x, i) => {
+      if(d > 0){
+        s += '<path d="M'+(x - 16)+' '+top+'L'+x+' '+(top + d)+'L'+(x + 16)+' '+top+'z" fill="'+(c === 3 ? WATER : '#EEF8FF')+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+        s += '<path d="M'+(x - 17)+' '+top+'h34" stroke="'+(c === 3 ? WATER : '#EEF8FF')+'" stroke-width="4"/>';
+        if(c < 3) s += '<circle cx="'+x+'" cy="'+(top + d - 9)+'" r="3.5" fill="'+BROWN+'"/><circle cx="'+(x + 5)+'" cy="'+(top + d - 15)+'" r="2.5" fill="'+BROWN+'"/>';
+      }
+      if(c === 0 && i % 2 === 0) s += '<ellipse cx="'+(x + 38)+'" cy="'+(top - 5)+'" rx="14" ry="7" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/>';
+      if(c === 1) s += '<ellipse cx="'+(x + 38)+'" cy="'+(top - 7)+'" rx="20" ry="9" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/>';
+    });
+    s += A.text(320, 262, 16, c === 4 ? 'old ice + new ice, frozen together' : 'the ice, seen from the side', INK);
+    s += A.tag(170, 12, 300, ['Bumpy ice, up close', '1. The blade shaves the top', '2. The auger lifts the snow', '3. Water washes the grooves', '4. Hot water makes new ice'][c]);
+    if(c === 0) s += A.text(120, 150, 16, 'groove', INK) + line(110, 156, 92, 188, 2.5, INK) + A.text(300, 150, 16, 'snow', INK) + line(296, 156, 292, 176, 2.5, INK) + A.text(470, 150, 16, 'dirt', INK) + line(470, 156, 488, 204, 2.5, INK);
+    if(c === 1) s += '<path d="M250 70h140l-20 60h-150z" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + line(220, 130, 370, 130, 5, INK) + A.text(320, 108, 17, 'blade', INK) + A.text(520, 150, 16, 'shaved-off snow', INK);
+    if(c === 2){
+      s += '<rect x="440" y="52" width="150" height="100" rx="8" fill="'+WOOD+'" stroke="'+INK+'" stroke-width="3"/><path d="M448 150v-40q30 -34 66 -14t68 -6v60z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>' + A.text(515, 78, 16, 'snow tank', INK);
+      s += '<rect x="240" y="60" width="44" height="118" rx="8" fill="'+CREAM+'" stroke="'+INK+'" stroke-width="3"/><path d="M246 170l32 -16l-32 -16l32 -16l-32 -16l32 -16l-32 -16" fill="none" stroke="'+DARK+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
+      s += '<path d="M290 76q80 -40 146 0" fill="none" stroke="'+INK+'" stroke-width="3.5" stroke-dasharray="7 7"/><path d="M436 76l-14 -2l8 -12z" fill="'+INK+'"/>' + A.text(160, 120, 17, 'auger', INK) + A.text(160, 142, 16, '(a big screw)', INK);
+    }
+    if(c === 3){
+      s += '<rect x="120" y="66" width="400" height="26" rx="8" fill="'+DARK+'" stroke="'+INK+'" stroke-width="3"/>';
+      for(let x = 150; x <= 490; x += 68) s += '<path d="M'+x+' 104q-9 14 0 22q9 -8 0 -22z" fill="'+WATER+'"/><path d="M'+x+' 140q-9 14 0 22q9 -8 0 -22z" fill="'+WATER+'"/>';
+      s += A.text(320, 85, 16, 'wash water', WHITE);
+    }
+    if(c === 4){
+      s += '<path d="M150 150h340v24h-340z" fill="'+CREAM+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + A.text(320, 168, 16, 'towel', INK);
+      [220, 320, 420].forEach(x => { s += '<path d="M'+x+' 136q-10 -12 0 -24q10 -12 0 -24q-10 -12 0 -22" fill="none" stroke="'+GRAY+'" stroke-width="4" stroke-linecap="round"/>'; });
+      s += A.text(110, 100, 17, 'hot water', RED) + A.text(110, 122, 16, 'about 145 degrees', RED);
+    }
+    return s;
+  }
+
+  window.SCENES = {
+    rink(){
+      const y = 170;
+      let s = A.sun(580, 46) + '<rect y="'+y+'" width="640" height="'+(300 - y)+'" fill="'+ICE+'"/>' + line(0, y, 640, y, 3, INK);
+      s += '<rect x="0" y="'+(y - 22)+'" width="640" height="22" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/>';
+      [[70, 226, RED], [170, 262, BLUE], [270, 214, GREEN], [380, 268, ORANGE], [470, 222, BLUE], [570, 258, RED]].forEach((p, i) => {
+        s += kid(p[0], p[1], p[2], i % 2 === 1, 1.5) + line(p[0] - 46, p[1] + 4, p[0] - 8, p[1] + 2, 3, SCR) + line(p[0] - 70, p[1] + 12, p[0] - 30, p[1] + 9, 3, SCR);
+        s += '<ellipse cx="'+(p[0] + 28)+'" cy="'+(p[1] + 4)+'" rx="10" ry="5" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/>';
+      });
+      s += A.tag(20, 16, 230, 'Room for 800 skaters') + A.text(215, 120, 16, 'grooves and snow', INK) + line(212, 126, 216, 236, 2.5, INK);
+      return A.frame(s);
+    },
+    sled(){
+      const y = 226;
+      let s = ice(y) + mess(20, 620, y);
+      s += tractor(380, y) + line(380, y - 40, 250, y - 16, 4, INK);
+      s += '<path d="M130 '+(y - 4)+'h130l-10 -22h-110z" fill="'+WOOD+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + line(124, y - 2, 270, y - 2, 5, DARK);
+      s += A.tag(20, 16, 190, '1942: the first try') + A.text(190, y - 44, 17, 'sled', INK) + A.text(190, 120, 26, 'Flop!', RED);
+      s += A.text(500, 284, 16, 'still bumpy, still snowy', INK);
+      return A.frame(s);
+    },
+    slip(){
+      const y = 236;
+      let s = ice(y) + mess(330, 620, y);
+      s += machine(120, y, { k: 1.15, push: 'rear', spin: true, full: true });
+      s += A.tag(20, 16, 230, 'The next try: it slips!');
+      s += A.text(480, 90, 16, 'snow box: too small', INK) + line(410, 96, 350, 110, 2.5, INK);
+      s += A.text(180, 284, 16, 'only 2 wheels push', INK) + A.text(470, 190, 26, 'Flop again!', RED);
+      return A.frame(s);
+    },
+    modela(){
+      const y = 236;
+      let s = A.sun(580, 46) + ice(y) + shine(20, 250, y) + mess(480, 620, y);
+      s += machine(240, y, { k: 1.15, push: 'all', towel: true });
+      s += kid(570, y, GREEN, true, 1.7);
+      s += A.tag(20, 16, 190, '1949: it works!') + A.text(480, 80, 16, 'wooden snow box', INK) + line(476, 88, 450, 112, 2.5, INK);
+      s += A.text(360, 284, 16, 'all 4 wheels push', INK) + A.text(120, 284, 16, 'smooth ice', INK);
+      return A.frame(s);
+    },
+    inside(){
+      const y = 240;
+      let s = '<rect width="640" height="300" fill="'+CREAM+'"/><rect y="'+y+'" width="640" height="60" fill="'+DEEP+'"/>' + line(0, y, 640, y, 3, INK);
+      /* bumpy ice ahead (right), shaved ice behind (left) */
+      for(let x = 340; x < 630; x += 40) s += '<path d="M'+x+' '+y+'l14 -12l14 12z" fill="'+DEEP+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      /* the blade */
+      s += '<path d="M190 '+(y - 44)+'h110l34 44h-120z" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + line(214, y, 334, y, 5, INK);
+      /* snow in front of the blade, the auger tube, the tank */
+      s += pile(360, y, 22);
+      s += '<rect x="330" y="70" width="48" height="130" rx="8" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/><path d="M337 192l34 -18l-34 -18l34 -18l-34 -18l34 -18l-34 -18" fill="none" stroke="'+DARK+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
+      s += '<rect x="440" y="40" width="170" height="110" rx="8" fill="'+WOOD+'" stroke="'+INK+'" stroke-width="3"/><path d="M448 148v-44q34 -34 76 -14t78 -6v64z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      s += '<path d="M382 76q30 -30 56 -10" fill="none" stroke="'+INK+'" stroke-width="3.5" stroke-dasharray="7 7"/><path d="M440 68l-14 0l6 -12z" fill="'+INK+'"/>';
+      s += A.tag(20, 16, 220, 'Inside the machine') + A.text(120, y - 60, 17, 'blade: 57 pounds', INK) + line(150, y - 52, 196, y - 30, 2.5, INK);
+      s += A.text(250, 120, 17, 'auger', INK) + A.text(250, 142, 16, '(a big screw)', INK) + A.text(525, 66, 17, 'snow tank', INK);
+      s += A.text(120, 284, 16, 'shaved ice', INK) + A.text(500, 284, 16, 'bumpy ice', INK);
+      return A.frame(s);
+    },
+    fast(){
+      const y = 236;
+      let s = A.sun(580, 46) + ice(y) + shine(20, 330, y) + mess(520, 620, y);
+      s += machine(320, y, { k: 1.05, push: 'all', towel: true });
+      s += A.tag(20, 16, 230, 'About 15 minutes!') + A.text(340, 84, 17, 'just 1 driver', INK) + line(350, 92, 376, 112, 2.5, INK);
+      s += A.text(170, 284, 16, 'new, smooth ice', INK) + A.text(150, 150, 16, 'Today, a big one carries', INK) + A.text(150, 172, 16, '264 gallons of water.', INK);
+      return A.frame(s);
+    },
+    spot(){
+      const y = 226;
+      let s = A.sun(585, 40) + A.skyline(150, [90, 130, 70, 150, 110, 84, 140, 96, 120, 76, 132, 100, 88, 144, 70, 116, 92, 128, 80, 104], DARK, y - 20);
+      s += ice(y) + '<rect x="0" y="'+(y - 22)+'" width="640" height="22" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/>';
+      s += shine(20, 300, y + 26) + machine(290, y + 44, { k: 0.95, push: 'all', towel: true });
+      s += kid(540, y - 2, RED, true, 1.4) + kid(590, y - 2, BLUE, false, 1.4);
+      s += A.tag(20, 16, 220, 'Watch for the towel!') + A.text(110, 290, 16, 'shiny wet stripe', INK) + A.text(262, 294, 16, 'towel', INK);
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    oldway: {
+      title: 'Your turn: fix the ice the old way', cap: 'Each tap is 10 minutes of work. Count by 10s!', hint: 'Keep tapping until the ice is smooth.',
+      init: counter(9, oldPic, c => c < 9 ? '10 more minutes' : 'Done!', c => c === 0 ? 'The ice is a mess. Start the clock!' : (c < 9 ? c*10 + ' minutes... ' + (c <= 2 ? 'The tractor scrapes.' : (c <= 5 ? 'The workers shovel.' : (c <= 7 ? 'The hose sprays.' : 'Now everybody waits.'))) : '90 minutes! The ice is smooth at last. That was SLOW.'))
+    },
+    drive: {
+      title: 'Your turn: test the wheels', cap: 'Change how the machine pushes. Can it cross the slippery ice? Try all three!', hint: 'Try all three buttons.',
+      init: three(['2 wheels push', '2 wheels + chains', '4 wheels push'], drivePic, [
+        'Pick how the machine pushes.',
+        'Two wheels push and two just roll. The pushing wheels spin on the ice. Stuck!',
+        'Chains on the tires help a tiny bit. But the wheels still slip.',
+        'Now all four wheels push. More grip! The machine rolls across the ice.'])
+    },
+    steps: {
+      title: 'Your turn: run the machine', cap: 'Tap to do the four jobs, one at a time. Watch the ice up close!', hint: 'Keep tapping until the ice is smooth.',
+      init: counter(4, stepPic, c => ['Shave the ice', 'Lift the snow', 'Wash the grooves', 'Spread hot water', 'Done!'][c], c => [
+        'Grooves, snow and dirt. Time to fix it!',
+        'The blade shaves the bumpy top off. The grooves are not so deep now.',
+        'The auger lifts the shaved-off snow up into the tank.',
+        'Water washes the dirt out of the grooves.',
+        'Hot water fills the grooves and melts the top of the old ice a bit. It all freezes smooth!'][c])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
