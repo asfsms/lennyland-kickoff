@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #27 · The Party That Lost Its Fireworks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 27: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 27, code: 'LDK-027', date: '2026-12-23', week: '2026-W52',
+  title: 'The Party That Lost Its Fireworks',
+  theme: 'Bed-Stuy, Brooklyn and New York',
+  pw: 'c3RhSCBwb1QgZ25pa25pbEIgeGlT',
+  lede: 'BOOM! Fizz! New York used to start the new year with fireworks. Then the city said: STOP.',
+  guess: { q: 'With no fireworks, New York got a ball of iron and wood to mark midnight. How many pounds did that first ball weigh?', answer: 700, close: 105 },
+  pages: [
+    { scene: 'party',  text: 'In 1904, a newspaper moved into a tall new tower. To show it off, it threw a giant New Year\'s Eve party. At midnight, fireworks shot up from the tower!' },
+    { scene: 'ban',    text: 'But the fireworks burst right over the crowd, and {ash|The gray dust that is left when something burns.} rained down. In 1907, the city {banned|Made a rule that says: you may not do this.} them. Uh-oh! How do you tell a giant crowd that it is midnight?' },
+    { toy: 'timeball', text: 'Walter Palmer, the newspaper\'s chief {electrician|A worker who sets up lights and wires.}, got an idea from a building downtown. Each day at noon, a {time ball|A big ball on a pole. It drops at the same time each day.} slid down a pole on its roof, so sailors could set their clocks. Your turn: drop the time ball!' },
+    { scene: 'build',  text: 'So a metalworker named Jacob Starr built a ball of iron and wood for midnight. It was 5 feet wide.',
+      quick: { q: 'A city bus is as long as 8 of these 5-foot balls in a row. How many feet long is the bus?', expr: '5 × 8 =', answer: 40,
+               hint: 'Count by 5s, eight times.', fb: '[[5 × 8 = 40]] feet. That is one long bus!' } },
+    { scene: 'pole',   text: 'The ball was lit by 100 light bulbs. On the last night of 1907, it sat at the top of a flagpole on the tower. A team of six men held the rope. Would it work?',
+      quick: { q: 'Say 48 of the 100 bulbs go on the top and 37 go around the middle. How many bulbs is that so far?', expr: '48 + 37 =', answer: 85,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[48 + 37 = 85]] bulbs. Only 15 more to go!' } },
+    { scene: 'drop',   text: 'The ball was HEAVY: **700** pounds! Slowly, by hand, the men let it down the pole. When it reached the bottom, giant numbers lit up: 1908! The crowd cheered.', guessBack: true },
+    { toy: 'weigh',    text: 'A 700-pound ball is a lot to lower! So the ball got better. In 1920 came a ball made only of iron. In 1955 came one of {aluminum|A light, silvery metal. Soda cans are made of it.}. Your turn: weigh the balls!' },
+    { scene: 'fancy',  text: 'Then the ball got fancy. For a few years it wore red bulbs and a green stem, like a big apple! For the year 2000, it was covered in sparkling {crystal|Very clear, fine glass that sparkles in the light.} triangles.' },
+    { toy: 'count',    text: 'The newest ball is the biggest ever: more than 12 feet wide, with 5,280 crystals! It slides 90 feet down its pole. Your turn: run the countdown!' },
+    { scene: 'spot',   text: '**Spot it in New York!** The ball sits on its roof in Times Square almost all year. On December 31, it starts down at 11:59 at night and takes 60 seconds. Count along!',
+      quick: { q: 'The drop takes 60 seconds. After 24 seconds, how many seconds are left?', expr: '60 − 24 =', answer: 36,
+               hint: 'Start with the ones. You cannot take 4 from 0, so trade one ten for ten ones.', fb: '[[60 − 24 = 36]] seconds left. Keep counting!' },
+      bonus: 'Bonus fact: In 1907, waiters near the tower wore top hats with 1908 in tiny light bulbs. At midnight, the hats lit up!' }
+  ],
+  riddle: { q: 'I have two hands, but I cannot clap. I have a face, but I cannot smile. Sailors set me when a ball fell. What am I?', accept: ['clock', 'clok', 'cloc', 'klock', 'watch'], answer: 'a clock',
+            hint: 'What did the sailors set when the time ball dropped at noon?', explain: 'A clock! It has a face and two hands. Sailors set their clocks when the time ball dropped.' },
+  shots: {
+    1: { q: 'Why did the newspaper need a new way to show midnight in 1907?',
+         opts: ['Rain kept making the fireworks too wet to light', 'The city banned the fireworks', 'The tower had grown too tall for fireworks', 'The fireworks were scared of the dark'], a: 1,
+         hint: 'Think about the page with the crossed-out firework. What fell on the people, and who made a new rule?', fb: 'The fireworks burst right over the crowd and ash rained down. So the city banned them.' },
+    2: { q: 'How did a time ball help sailors?',
+         opts: ['It lit up at night to show them the way into the harbor', 'It rang like a bell when a storm was coming', 'It dropped at the same time each day, so they could set their clocks', 'It bounced onto their ships to wake them up'], a: 2,
+         hint: 'Think about the toy with the ship. What did the sailor do at noon?', fb: 'A time ball slid down its pole at the same time each day. Sailors watched it and set their clocks.' },
+    order: { q: 'How did it happen? Tap the cards in order, from first to last.',
+             cards: ['Fireworks shoot up from the newspaper tower.', 'The city bans the fireworks.', 'Jacob Starr builds a ball of iron and wood.', 'Six men lower the ball, and 1908 lights up.', 'A light aluminum ball takes over.'],
+             hint: 'The fireworks came first. Then think: what had to happen before anybody needed a ball?', fb: 'Fireworks, then the ban, then Jacob\'s ball, the first drop for 1908, and much later the light aluminum ball.' },
+    math: { q: 'The crystal ball for the year 2000 had 504 crystal triangles. The next ball had 672. How many more triangles is that?',
+            stack: ['672', '− 504'], answer: 168,
+            hint: 'Start with the ones. You cannot take 4 from 2, so trade one ten for ten ones.',
+            fb: '[[672 − 504 = 168]] more triangles. Extra sparkle!' },
+    coach: { q: 'You are the coach! Tell your team: Why did New York swap its fireworks for a ball, and where did the idea of a dropping ball come from?', starter: 'New York swapped fireworks for a ball because...',
+             ideas: ['the fireworks burst over the crowd and ash rained down, so the city banned them and the party needed a new way to show midnight', 'the idea came from time balls, which slid down a pole at the same time each day so sailors could set their clocks'],
+             rubric: ['I said the city banned the fireworks (ash fell on the crowd).', 'I said the idea came from a time ball.', 'I said a time ball drops at a set time so people can set their clocks.'],
+             model: 'The fireworks went off right over the crowd and ash fell down, so the city banned them. The party still needed a way to show midnight. The idea came from time balls, which dropped at noon each day so sailors could set their clocks.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! One ball had 144 flashing lights. The crystal ball after it had 96 flashing lights. How many flashing lights is that in all?', stack: ['144', '+ 96'], answer: 240,
+        hint: 'Start with the ones: [[4 + 6 = 10]]. Write the 0 and carry 1 ten.', fb: '[[144 + 96 = 240]] flashing lights. Blink, blink, blink!' },
+      { kind: 'tap', q: 'Brain teaser! The lights on a ball blink in a pattern: red, red, blue, red, red, blue, red, red. What color comes next?', opts: ['Red', 'Blue', 'Green', 'Gold'], a: 1,
+        hint: 'Point at the colors and say them out loud. What comes after two reds?', fb: 'Blue! The pattern is red, red, blue, over and over.' }
+    ],
+    golden: { q: 'A crystal triangle has 3 corners. How many corners do 7 crystal triangles have?', expr: '3 × 7 =', answer: 21,
+              hint: 'Count by 3s, seven times.', fb: '[[3 × 7 = 21]] corners. GOAL!' }
+  },
+  lesson: 'Today\'s story, "The Party That Lost Its Fireworks": In 1904, a newspaper, The New York Times, moved into a tall new tower in Times Square and threw a New Year\'s Eve party with fireworks from the tower. The fireworks burst over the crowd and ash rained down, so in 1907 the city banned them. The newspaper\'s chief electrician, Walter Palmer, got an idea from a time ball downtown. A time ball slid down a pole at noon each day so sailors could set their clocks. A metalworker named Jacob Starr built a ball of iron and wood. It was 5 feet wide, weighed 700 pounds and was lit by 100 light bulbs. On December 31, 1907, six men lowered it by rope down a flagpole, and the numbers 1908 lit up. In 1920 came an iron ball of 400 pounds. In 1955 came an aluminum ball of only 150 pounds. Later the ball looked like an apple, and for the year 2000 it was covered in crystal triangles. The newest ball is more than 12 feet wide, has 5,280 crystals and slides 90 feet in 60 seconds, starting at 11:59 at night.',
+  chips: ['Why were the fireworks banned?', 'What is a time ball?', 'Who built the first ball?', 'How heavy was the first ball?', 'How big is the ball now?'],
+  helperQA: [
+    { q: 'What is a time ball?', a: 'A big ball on a pole on top of a building. It slid down at the same time each day, so sailors could set their clocks.' },
+    { q: 'Why were the fireworks banned?', a: 'They burst right over the crowd, and ash rained down. So the city said no more fireworks there.' }
+  ],
+  dinner: [
+    'New York drops a ball on New Year\'s Eve because the city banned the fireworks at the party in 1907.',
+    'The first ball was made of iron and wood, weighed 700 pounds and was lowered by six men with a rope.',
+    'The idea came from time balls, which dropped at noon each day so sailors could set their clocks.'
+  ],
+  notes: [
+    'The party: The New York Times moved to its new tower (today One Times Square) and held its first New Year\'s Eve party with fireworks on December 31, 1904. The Times Square Alliance says "the city banned the fireworks display" two years later. Sources give the reason in different words: "safety concerns" about fireworks launched over the crowd, or "ashy firework debris raining down on revelers" (NPR). The game says ash rained down on the crowd and leaves it at that. Sources disagree on where the fireworks were set off (the Times Square Alliance says the base of the tower, others the roof), so the game says "from the tower". The paper formally moved in in January 1905. The publisher, Adolph Ochs, is left out to keep the story short. Walter F. Palmer, the chief electrician, is credited with the idea, inspired by the time ball on the Western Union building downtown, which dropped at noon. The game gives no real person any words or thoughts.',
+    'The first ball: iron and wood, 5 feet across, 700 pounds, one hundred 25-watt bulbs, built by Jacob Starr, an immigrant metalworker whose company (Artkraft Strauss) lowered the ball for most of the century. "Six men" is from Wikipedia; NPR says "more than half a dozen men and a length of rope". Sources disagree on the height of the flagpole (50 or 70 feet), so the game gives none. A sign with the numbers 1908 lit up when the ball reached the bottom. Later balls: 1920, wrought iron, 400 pounds (one NPR line says 1940); 1955, aluminum, 150 pounds; 1981 to 1988, red bulbs and a green stem, an apple; for the year 2000, a ball with 504 crystal triangles and 96 strobe lights; the 2007 ball had 672 triangles; the 1995 ball had 144 strobe lights.',
+    'Left out: the ball did not drop in 1942 and 1943 because of the wartime dimout; crowds stood for a minute of silence and heard chimes instead. Today: the ball first used for New Year\'s Eve 2025 is 12.5 feet across, weighs 12,350 pounds and has 5,280 round crystals; One Times Square says it comes down 90 feet in 60 seconds, starting at 11:59 p.m. If a newer ball has been announced since, the numbers may differ. Time balls: the first well-known one was at Greenwich, England, in 1833, and dropped at 1 p.m.; the ones in the United States dropped at noon. A real time ball was raised a few minutes before the hour, which the toy shows in a simple way. The clock times in the toy are an example.',
+    'Toys and made-up numbers: the "weigh the balls" toy uses the real weights (700, 400 and 150 pounds); the bar is only a picture of them. The countdown toy moves the ball 15 feet for each 10 seconds, as if it moved at one even speed. Made up for the math: the bus (a common New York City bus is 40 feet long, so 8 balls is right), where the 48 and 37 bulbs went on the ball, the 24 seconds, the blinking pattern and the 7 triangles. The 100 bulbs, 504 and 672 triangles and 144 and 96 strobe lights are real.'
+  ],
+  sources: [
+    { t: 'Times Square Alliance: History of New Year\'s Eve and the Times Square Ball', u: 'https://www.timessquarenyc.org/nye/nye-history-times-square-ball' },
+    { t: 'NPR: Why do we drop a ball on New Year\'s Eve?', u: 'https://www.npr.org/2024/12/31/nx-s1-5235245/new-years-eve-ball-drop-times-square' },
+    { t: 'Smithsonian Magazine: The first Times Square ball drop, 1907', u: 'https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/' },
+    { t: 'One Times Square: The New Year\'s Eve Ball', u: 'https://onetimessquare.com/new-years-eve-ball' },
+    { t: 'Wikipedia: Times Square Ball', u: 'https://en.wikipedia.org/wiki/Times_Square_Ball' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BROWN = '#8A5A2B', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#A9AEC2', DARK = '#3A3F63', CREAM = '#FFF6DD', WOOD = '#C99A5B', ORANGE = '#F08A3C', LIT = '#FFE680', STONE = '#D9CDB8', SILVER = '#DDE3EE', SEA = '#4A90D9', IRON = '#6B7190', NIGHT = '#141C40';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function kid(x, y, color, up, k, q){ return '<g transform="translate('+x+' '+y+') scale('+(k||1.8)+')">'+A.person(0, 0, color, up, q)+'</g>'; }
+  function street(y){ return '<rect y="'+y+'" width="640" height="'+(300 - y)+'" fill="'+DARK+'"/>' + line(0, y, 640, y, 3, INK); }
+  /* a stone tower with lit windows, from top down to base */
+  function tower(x, top, w, base){
+    let s = '<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+(base - top)+'" fill="'+STONE+'" stroke="'+INK+'" stroke-width="3"/>';
+    for(let yy = top + 14; yy < base - 20; yy += 26) for(let xx = x + 12; xx < x + w - 16; xx += 24) s += '<rect x="'+xx+'" y="'+yy+'" width="12" height="14" fill="'+LIT+'" stroke="'+INK+'" stroke-width="1.5"/>';
+    return s;
+  }
+  /* a firework burst */
+  function burst(x, y, r, color){
+    let s = '';
+    for(let i = 0; i < 10; i++){ const a = i*Math.PI/5; s += line((x + Math.cos(a)*r*0.3).toFixed(1), (y + Math.sin(a)*r*0.3).toFixed(1), (x + Math.cos(a)*r).toFixed(1), (y + Math.sin(a)*r).toFixed(1), 4, color); }
+    return s + '<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'"/>';
+  }
+  /* the ball. o.fill, o.bulbs (little lights), o.glow, o.bands (wood strips), o.cage (open ribs), o.bulb (color of the lights) */
+  function ball(x, y, r, o){
+    o = o || {};
+    let s = '';
+    if(o.glow) s += '<circle cx="'+x+'" cy="'+y+'" r="'+(r*1.5).toFixed(1)+'" fill="'+LIT+'" opacity="0.4"/>';
+    s += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(o.fill || IRON)+'" stroke="'+INK+'" stroke-width="3"/>';
+    if(o.bands) s += '<path d="M'+(x - r*0.92).toFixed(1)+' '+(y - r*0.38).toFixed(1)+'h'+(r*1.84).toFixed(1)+'M'+(x - r*0.92).toFixed(1)+' '+(y + r*0.38).toFixed(1)+'h'+(r*1.84).toFixed(1)+'" stroke="'+WOOD+'" stroke-width="'+(r*0.16).toFixed(1)+'"/>';
+    if(o.cage) s += '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(r*0.5).toFixed(1)+'" ry="'+r+'" fill="none" stroke="'+INK+'" stroke-width="2"/>' + line(x - r, y, x + r, y, 2, INK) + line(x, y - r, x, y + r, 2, INK);
+    if(o.bulbs){
+      const c = o.bulb || LIT, br = Math.max(2.2, r*0.085);
+      for(let i = 0; i < 12; i++){ const a = i*Math.PI/6; s += '<circle cx="'+(x + Math.cos(a)*r*0.72).toFixed(1)+'" cy="'+(y + Math.sin(a)*r*0.72).toFixed(1)+'" r="'+br.toFixed(1)+'" fill="'+c+'" stroke="'+INK+'" stroke-width="1"/>'; }
+      for(let i = 0; i < 6; i++){ const a = i*Math.PI/3 + 0.5; s += '<circle cx="'+(x + Math.cos(a)*r*0.34).toFixed(1)+'" cy="'+(y + Math.sin(a)*r*0.34).toFixed(1)+'" r="'+br.toFixed(1)+'" fill="'+c+'" stroke="'+INK+'" stroke-width="1"/>'; }
+    }
+    return s;
+  }
+  /* a ball covered in little crystal triangles */
+  function crystalBall(x, y, r, glow){
+    let s = (glow ? '<circle cx="'+x+'" cy="'+y+'" r="'+(r*1.45).toFixed(1)+'" fill="'+LIT+'" opacity="0.28"/>' : '') + '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#CFEFFF" stroke="'+INK+'" stroke-width="3"/>';
+    const st = r/3.2; let row = 0;
+    for(let gy = -r; gy <= r; gy += st*0.9, row++){
+      for(let gx = -r, i = 0; gx <= r; gx += st/2, i++){
+        if(Math.sqrt(gx*gx + gy*gy) > r - st*0.75) continue;
+        const up = (i + row) % 2 === 0, cx = x + gx, cy = y + gy, h = st*0.42;
+        s += '<path d="M'+(cx - st/2).toFixed(1)+' '+(cy + (up ? h : -h)).toFixed(1)+'L'+cx.toFixed(1)+' '+(cy + (up ? -h : h)).toFixed(1)+'L'+(cx + st/2).toFixed(1)+' '+(cy + (up ? h : -h)).toFixed(1)+'z" fill="'+(up ? WHITE : '#8FD3F4')+'" stroke="'+INK+'" stroke-width="1.2" stroke-linejoin="round"/>';
+      }
+    }
+    return s;
+  }
+  function crowd(xs, y, up, q){ const cs = [RED, BLUE, GREEN, ORANGE, GOLD]; return xs.map((x, i) => kid(x, y, cs[i % 5], up, 1.5, q && i % 3 === 1)).join(''); }
+  /* the roof of the tower seen up close, with the flagpole at px */
+  function roof(px, top){ return '<rect x="40" y="226" width="560" height="74" fill="'+STONE+'" stroke="'+INK+'" stroke-width="3"/>' + line(px, top, px, 226, 6, GRAY) + '<rect x="'+(px - 16)+'" y="218" width="32" height="10" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2"/>'; }
+
+  /* toy 1 picture: c = taps (0 to 4), one minute each, from 11:56 to noon */
+  function timePic(c){
+    const y = 226, bx = 150, top = 56, low = 150;
+    let s = A.sun(585, 44) + '<rect y="'+y+'" width="640" height="74" fill="'+SEA+'"/>' + line(0, y, 640, y, 3, INK);
+    s += '<rect x="0" y="'+(y - 2)+'" width="270" height="76" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/>';
+    s += '<rect x="90" y="170" width="120" height="'+(y - 170)+'" fill="'+STONE+'" stroke="'+INK+'" stroke-width="3"/>';
+    for(let xx = 104; xx < 196; xx += 26) s += '<rect x="'+xx+'" y="186" width="12" height="16" fill="'+DARK+'"/>';
+    s += line(bx, top - 14, bx, 170, 6, INK);
+    const by = c >= 4 ? low : (c >= 2 ? top : low);
+    s += ball(bx, by, 20, { fill: RED });
+    if(c >= 4) s += line(bx + 30, top, bx + 30, low - 10, 3, RED, '7 7') + '<path d="M'+(bx + 30)+' '+(low - 2)+'l-8 -12h16z" fill="'+RED+'"/>';
+    if(c === 2) s += line(bx + 30, low, bx + 30, top + 12, 3, GREEN, '7 7') + '<path d="M'+(bx + 30)+' '+(top + 2)+'l-8 12h16z" fill="'+GREEN+'"/>';
+    /* the ship */
+    s += '<path d="M420 '+(y + 6)+'h170l-24 36h-122z" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + line(505, y + 6, 505, y - 86, 5, INK) + '<path d="M511 '+(y - 82)+'l56 70h-56z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+    s += kid(460, y + 6, BLUE, c >= 4, 1.5);
+    /* the big clock */
+    s += '<rect x="262" y="40" width="150" height="64" rx="12" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>' + A.text(337, 84, 34, ['11:56', '11:57', '11:58', '11:59', '12:00'][c], c >= 4 ? RED : INK);
+    s += A.tag(20, 14, 200, c >= 4 ? 'Noon! The ball drops' : (c >= 2 ? 'The ball is up. Watch!' : 'Almost noon...'));
+    s += A.text(196, 140, 16, 'time ball', INK, 'start');
+    if(c >= 4) s += A.text(520, 110, 20, 'Clock set!', RED);
+    else s += A.text(520, 110, 16, 'The sailor watches.', INK);
+    return s;
+  }
+  /* toy 2 picture: m = 0 nothing yet, 1 the 1907 ball, 2 the 1920 ball, 3 the 1955 ball */
+  function weighPic(m){
+    const lb = [0, 700, 400, 150][m], y = 214;
+    let s = '<rect width="640" height="300" fill="'+CREAM+'"/>';
+    s += '<rect x="90" y="'+y+'" width="220" height="16" rx="4" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3"/><rect x="130" y="'+(y + 16)+'" width="140" height="44" fill="'+DARK+'" stroke="'+INK+'" stroke-width="3"/>';
+    s += '<rect x="150" y="'+(y + 24)+'" width="100" height="28" rx="6" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/>' + A.text(200, y + 45, 18, m ? lb + ' lb' : '0 lb', INK);
+    if(m === 1) s += ball(200, y - 62, 60, { bands: true, bulbs: true });
+    if(m === 2) s += ball(200, y - 62, 60, { bulbs: true });
+    if(m === 3) s += ball(200, y - 70, 68, { fill: SILVER, cage: true, bulbs: true });
+    if(m === 0) s += A.text(200, 150, 18, 'Put a ball on the scale!', INK);
+    s += A.tag(20, 14, 250, ['Which ball is the lightest?', '1907: iron and wood', '1920: only iron', '1955: aluminum'][m]);
+    /* how heavy: a bar */
+    s += A.text(470, 80, 18, 'How heavy?', INK) + '<rect x="350" y="96" width="240" height="30" rx="6" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>';
+    if(m) s += '<rect x="351.5" y="97.5" width="'+(lb/700*237).toFixed(0)+'" height="27" rx="5" fill="'+[RED, RED, ORANGE, GREEN][m]+'"/>' + A.text(470, 166, 30, lb + ' pounds', [RED, RED, ORANGE, GREEN][m]);
+    if(m === 1) s += A.text(470, 200, 16, 'So heavy!', INK);
+    if(m === 2) s += A.text(470, 200, 16, '300 pounds lighter', INK);
+    if(m === 3) s += A.text(470, 200, 16, 'The lightest of all!', INK);
+    return s;
+  }
+  /* toy 3 picture: c = taps (0 to 6), 10 seconds and 15 feet each */
+  function countPic(c){
+    const px = 250, top = 30, y0 = 54, step = 25;
+    let s = A.nightSky() + roof(px, top);
+    for(let i = 0; i <= 6; i++) s += line(px - 12, y0 + i*step, px + 12, y0 + i*step, 3, GRAY) + A.text(px - 22, y0 + i*step + 5, 15, (i*15) + ' ft', i === c ? LIT : GRAY, 'end');
+    s += crystalBall(px + 34, y0 + c*step, 24, true);
+    s += A.tag(20, 14, 200, c === 0 ? '11:59. Ready?' : (c < 6 ? c*10 + ' seconds gone' : '60 seconds: midnight!'));
+    s += A.text(440, 74, 18, c*15 + ' feet down', CREAM) + A.text(440, 132, 16, (90 - c*15) + ' feet to go', CREAM);
+    if(c === 6){
+      s += A.text(450, 180, 28, 'Happy New Year!', LIT);
+      [[380, 130, RED], [420, 150, GOLD], [470, 136, GREEN], [530, 150, WHITE], [580, 132, ORANGE], [600, 200, GOLD], [350, 204, WHITE], [560, 212, RED]].forEach(p => { s += '<rect x="'+p[0]+'" y="'+p[1]+'" width="8" height="8" fill="'+p[2]+'" transform="rotate(20 '+p[0]+' '+p[1]+')"/>'; });
+    }
+    s += A.text(450, 270, 16, 'the roof of the tower', INK);
+    return s;
+  }
+
+  window.SCENES = {
+    party(){
+      const y = 240;
+      let s = A.nightSky() + A.skyline(0, [60, 90, 50, 80, 66, 96, 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 70, 90, 56, 84, 62, 94, 70, 80, 58, 76, 64], DARK, y);
+      s += street(y) + tower(280, 96, 80, y);
+      s += burst(200, 70, 44, GOLD) + burst(320, 48, 34, RED) + burst(440, 76, 46, '#7FE0B0');
+      s += crowd([60, 110, 160, 210, 430, 480, 530, 580], 286, true);
+      s += A.tag(20, 14, 230, 'New Year\'s Eve, 1904') + A.text(500, 170, 16, 'the newspaper tower', CREAM) + line(424, 166, 366, 170, 2.5, CREAM);
+      return A.frame(s, true);
+    },
+    ban(){
+      const y = 240;
+      let s = A.nightSky() + street(y) + tower(90, 96, 80, y);
+      s += '<circle cx="330" cy="112" r="62" fill="'+WHITE+'" stroke="'+RED+'" stroke-width="11"/>' + burst(330, 112, 40, GOLD) + line(288, 70, 372, 154, 11, RED);
+      s += crowd([230, 290, 350, 410, 470, 530, 590], 286, false, true);
+      s += A.tag(20, 14, 250, '1907: no more fireworks!') + A.text(520, 100, 17, 'How will we know', CREAM) + A.text(520, 124, 17, 'it is midnight?', CREAM);
+      return A.frame(s, true);
+    },
+    build(){
+      const y = 250;
+      let s = '<rect width="640" height="300" fill="'+CREAM+'"/><rect y="'+y+'" width="640" height="50" fill="'+WOOD+'"/>' + line(0, y, 640, y, 3, INK);
+      s += '<path d="M230 '+y+'l20 -24h100l20 24z" fill="'+BROWN+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += ball(300, 138, 90, { bands: true, bulbs: true });
+      s += kid(500, y, BLUE, false, 4.2);
+      s += line(210, 272, 390, 272, 3, INK) + line(210, 262, 210, 282, 3, INK) + line(390, 262, 390, 282, 3, INK) + A.text(300, 294, 17, '5 feet wide', INK);
+      s += A.tag(20, 14, 230, 'Jacob builds the ball') + A.text(96, 110, 17, 'iron', INK) + line(120, 106, 222, 110, 2.5, INK) + A.text(96, 176, 17, 'wood', INK) + line(124, 172, 216, 172, 2.5, INK);
+      return A.frame(s);
+    },
+    pole(){
+      const px = 200;
+      let s = A.nightSky() + roof(px, 40);
+      s += ball(px, 62, 30, { bands: true, bulbs: true, glow: true });
+      s += line(px + 8, 92, 300, 196, 3.5, WOOD) + line(300, 196, 510, 196, 3.5, WOOD);
+      [300, 342, 384, 426, 468, 510].forEach((x, i) => { s += kid(x, 226, [RED, BLUE, GREEN, ORANGE, RED, BLUE][i], false, 1.6); });
+      s += A.tag(250, 14, 250, 'The last night of 1907') + A.text(110, 150, 17, 'flagpole', CREAM) + line(150, 146, 192, 140, 2.5, CREAM);
+      s += A.text(405, 150, 17, 'six men hold the rope', CREAM) + A.text(320, 270, 16, 'the roof of the tower', INK) + A.text(290, 84, 17, '100 bulbs', CREAM);
+      return A.frame(s, true);
+    },
+    drop(){
+      const px = 200;
+      let s = A.nightSky() + roof(px, 40);
+      s += ball(px, 186, 30, { bands: true, bulbs: true, glow: true });
+      s += line(px + 26, 60, px + 26, 136, 3, LIT, '7 7') + '<path d="M'+(px + 26)+' 148l-8 -12h16z" fill="'+LIT+'"/>';
+      [330, 372, 414, 456, 498, 540].forEach((x, i) => { s += kid(x, 226, [RED, BLUE, GREEN, ORANGE, RED, BLUE][i], true, 1.6); });
+      s += '<rect x="290" y="50" width="230" height="84" rx="10" fill="'+NIGHT+'" stroke="'+LIT+'" stroke-width="4"/>' + A.text(405, 114, 62, '1908', LIT);
+      s += A.tag(20, 14, 130, 'Midnight!') + A.text(96, 196, 18, '700 pounds', CREAM) + A.text(320, 270, 16, 'the roof of the tower', INK);
+      return A.frame(s, true);
+    },
+    fancy(){
+      let s = '<rect width="640" height="300" fill="'+CREAM+'"/>';
+      s += line(170, 0, 170, 60, 5, INK) + '<path d="M170 78q-4 -24 16 -34" fill="none" stroke="'+GREEN+'" stroke-width="9" stroke-linecap="round"/><path d="M184 50q22 -16 40 2q-22 14 -40 -2z" fill="'+GREEN+'" stroke="'+INK+'" stroke-width="2"/>';
+      s += ball(170, 150, 76, { fill: RED, bulbs: true, bulb: '#FF9A8A' });
+      s += line(470, 0, 470, 76, 5, INK) + crystalBall(470, 150, 76);
+      s += A.tag(20, 14, 210, 'The ball gets fancy') + A.text(170, 262, 18, 'a big apple', INK) + A.text(170, 284, 16, 'red bulbs, green stem', INK);
+      s += A.text(470, 262, 18, 'for the year 2000', INK) + A.text(470, 284, 16, 'crystal triangles', INK);
+      return A.frame(s);
+    },
+    spot(){
+      const y = 240;
+      let s = A.nightSky() + A.skyline(0, [70, 110, 60, 96, 80, 120, 66, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 104, 70, 116, 84, 60, 108, 76, 96, 64], DARK, y);
+      s += street(y) + tower(200, 130, 90, y) + line(245, 40, 245, 130, 5, GRAY) + crystalBall(245, 62, 26, true);
+      s += kid(420, 284, RED, true, 1.9) + kid(480, 284, BLUE, false, 1.9) + kid(540, 284, GREEN, true, 1.9);
+      s += A.tag(20, 14, 150, 'December 31') + A.text(340, 50, 17, 'the ball', CREAM) + line(300, 48, 280, 56, 2.5, CREAM);
+      s += A.text(440, 160, 30, '11:59', LIT) + A.text(440, 188, 16, '60 seconds to go', CREAM);
+      return A.frame(s, true);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs, night){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last), night);
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn, night){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c), night); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    timeball: {
+      title: 'Your turn: drop the time ball', cap: 'Each tap is one minute. What happens at noon?', hint: 'Keep tapping until the clock says 12:00.',
+      init: counter(4, timePic, c => c < 4 ? '1 more minute' : 'Done!', c => [
+        'It is 11:56. The sailor wants to set the ship\'s clock.',
+        '11:57. Not yet...',
+        '11:58. The ball goes up to the top of the pole. Get ready!',
+        '11:59. Everybody watches the ball.',
+        '12:00! The ball drops. Now the sailor knows it is noon, and sets the clock.'][c])
+    },
+    weigh: {
+      title: 'Your turn: weigh the balls', cap: 'Change what the ball is made of. Which one is the lightest? Try all three!', hint: 'Try all three buttons.',
+      init: three(['1907: iron and wood', '1920: only iron', '1955: aluminum'], weighPic, [
+        'Pick a ball to put on the scale.',
+        'The first ball: 700 pounds. That is a LOT for six men and a rope.',
+        'The iron ball: 400 pounds. Lighter, but still heavy.',
+        'The aluminum ball: only 150 pounds. Much easier to lower!'])
+    },
+    count: {
+      title: 'Your turn: run the countdown', cap: 'Each tap is 10 seconds. Count by 10s to midnight!', hint: 'Keep tapping until the ball is at the bottom.',
+      init: counter(6, countPic, c => c < 6 ? '10 more seconds' : 'Done!', c => c === 0 ? 'It is 11:59 at night. The ball is at the top.' : (c < 6 ? c*10 + ' seconds... The ball is ' + c*15 + ' feet down.' : '60 seconds! The ball slid 90 feet. Happy New Year!'), true)
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
