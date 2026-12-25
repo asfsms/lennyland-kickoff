@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #28 · How Do You Stand on Water?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 28: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 28, code: 'LDK-028', date: '2026-12-26', week: '2026-W52',
+  title: 'How Do You Stand on Water?',
+  theme: 'Physics you can feel',
+  pw: 'aHNpZnJhdFMgeWxiYm9XIHhpUy15dHhpUw==',
+  lede: 'Drop a rock in the sea. PLOP! It sinks. So how can a kid STAND on the sea?',
+  guess: { q: 'Surfers once built a giant board and squeezed onto it for one wave. How many people stood on that ONE board?', answer: 66, close: 10 },
+  pages: [
+    { scene: 'rock',   text: 'The secret is inside the board: {foam|Light stuff that is full of tiny air bubbles.}. A foam board pushes water out of its way, and the water pushes back UP. That push is called {buoyancy|The push from water that holds things up. Say it: BOY-un-see.}.' },
+    { toy: 'float',    text: 'More foam means a bigger push. So a thick, long board floats high and stays steady. A thin board sits low and wobbles, but it turns fast. Your turn: try three boards!' },
+    { scene: 'paddle', text: 'Floating is not surfing yet. You have to CATCH a wave, and a wave will not wait. Paddle hard BEFORE it reaches you, until you move almost as fast as the wave.',
+      quick: { q: 'Say you take 27 strokes to catch one wave and 35 strokes for the next. How many strokes is that?', expr: '27 + 35 =', answer: 62,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[27 + 35 = 62]] strokes. Strong arms!' } },
+    { toy: 'spot',     text: 'Where you lie matters too. Too far back, and the {nose|The front tip of a surfboard.} sticks up and you go slow. Too far forward, and the nose dives under. Your turn: find the sweet spot!' },
+    { scene: 'slope',  text: 'Now the wave lifts you. Its front is a hill made of water! {Gravity|The pull that makes things fall and roll downhill.} pulls you down that hill, so your board slides, faster and faster. You caught it!',
+      quick: { q: 'Say you catch 4 waves and slide for 7 seconds on each one. How many seconds do you slide?', expr: '4 × 7 =', answer: 28,
+               hint: 'Count by 4s, seven times.', fb: '[[4 × 7 = 28]] seconds of sliding. Whoosh!' } },
+    { toy: 'popup',    text: 'Time to {pop up|To jump from lying down to standing on a surfboard in one quick move.}! Hands flat by your ribs. Push your chest up. Bring your front foot to where your hands are. Then stand. Do it all in one quick move. Your turn!' },
+    { scene: 'stance', text: 'You are up! Stay LOW: bend your knees and spread your arms. Keep your feet on the middle line of the board. Look where you want to go, not down at your feet.' },
+    { scene: 'giant',  text: 'How much can foam hold up? In 2015, surfers in California built a board 42 feet long. **66** people stood on it and rode ONE wave together. A world record!', guessBack: true,
+      quick: { q: 'The record before that was 47 people on one board. How many more people is 66?', expr: '66 − 47 =', answer: 19,
+               hint: 'Start with the ones. You cannot take 7 from 6, so trade one ten for ten ones.', fb: '[[66 − 47 = 19]] more people. What a squeeze!' } },
+    { scene: 'fall',   text: 'Guess what? Every surfer falls, even champions. So fall like a starfish: flat, arms and legs wide, away from your board. When you come up, cover your head with your arms.' },
+    { scene: 'tryit',  text: '**Try it at home!** Lie on the floor. Hands by your ribs, push, front foot forward, stand low, eyes up. Do 10 pop-ups a day. In the sea, always surf with a grown-up close by.',
+      bonus: 'Bonus fact: People in Hawaii surfed hundreds of years ago. Their word for it means "wave sliding".' }
+  ],
+  riddle: { q: 'I have no wheels. A kid rides me down a white hill in winter. A surfboard does my job on a hill of water. What am I?', accept: ['sled', 'slead', 'sledge', 'sleigh', 'toboggan', 'tobogan', 'tobbogan', 'snowboard', 'snow board', 'snoboard'], answer: 'a sled',
+            hint: 'Think of snow. What do you sit on to slide down a snowy hill?', explain: 'A sled! (A snowboard is right too.) Gravity pulls a sled down a hill of snow. It pulls a surfboard down a hill of water in the same way.' },
+  shots: {
+    1: { q: 'Why is a thick, long board the best one to learn on?',
+         opts: ['It is heavy, so the waves cannot push it around', 'It has more foam, so the water pushes it up more and it stays steady', 'It is the fastest board at turning', 'It has more room for snacks'], a: 1,
+         hint: 'Think about the toy with three boards. Which one got the BIG push?', fb: 'More foam means a bigger push from the water. The thick board floats high and stays steady.' },
+    2: { q: 'What happens when you lie too far back on your board?',
+         opts: ['The nose dives under the water', 'The board tips over sideways', 'The nose sticks up, you go slow, and the wave rolls past', 'The board starts to dance'], a: 2,
+         hint: 'Think about the sweet spot toy. Which way did the nose point when you lay at the back?', fb: 'Too far back, and the nose sticks up. The board pushes water like a plow, so it is slow and the wave rolls past.' },
+    order: { q: 'How do you ride a wave? Tap the cards in order, from first to last.',
+             cards: ['Lie on the sweet spot of your board.', 'Paddle hard before the wave reaches you.', 'The wave lifts you and you slide down its hill.', 'Pop up: hands by your ribs, push, front foot forward.', 'Stand low and look where you want to go.'],
+             hint: 'You start lying down. What do your arms do before the wave gets to you?', fb: 'Sweet spot, paddle, slide, pop up, then stand low with your eyes up.' },
+    math: { q: 'The giant board was 504 inches long. The record board before it was 472 inches long. How many inches longer was the giant board?',
+            stack: ['504', '− 472'], answer: 32,
+            hint: 'Start with the ones. In the tens, you cannot take 7 from 0, so trade one hundred for ten tens.',
+            fb: '[[504 − 472 = 32]] inches longer. That is almost 3 feet!' },
+    coach: { q: 'You are the coach! Tell a new surfer: Why does a surfboard hold you up, and what makes it slide toward the beach?', starter: 'A surfboard holds you up because...',
+             ideas: ['the board is full of foam, it pushes water out of the way and the water pushes back up (buoyancy), and more foam gets a bigger push', 'the front of a wave is a hill of water and gravity pulls the board down that hill, which is why you paddle hard to catch the wave'],
+             rubric: ['I said the water pushes the board up (foam, floating or buoyancy).', 'I said the front of a wave is like a hill of water.', 'I said gravity pulls the board down that hill.'],
+             model: 'A surfboard is full of foam. It pushes water away, and the water pushes it back up, so it floats. The front of a wave is like a hill made of water, and gravity pulls the board down the hill. That is why it slides to the beach.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! One summer, a surf school taught 378 kids. The next summer, it taught 256 kids. How many kids is that in all?', stack: ['378', '+ 256'], answer: 634,
+        hint: 'Start with the ones: [[8 + 6 = 14]]. Write the 4 and carry 1 ten.', fb: '[[378 + 256 = 634]] kids. That is a lot of pop-ups!' },
+      { kind: 'tap', q: 'Brain teaser! Three surfers ride one after the other. Mia rides before Sam. Sam rides before Leo. Who rides last?', opts: ['Mia', 'Sam', 'Leo', 'Nobody'], a: 2,
+        hint: 'Put three fingers in a row: Mia, then Sam, then Leo. Which finger is at the end?', fb: 'Leo! Mia goes first, then Sam, then Leo.' }
+    ],
+    golden: { q: 'A surf team lines up its boards on the sand in 6 rows, with 6 boards in each row. How many boards is that?', expr: '6 × 6 =', answer: 36,
+              hint: 'You know [[6 × 5 = 30]]. Now add one more row of 6.', fb: '[[6 × 6 = 36]] boards. GOAL!' }
+  },
+  lesson: 'Today\'s story, "How Do You Stand on Water?": A rock sinks, but a surfboard floats, because it is full of foam. The board pushes water out of its way and the water pushes back up. That push is called buoyancy. More foam means a bigger push, so a thick, long board floats high and stays steady, and a thin board sits low and wobbles but turns fast. To surf, you have to catch a wave: paddle hard before it reaches you, until you move almost as fast as the wave. Lie on the sweet spot. Too far back and the nose sticks up and you go slow. Too far forward and the nose dives under. The front of a wave is a hill of water, and gravity pulls the board down it. To pop up, put your hands flat by your ribs, push your chest up, bring your front foot to where your hands are, and stand in one quick move. Stay low with bent knees and arms out, feet on the middle line, and look where you want to go. In 2015 in Huntington Beach, California, 66 people rode one wave on a board 42 feet long, a world record. The record before was 47 people. Every surfer falls: fall flat like a starfish, away from the board, and cover your head with your arms when you come up. Always surf with a grown-up close by. People in Hawaii surfed hundreds of years ago, and their word for it means wave sliding.',
+  chips: ['Why does a surfboard float?', 'Why do learners use big boards?', 'How do I catch a wave?', 'How do I pop up?', 'What do I do when I fall?'],
+  helperQA: [
+    { q: 'How do I pop up?', a: 'Hands flat by your ribs, push your chest up, and bring your front foot to where your hands are. Then stand low, all in one quick move.' },
+    { q: 'Why does a surfboard float?', a: 'It is full of foam. It pushes water out of the way, and the water pushes it back up. That push is called buoyancy.' }
+  ],
+  dinner: [
+    'A surfboard floats because it pushes water away and the water pushes it back up. That push is called buoyancy.',
+    'The front of a wave is a hill of water, and gravity pulls a surfboard down it like a sled on snow.',
+    'In 2015, 66 people rode one wave together on a surfboard 42 feet long.'
+  ],
+  notes: [
+    'Why a board floats: buoyancy and gravity are the two forces on a surfer waiting for a wave (Exploratorium, Let\'s Talk Science). The game says "more foam means a bigger push": a bigger board pushes more water aside, so it can hold more weight and is steadier. It leaves out that a moving board also gets lift from the water rushing under it, which is part of why a small board that barely floats a surfer at rest works well at speed. The toy shows the three boards with a child standing on still water, which is a simplification. Not every surfboard has a foam core (some are wood or hollow), but nearly all boards made today do, and learner boards are soft foam.',
+    'Catching a wave and sliding: the Exploratorium explains that a surfer paddles up to speed to catch a wave, and that the rising water puts the surfer on a slope where gravity pulls the board down. The game says "almost as fast as the wave". The technique tips are standard coaching: lie so the nose is level with or just above the water (Red Bull), put your hands by your ribs and bring the front foot to where your hands were for the pop-up (Red Bull, The Inertia), keep your knees bent, arms out and feet centered on the board, and look where you want to go. Coaches differ on small points (for example exactly where the hands go). A child should learn in the water from a teacher; the game says to surf with a grown-up close by.',
+    'The record: on June 20, 2015, in Huntington Beach, California, 66 people rode one board, the Guinness World Record for most people riding a surfboard. The board was 42 feet long, about 11 feet wide and weighed 1,300 pounds. News reports say the ride lasted 12 seconds; Guinness says 13. The game gives no time. The earlier record was 47 people on a board of 39 feet 4 inches in Queensland, Australia. In the math shot, 504 inches is 42 feet and 472 inches is 39 feet 4 inches.',
+    'Falling: surf schools teach to fall flat (one coach says "think of a starfish"), away from the board and never head first, and to cover your head with your arms as you come up. The game gives the advice without saying what could go wrong. Hawaii: the Hawaiian name for surfing, he\'e nalu, means "wave sliding"; boards were carved from wood such as koa and wiliwili. Made up for the math: the 27 and 35 strokes, the 4 waves of 7 seconds, the surf school with 378 and 256 kids, the three surfers in the brain teaser. The surf team with 6 rows of 6 boards is made up too.'
+  ],
+  sources: [
+    { t: 'Exploratorium: The Science of Surfing', u: 'https://annex.exploratorium.edu/theworld/surfing/physics/surfsci2.html' },
+    { t: 'Let\'s Talk Science: The Physics of Surfing', u: 'https://letstalkscience.ca/educational-resources/stem-explained/physics-surfing' },
+    { t: 'Guinness World Records: Most people riding a surfboard', u: 'https://www.guinnessworldrecords.com/world-records/most-people-riding-a-surfboard' },
+    { t: 'Red Bull: Surfing for beginners', u: 'https://www.redbull.com/ie-en/surfing-for-beginners-guide' },
+    { t: 'Surfer Today: How to fall off a surfboard safely', u: 'https://www.surfertoday.com/surfing/13587-how-to-fall-off-a-surfboard-safely' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#8E95AD', CREAM = '#FFF6DD', WOOD = '#C99A5B', ORANGE = '#F08A3C', SEA = '#3E9BD6', DEEP = '#2B7FBF', SKIN = '#F1C9A5', SAND = '#F2D9A0';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function arrow(x1, y1, x2, y2, color, w){
+    const a = Math.atan2(y2 - y1, x2 - x1), h = 18;
+    return line(x1, y1, x2, y2, w || 4, color) + '<path d="M'+x2+' '+y2+'L'+(x2 - h*Math.cos(a - 0.5)).toFixed(1)+' '+(y2 - h*Math.sin(a - 0.5)).toFixed(1)+'L'+(x2 - h*Math.cos(a + 0.5)).toFixed(1)+' '+(y2 - h*Math.sin(a + 0.5)).toFixed(1)+'z" fill="'+color+'"/>';
+  }
+  /* the sea from y down, with a rippled top */
+  function sea(y){
+    let d = 'M0 '+y; for(let x = 0; x < 640; x += 40) d += 'q10 -7 20 0t20 0';
+    return '<rect y="'+y+'" width="640" height="'+(300 - y)+'" fill="'+SEA+'"/><path d="'+d+'" fill="none" stroke="'+WHITE+'" stroke-width="3" stroke-linecap="round"/>';
+  }
+  /* a surfboard seen from the side: centered at cx, its top at y */
+  function board(cx, y, len, th, color){
+    const x = cx - len/2;
+    return '<rect x="'+x+'" y="'+y+'" width="'+len+'" height="'+th+'" rx="'+(th/2)+'" fill="'+(color||GOLD)+'" stroke="'+INK+'" stroke-width="3"/><path d="M'+(x + len*0.12)+' '+(y + th)+'l-10 14h20z" fill="'+INK+'"/>';
+  }
+  /* a simple figure seen from the side, facing right. (x, y) is where the feet (or the tummy) touch the board */
+  const POSES = {
+    low:   { head: [8, -58],  lines: [[-16, 0, -9, -15], [-9, -15, 0, -28], [16, 0, 13, -15], [13, -15, 0, -28], [0, -28, 5, -47], [5, -47, -20, -42], [5, -47, 30, -44]] },
+    tall:  { head: [0, -66],  lines: [[-5, 0, -3, -30], [5, 0, 3, -30], [0, -30, 0, -55], [0, -52, -10, -34], [0, -52, 10, -34]] },
+    prone: { head: [26, -13], lines: [[-44, -5, -18, -6], [-18, -6, 16, -7], [12, -7, 28, 7]] },
+    wings: { head: [26, -13], lines: [[-44, -5, -18, -6], [-18, -6, 16, -7], [14, -9, -4, -26], [-4, -26, 2, -2]] },
+    cobra: { head: [20, -36], lines: [[-44, -5, -14, -6], [-14, -6, 12, -25], [11, -23, 12, -2]] },
+    lunge: { head: [14, -50], lines: [[-46, -2, -10, -20], [-10, -20, 10, -27], [10, -27, 8, -1], [-10, -20, 8, -40], [8, -40, 30, -2]] },
+    star:  { head: [0, -24],  lines: [[0, -14, 0, 8], [0, -10, -22, -22], [0, -10, 22, -22], [0, 8, -16, 24], [0, 8, 16, 24]] },
+    cover: { head: [0, -12],  lines: [[-12, 2, -12, -18], [-12, -18, 0, -24], [12, 2, 12, -18], [12, -18, 0, -24]] }
+  };
+  function fig(x, y, k, color, pose, rot){
+    const p = POSES[pose];
+    let s = '<g transform="translate('+x+' '+y+') scale('+k+')'+(rot ? ' rotate('+rot+')' : '')+'">';
+    p.lines.forEach(l => { s += '<path d="M'+l[0]+' '+l[1]+'L'+l[2]+' '+l[3]+'" stroke="'+color+'" stroke-width="7" stroke-linecap="round"/>'; });
+    return s + '<circle cx="'+p.head[0]+'" cy="'+p.head[1]+'" r="8" fill="'+SKIN+'" stroke="'+INK+'" stroke-width="1.5"/></g>';
+  }
+  function splash(x, y, n){ let s = ''; for(let i = 0; i < (n||5); i++){ const a = Math.PI*(0.15 + 0.7*i/((n||5) - 1)); s += '<circle cx="'+(x + Math.cos(a)*26).toFixed(1)+'" cy="'+(y - Math.sin(a)*22).toFixed(1)+'" r="5" fill="'+WHITE+'" stroke="'+DEEP+'" stroke-width="1.5"/>'; } return s; }
+  function speed(x, y){ return line(x, y, x - 46, y, 4, WHITE) + line(x - 8, y + 14, x - 60, y + 14, 4, WHITE) + line(x, y + 28, x - 40, y + 28, 4, WHITE); }
+
+  /* toy 1 picture: m = 0 nothing yet, 1 thin board, 2 middle board, 3 thick board */
+  function floatPic(m){
+    const y = 190, cx = 220;
+    let s = A.sun(585, 44) + sea(y);
+    s += A.tag(20, 14, 270, ['Which board is the steadiest?', 'Thin board: little foam', 'Middle board: more foam', 'Thick board: lots of foam'][m]);
+    if(m === 0){ s += A.text(220, 130, 20, 'Pick a board!', INK); }
+    else {
+      const b = [null, { len: 120, th: 8, top: y + 5 }, { len: 180, th: 14, top: y - 6 }, { len: 250, th: 26, top: y - 18 }][m];
+      s += board(cx, b.top, b.len, b.th, [null, RED, ORANGE, GOLD][m]);
+      if(m === 1) s += fig(cx, b.top, 1.5, BLUE, 'tall', 9) + A.text(cx - 62, 96, 26, '~', RED) + A.text(cx + 66, 96, 26, '~', RED) + A.text(cx, 62, 17, 'Wobble, wobble!', RED);
+      else s += fig(cx, b.top, 1.5, BLUE, 'low') + (m === 3 ? A.text(cx, 66, 17, 'Nice and steady!', GREEN) : '');
+      for(let i = 0; i < m; i++){ const ax = cx + (i - (m - 1)/2)*56; s += arrow(ax, 276, ax, 232, WHITE, 6); }
+    }
+    s += A.text(510, 96, 18, 'The push from the water', INK) + '<rect x="410" y="110" width="200" height="30" rx="6" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/>';
+    if(m) s += '<rect x="411.5" y="111.5" width="'+[0, 60, 125, 197][m]+'" height="27" rx="5" fill="'+[null, RED, ORANGE, GREEN][m]+'"/>' + A.text(510, 170, 22, ['', 'a small push', 'a bigger push', 'a BIG push!'][m], [null, RED, ORANGE, GREEN][m]);
+    return s;
+  }
+  /* toy 2 picture: m = 0 an empty board, 1 too far back, 2 too far forward, 3 the sweet spot */
+  function spotPic(m){
+    const y = 190, cx = 300;
+    let s = A.sun(585, 44) + sea(y);
+    s += A.tag(20, 14, 250, ['Where will you lie?', 'Too far back', 'Too far forward', 'The sweet spot!'][m]);
+    const rot = [0, -11, 9, -1][m], off = [0, -48, 50, 0][m];
+    s += '<g transform="rotate('+rot+' '+cx+' '+y+')">' + board(cx, y - 10, 220, 14, GOLD) + (m ? fig(cx + off, y - 10, 1.5, BLUE, 'prone') : '') + '</g>';
+    if(m === 0) s += A.text(cx + 124, y - 22, 16, 'nose', INK, 'start') + A.text(cx - 124, y - 22, 16, 'tail', INK, 'end') + A.text(cx, 120, 20, 'Try all three spots.', INK);
+    if(m === 1) s += A.text(470, 120, 18, 'The nose sticks up.', RED) + A.text(470, 144, 18, 'So slow...', RED) + arrow(400, 250, 560, 250, WHITE, 5) + A.text(480, 282, 16, 'The wave rolls past you.', WHITE);
+    if(m === 2) s += splash(cx + 112, y + 2, 6) + A.text(470, 110, 18, 'The nose dives under.', RED) + A.text(470, 134, 18, 'SPLASH!', RED);
+    if(m === 3) s += speed(cx - 124, y - 14) + A.text(470, 110, 18, 'The nose is just', GREEN) + A.text(470, 134, 18, 'above the water. Zoom!', GREEN);
+    return s;
+  }
+  /* toy 3 picture: c = taps (0 to 4), one step of the pop-up each */
+  function popPic(c){
+    const y = 206, cx = 300;
+    let s = A.sun(585, 44) + sea(y) + board(cx, y - 10, 260, 16, GOLD);
+    s += fig(cx, y - 10, 1.9, BLUE, ['prone', 'wings', 'cobra', 'lunge', 'low'][c]);
+    s += A.tag(20, 14, 300, ['Lying flat. Ready?', '1. Hands flat by your ribs', '2. Push your chest up', '3. Front foot to your hands', '4. Stand low. You are UP!'][c]);
+    for(let i = 1; i <= 4; i++) s += '<circle cx="'+(230 + i*36)+'" cy="266" r="13" fill="'+(i <= c ? GOLD : DEEP)+'" stroke="'+WHITE+'" stroke-width="2.5"/>' + A.text(230 + i*36, 272, 16, i, i <= c ? INK : WHITE);
+    if(c === 1) s += A.text(510, 120, 17, 'Elbows up, like', INK) + A.text(510, 142, 17, 'chicken wings!', INK);
+    if(c === 3) s += A.text(510, 120, 17, 'Do not stop', INK) + A.text(510, 142, 17, 'on your knees.', INK);
+    if(c === 4) s += A.text(510, 120, 22, 'You did it!', GREEN);
+    return s;
+  }
+
+  window.SCENES = {
+    rock(){
+      const y = 150;
+      let s = A.sun(585, 44) + sea(y);
+      s += '<path d="M112 236l16 -30h40l22 22l-10 28h-52z" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + arrow(150, 166, 150, 196, WHITE, 5);
+      s += '<circle cx="176" cy="188" r="5" fill="none" stroke="'+WHITE+'" stroke-width="2"/><circle cx="188" cy="170" r="4" fill="none" stroke="'+WHITE+'" stroke-width="2"/>';
+      s += A.text(150, 120, 30, 'PLOP!', RED) + A.text(150, 286, 17, 'A rock sinks.', WHITE);
+      s += board(450, y - 8, 190, 16, GOLD) + fig(450, y - 8, 1.5, BLUE, 'low');
+      s += arrow(410, 216, 410, 176, WHITE, 6) + arrow(450, 216, 450, 176, WHITE, 6) + arrow(490, 216, 490, 176, WHITE, 6);
+      s += A.text(450, 246, 17, 'The water pushes UP.', WHITE) + A.text(450, 286, 17, 'A surfer floats!', WHITE);
+      s += A.tag(230, 14, 180, 'Sink or float?');
+      return A.frame(s);
+    },
+    paddle(){
+      const y = 180;
+      let s = A.sun(585, 44) + sea(y);
+      s += '<path d="M0 '+y+'Q110 70 250 '+y+'z" fill="'+DEEP+'" stroke="'+WHITE+'" stroke-width="3"/>' + arrow(150, 120, 230, 132, WHITE, 5);
+      s += board(430, y - 10, 190, 14, GOLD) + fig(430, y - 10, 1.5, BLUE, 'prone') + splash(476, y + 4, 4) + speed(326, y - 16);
+      s += A.tag(20, 14, 210, 'Here comes a wave!') + A.text(440, 110, 22, 'Paddle, paddle, paddle!', INK) + A.text(112, 250, 17, 'the wave', WHITE);
+      return A.frame(s);
+    },
+    slope(){
+      let s = A.sun(585, 44);
+      s += '<path d="M0 300L0 96Q150 56 290 112Q450 180 640 252L640 300z" fill="'+SEA+'" stroke="'+WHITE+'" stroke-width="4"/>';
+      s += '<path d="M0 96Q60 78 120 84" fill="none" stroke="'+WHITE+'" stroke-width="10" stroke-linecap="round"/>';
+      s += '<g transform="rotate(24 330 128)">' + board(330, 122, 170, 13, GOLD) + fig(330, 122, 1.4, BLUE, 'low') + '</g>';
+      s += arrow(440, 128, 540, 176, RED, 6) + A.text(530, 128, 20, 'gravity', RED) + A.text(190, 220, 20, 'a hill made of water', WHITE);
+      s += A.tag(20, 14, 170, 'You caught it!');
+      return A.frame(s);
+    },
+    stance(){
+      const y = 222;
+      let s = sea(y) + board(230, y - 12, 320, 18, GOLD) + fig(230, y - 12, 2.5, BLUE, 'low');
+      s += A.text(70, 58, 18, 'eyes up', INK) + line(110, 56, 228, 62, 2.5, INK);
+      s += A.text(72, 112, 18, 'arms out', INK) + line(118, 110, 176, 106, 2.5, INK);
+      s += A.text(78, 176, 18, 'knees bent', INK) + line(132, 174, 200, 174, 2.5, INK);
+      s += arrow(262, 54, 322, 48, RED, 4);
+      s += '<rect x="408" y="40" width="216" height="150" rx="12" fill="'+CREAM+'" stroke="'+INK+'" stroke-width="3"/>' + A.text(516, 66, 16, 'from above', INK);
+      s += '<ellipse cx="516" cy="110" rx="92" ry="26" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/>' + line(430, 110, 602, 110, 2.5, RED, '8 6');
+      s += '<ellipse cx="486" cy="110" rx="7" ry="15" fill="'+BLUE+'"/><ellipse cx="546" cy="110" rx="7" ry="15" fill="'+BLUE+'" transform="rotate(35 546 110)"/>';
+      s += A.text(516, 166, 16, 'feet on the middle line', INK);
+      s += A.tag(408, 196, 216, 'Stay LOW!');
+      return A.frame(s);
+    },
+    giant(){
+      const y = 196;
+      let s = A.sun(585, 44) + sea(y) + board(320, y - 14, 580, 22, GOLD);
+      const cs = [RED, BLUE, GREEN, ORANGE, WHITE];
+      for(let i = 0; i < 22; i++) s += A.person(62 + i*24.5, y - 14, cs[i % 5], i % 2 === 0);
+      s += A.text(320, 96, 44, '66 people!', RED) + A.tag(20, 14, 220, 'One board, one wave');
+      s += line(34, 250, 606, 250, 3, WHITE) + line(34, 240, 34, 260, 3, WHITE) + line(606, 240, 606, 260, 3, WHITE) + A.text(320, 280, 18, '42 feet long', WHITE);
+      return A.frame(s);
+    },
+    fall(){
+      const y = 196;
+      let s = A.sun(585, 44) + sea(y);
+      s += '<g transform="rotate(-8 130 '+y+')">' + board(130, y - 8, 170, 14, GOLD) + '</g>';
+      s += fig(330, 118, 2, BLUE, 'star') + arrow(214, 150, 268, 132, RED, 4) + A.text(180, 104, 17, 'away from', INK) + A.text(180, 126, 17, 'your board', INK);
+      s += A.text(330, 46, 18, 'flat, like a starfish', INK);
+      s += fig(540, y + 4, 1.8, BLUE, 'cover') + '<rect x="500" y="'+(y + 2)+'" width="80" height="30" fill="'+SEA+'"/>' + A.text(540, 130, 17, 'cover your head', INK) + A.text(540, 262, 16, 'coming up', WHITE);
+      s += A.tag(20, 14, 180, 'Everybody falls!');
+      return A.frame(s);
+    },
+    tryit(){
+      const y = 226;
+      let s = '<rect width="640" height="300" fill="'+CREAM+'"/><rect y="'+y+'" width="640" height="'+(300 - y)+'" fill="'+WOOD+'"/>' + line(0, y, 640, y, 3, INK);
+      s += '<rect x="60" y="56" width="120" height="100" rx="6" fill="#BFE3FA" stroke="'+INK+'" stroke-width="3"/>' + line(120, 56, 120, 156, 3, INK) + line(60, 106, 180, 106, 3, INK) + A.sun(150, 84);
+      s += '<rect x="170" y="'+(y - 10)+'" width="300" height="12" rx="5" fill="'+ORANGE+'" stroke="'+INK+'" stroke-width="3"/>' + fig(320, y - 10, 2.1, BLUE, 'cobra');
+      s += A.text(320, 276, 17, 'A towel can be your board.', INK) + A.text(546, 130, 54, 'x 10', RED) + A.text(546, 160, 17, 'every day', INK);
+      s += A.tag(230, 14, 220, 'Practice on the floor');
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    float: {
+      title: 'Your turn: try three boards', cap: 'Change the board. Which one gets the biggest push from the water? Try all three!', hint: 'Try all three boards.',
+      init: three(['Thin board', 'Middle board', 'Thick board'], floatPic, [
+        'Pick a board and stand on it.',
+        'The thin board has little foam, so the push is small. It sits low and wobbles. Experts like it because it turns fast.',
+        'The middle board has more foam. A bigger push! It floats higher.',
+        'The thick board has lots of foam. A BIG push! It floats high and stays steady. The best board for learning.'])
+    },
+    spot: {
+      title: 'Your turn: find the sweet spot', cap: 'Change where you lie on the board. Watch the nose! Try all three spots.', hint: 'Try all three spots.',
+      init: three(['Lie far back', 'Lie far forward', 'Lie in the middle'], spotPic, [
+        'Pick a spot to lie on.',
+        'Too far back! The nose sticks up and the board pushes water like a plow. You are too slow, and the wave rolls past.',
+        'Too far forward! The nose dives under the water. Splash!',
+        'The sweet spot! The nose is just above the water, and the board glides. Now you can catch the wave.'])
+    },
+    popup: {
+      title: 'Your turn: pop up', cap: 'Each tap is one step of the pop-up. On a real wave, the steps flow into one quick move.', hint: 'Keep tapping until you are standing.',
+      init: counter(4, popPic, c => ['Hands by my ribs', 'Push up', 'Front foot forward', 'Stand low', 'Done!'][c], c => [
+        'You are lying on the sweet spot. The wave is lifting you. Go!',
+        'Step 1. Hands flat on the board, next to your ribs. Elbows up.',
+        'Step 2. Push your chest up with your arms.',
+        'Step 3. Bring your front foot forward, to where your hands are.',
+        'Step 4. Let go and stand low, knees bent, arms out. You popped up!'][c])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>

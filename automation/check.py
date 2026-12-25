@@ -148,7 +148,7 @@ def lint(G, scenes, toys, entry, data, nnn, passcode):
     if G.get("code") != f"LDK-{nnn}": bad(f"GAME.code should be LDK-{nnn}")
     try:
         d = datetime.date.fromisoformat(G.get("date", ""))
-        if d.weekday() > 4 and int(nnn) != 1: bad("GAME.date is not a weekday")
+        if d.weekday() > 4 and int(nnn) != 1 and not entry.get("special"): bad("GAME.date is not a weekday")
         iso = d.isocalendar(); wk = f"{iso[0]}-W{iso[1]:02d}"
         if G.get("week") != wk: bad(f"GAME.week should be {wk}")
     except ValueError:

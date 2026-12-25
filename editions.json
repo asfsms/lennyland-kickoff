@@ -351,6 +351,20 @@
       "riddle": "a clock",
       "golden": "3 x 7",
       "pw": "c3RhSCBwb1QgZ25pa25pbEIgeGlT"
+    },
+    {
+      "n": 28,
+      "code": "LDK-028",
+      "date": "2026-12-26",
+      "week": "2026-W52",
+      "title": "How Do You Stand on Water?",
+      "path": "e/028/",
+      "theme": "Physics you can feel",
+      "topic": "How a surfer stands on water and how to surf better: a foam board is pushed up by the water (buoyancy), more foam gets a bigger push, the front of a wave is a hill that gravity pulls the board down, the sweet spot for lying on the board, the pop-up in four steps, standing low with eyes up, falling flat like a starfish, and the 2015 record of 66 people on one 42-foot board",
+      "riddle": "a sled",
+      "golden": "6 x 6",
+      "pw": "aHNpZnJhdFMgeWxiYm9XIHhpUy15dHhpUw==",
+      "special": true
     }
   ],
   "weeks": {

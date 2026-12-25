@@ -19,7 +19,7 @@ The site is this repository, served at https://kickoff.lennyland.games/. You wri
 1. Get today's date in New York: `TZ=America/New_York date +%F` and the weekday with `+%u` (1 = Monday).
 2. A **school day** is Monday to Friday, except these days off:
    - 2026-11-26, 2026-11-27 (Thanksgiving)
-   - 2026-12-24 through 2027-01-01 (winter break)
+   - 2026-12-24 through 2027-01-01 (winter break), except the dates listed under "Special days" below
    - 2027-01-18 (Martin Luther King Jr. Day)
    - 2027-02-15 (Presidents' Day)
    - 2027-05-31 (Memorial Day)
@@ -28,6 +28,49 @@ The site is this repository, served at https://kickoff.lennyland.games/. You wri
    anything, unless the run message says `BUILD NEXT`; then the target date is the next school day.
 4. Read `editions.json`. If a game with the target date already exists, stop without doing anything.
 5. The new game number is the highest `n` plus one. `NNN` is that number with three digits.
+
+### Special days
+
+Some games are planned ahead for days inside a break. On the dates in this table, today counts as a school day:
+build the game, with the theme and topic given here instead of choosing your own in Step 2. On these dates the
+rule about one "Bed-Stuy, Brooklyn and New York" day a week does not apply, and the last page may start with
+`**Spot it at the beach!**` as well as the usual openers. Every other rule in this file applies in full.
+
+A game in `editions.json` marked `"special": true` was built by hand and may have a weekend date. Count it like
+any other game for numbers, themes, titles, topics and passcodes. Do not add `special` to a game you build.
+
+| Date | Theme | Topic |
+|---|---|---|
+| 2026-12-28 | How things work | **The water staircase.** How a giant ship climbs up and over the land of Panama through the locks of the canal: the gates close, water runs in from the lake above (no pumps), the ship floats up a step, and it comes down the same way on the other side. A toy where the child fills a lock step by step. Real numbers for the height of the lake, the length of the trip and how long it takes. Leave the hardships of building the canal out of the child's text and say so in `notes` |
+| 2026-12-29 | Earth and space | **Why the ground wiggles.** Earthquakes, told so a child feels calm and knows what to do. Follow every rule under "The earthquake game" below |
+| 2026-12-30 | Sports science | **The wave that traveled a week.** The wave a surfer rides was born in a far-away storm: wind makes waves, the swell crosses the ocean for days, the water itself stays where it is while the wave moves on (a toy can show a floating ball going round in a circle), and the wave breaks when the sea gets shallow. Game 28 already covered why a board floats, how to pop up and how to fall; do not repeat it |
+| 2026-12-31 | Physics you can feel | **The beach that grows and shrinks.** Tides: the Moon's pull heaps the sea up, the Earth turns under the heaps, so most coasts get two high tides and two low tides a day. Some coasts have huge tides and others, close by, small ones; the two coasts of Panama are a good true example, and so is the biggest tide in the world. A toy where the child moves the Moon or the clock and watches the water. One calm line of beach sense: a tide comes back in, so check the tide times with a grown-up |
+
+### The earthquake game (2026-12-29)
+
+Some players have felt small earthquakes. This game exists so that a child who is a little worried ends up
+feeling like the expert. It is the one game where being careful matters more than being funny.
+
+- **Explain it:** the ground is made of giant pieces that fit like a puzzle and move about as slowly as
+  fingernails grow. Where two pieces stick and then slip, the ground shakes. Most earthquakes are too small to
+  feel. After a bigger one come aftershocks: smaller shakes while the ground settles, which come less and less
+  often as the days go by.
+- **Teach what to do,** exactly as the official guidance says. Check the wording on shakeout.org, ready.gov, the
+  U.S. Geological Survey and the Red Cross, and for the coast on tsunami.gov or the UNESCO tsunami pages.
+  Indoors: Drop, Cover, Hold On, and stay inside until the shaking stops. Outdoors: move to an open space, away
+  from buildings, trees and wires. Near the sea: when strong or long shaking stops, walk with your grown-ups to
+  high ground or away from the water, without waiting to be told. If a source says it differently, use the
+  source's version and say so in `notes`.
+- One toy lets the child practice the three steps in order. Another can show how a building is made to sway.
+- **Tone:** calm, warm and curious. The jokes belong to the science (the fingernail speed), never to the danger.
+- **Never** show or mention damage, injuries, deaths, fallen buildings, trapped people, or any real earthquake
+  that hurt people. Name no recent earthquake. Draw no giant waves. The word tsunami may appear once, with a
+  tappable meaning ("big waves that can follow a strong earthquake under the sea"), next to what to do.
+- Do not promise that nothing bad can ever happen, and do not call earthquakes dangerous or scary. Say what is
+  true: most are small, engineers design buildings to sway, and knowing what to do is how people stay safe.
+- The last page is `**Try it at home!**`: practice the drill with a grown-up and pick the safe spot in each room.
+- The title, the riddle and the passcode stay gentle: nothing about houses shaking or things breaking.
+- The reviewer checks every safety step against the official sources, word by word. Any doubt is a blocker.
 
 ## Step 1b: read what the players said
 
