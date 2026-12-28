@@ -365,6 +365,19 @@
       "golden": "6 x 6",
       "pw": "aHNpZnJhdFMgeWxiYm9XIHhpUy15dHhpUw==",
       "special": true
+    },
+    {
+      "n": 29,
+      "code": "LDK-029",
+      "date": "2026-12-28",
+      "week": "2026-W53",
+      "title": "The Staircase Made of Water",
+      "path": "e/029/",
+      "theme": "How things work",
+      "topic": "How a giant ship climbs over the land of Panama on a staircase of water: the canal's middle is Gatun Lake, 85 feet above the sea, so locks lift the ship (gates shut, water runs in from above through tunnels by gravity with no pumps, the ship floats up), three steps up and three steps down, 8 mules that hold a big ship steady, and a trip of about 50 miles in about 10 hours",
+      "riddle": "an elevator",
+      "golden": "4 x 8",
+      "pw": "c2J1dGh0YUIgbkkgc2VsdU0gdGhnaUU="
     }
   ],
   "weeks": {
@@ -373,6 +386,7 @@
     "2026-W49": "b296YUsgZWxmZmFXIGduaWxnZ3VK",
     "2026-W50": "YWJ1VCBsZXp0ZXJQIGduaWxibXVU",
     "2026-W51": "b2dub0IgbGVnYUIgZ25pbGdnaVc=",
-    "2026-W52": "b2puYUIgbmlmZnVNIGduaXB1Y2NpSA=="
+    "2026-W52": "b2puYUIgbmlmZnVNIGduaXB1Y2NpSA==",
+    "2026-W53": "ZWxlbHVrVSB0dW5vY29DIGduaXRyb25T"
   }
 }

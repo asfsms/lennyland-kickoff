@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #29 · The Staircase Made of Water</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 29: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 29, code: 'LDK-029', date: '2026-12-28', week: '2026-W53',
+  title: 'The Staircase Made of Water',
+  theme: 'How things work',
+  pw: 'c2J1dGh0YUIgbkkgc2VsdU0gdGhnaUU=',
+  lede: 'A giant ship wants to get from one ocean to the other. But there is LAND in the way, and the only shortcut goes UP, over a hill!',
+  guess: { q: 'The shortcut goes up to a lake and down again. How many feet above the sea is that lake?', answer: 85, close: 13 },
+  pages: [
+    { scene: 'map',    text: 'The land is Panama, a skinny strip between two oceans. Sailing around it means going all the way around South America. That is thousands of extra miles!' },
+    { scene: 'hill',   text: 'So people dug a {canal|A water road that people dig for boats.} across, about 50 miles long. But the middle of it is a lake, high up on the land. Can a ship sail up a hill?' },
+    { scene: 'lockin', text: 'The trick is a {lock|A giant water box with gates at both ends that lifts or lowers a ship.}. The ship sails in, and steel gates shut behind it. The tallest gates are 82 feet high, and the shortest are 47.',
+      quick: { q: 'The tallest gates are 82 feet high and the shortest are 47. How many feet taller are the tall ones?', expr: '82 − 47 =', answer: 35,
+               hint: 'Start with the ones. You cannot take 7 from 2, so trade one ten for ten ones.', fb: '[[82 − 47 = 35]] feet taller. Those are some BIG doors!' } },
+    { toy: 'fill',     text: 'Now a worker opens a {valve|A door inside a pipe. Open it, and water can flow.}. Water from the lake above runs down into the lock, and the ship floats UP with it. Your turn: fill the lock!' },
+    { scene: 'tunnel', text: 'The wild part: there are NO pumps! {Gravity|The pull that makes things fall and makes water run downhill.} pulls the water downhill through tunnels 18 feet wide, and it bubbles up from the floor. One fill takes 8 to 10 minutes.',
+      quick: { q: 'Say one fill takes 8 minutes. How many minutes do 3 fills take?', expr: '3 × 8 =', answer: 24,
+               hint: 'Count by 8s, three times.', fb: '[[3 × 8 = 24]] minutes of filling. Glug, glug, glug!' } },
+    { scene: 'stairs', text: 'Three locks in a row make a staircase of water. At the top, the ship floats on Gatun Lake, **85** feet above the sea. A ship just climbed a hill!', guessBack: true },
+    { toy: 'updown',   text: 'Going down? The same lock can do that too: let the water OUT at the bottom, and the ship floats down. Your turn: try the valves!' },
+    { scene: 'mules',  text: 'Little trains called {mules|Small electric trains on the lock walls. They hold a ship steady with ropes.} keep the ship in the middle with ropes. A big ship gets 8 of them! About 36 ships cross on a busy day.',
+      quick: { q: 'Say 36 ships cross one day and 38 the next. How many ships is that in all?', expr: '36 + 38 =', answer: 74,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[36 + 38 = 74]] ships. What a traffic jam!' } },
+    { toy: 'trip',     text: 'Three steps up, a sail across the lake, three steps down. The whole trip takes about 10 hours, not weeks. Your turn: sail from ocean to ocean!' },
+    { scene: 'tub',    text: '**Try it at home!** Put a toy boat in the tub or the sink, and let the water run in with a grown-up. The boat floats up, just like the giant ship!',
+      bonus: 'Bonus fact: The canal opened on August 15, 1914. The first ship to make the official trip was named the Ancon.' }
+  ],
+  riddle: { q: 'I go up and down all day, but I have no legs. My doors shut behind you, and I carry you between floors, the way a lock carries ships. What am I?', accept: ['elevator', 'elevater', 'elavator', 'elivator', 'elevtor', 'lift'], answer: 'an elevator',
+            hint: 'You find me in a tall building. You step in and push a button.', explain: 'An elevator! You go in, the doors shut, and it lifts you up or down. A lock does the same for ships, with water.' },
+  shots: {
+    1: { q: 'Why does the canal need locks?',
+         opts: ['The two oceans are at different heights, so the water would rush across', 'The canal is too narrow, so the ships have to take turns', 'The middle of the canal is a lake high above the sea, and a ship cannot sail uphill', 'The ships get tired and need a nap'], a: 2,
+         hint: 'Think about the middle of the trip. Where is the water there?', fb: 'The middle of the canal is Gatun Lake, 85 feet above the sea. A ship cannot sail uphill, so the locks lift it.' },
+    2: { q: 'How does the water get into a lock to lift the ship?',
+         opts: ['Giant pumps push it up from the sea', 'It runs downhill from the lake above, through tunnels under the floor', 'The mules pour it in from the walls', 'It comes over the top of the gates like a waterfall'], a: 1,
+         hint: 'Think about the wild part. What does all the work?', fb: 'No pumps! Gravity pulls water from the lake above down through tunnels, and it bubbles up from the floor.' },
+    order: { q: 'How does a lock lift a ship? Tap the cards in order, from first to last.',
+             cards: ['The ship sails into the lock.', 'The gates shut behind the ship.', 'A valve opens, and water runs in from above.', 'The ship floats up with the water.', 'The front gates open, and the ship sails on.'],
+             hint: 'The ship has to be inside first. And the front gates open only when the water is level.', fb: 'Sail in, shut the gates, let the water in, float up, and sail out at the top.' },
+    math: { q: 'The longest ships that fit in these locks are 965 feet long. A ship that is 728 feet long sails in. How many feet shorter is it?',
+            stack: ['965', '− 728'], answer: 237,
+            hint: 'Start with the ones. You cannot take 8 from 5, so trade one ten for ten ones.',
+            fb: '[[965 − 728 = 237]] feet shorter. Plenty of room!' },
+    coach: { q: 'You are the coach! Tell your team: Why can\'t a ship just sail to the lake, and how does a lock lift it up?', starter: 'A ship cannot sail to the lake because...',
+             ideas: ['the lake in the middle of the canal is 85 feet higher than the sea, and a ship cannot sail uphill', 'in a lock the gates shut, water runs down from above by gravity with no pumps, and the ship floats up with the rising water'],
+             rubric: ['I said the lake is higher than the sea, so a ship cannot just sail there.', 'I said water runs into the lock from above (gravity, no pumps).', 'I said the ship floats up as the water rises.'],
+             model: 'The lake is 85 feet higher than the sea, and a ship cannot sail uphill. So the ship goes into a lock and the gates shut. Water runs down from the lake above, and the ship floats up with the water.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! A lock is 1,000 feet long, so two small ships can share it. One is 478 feet long and one is 367. How many feet is that in all?', stack: ['478', '+ 367'], answer: 845,
+        hint: 'Start with the ones: [[8 + 7 = 15]]. Write the 5 and carry 1 ten.', fb: '[[478 + 367 = 845]] feet. They both fit!' },
+      { kind: 'tap', q: 'Brain teaser! A ship climbs one step each time a lock fills. It is on step 1. Then locks fill two more times. Which step is the ship on now?', opts: ['Step 2', 'Step 3', 'Step 4', 'Step 5'], a: 1,
+        hint: 'Hold up one finger for step 1. Then put up one more finger for each fill.', fb: 'Step 3! One step, plus two more fills, makes three.' }
+    ],
+    golden: { q: 'A big ship gets 8 mules to hold it steady. How many mules do 4 big ships need?', expr: '4 × 8 =', answer: 32,
+              hint: 'Double 8 first. Then double it again.', fb: '[[4 × 8 = 32]] mules. GOAL!' }
+  },
+  lesson: 'Today\'s story, "The Staircase Made of Water": Panama is a narrow strip of land between two oceans. Without a shortcut, ships must sail around South America. The Panama Canal is a water road about 50 miles long across the land. Its middle is Gatun Lake, 85 feet above the sea, and a ship cannot sail uphill. So the canal has locks. A lock is a giant water box with steel gates at both ends. The gates are 47 to 82 feet high. The ship sails in and the gates shut. A valve opens and water from the lake above runs down through tunnels 18 feet wide and comes up through the floor. There are no pumps; gravity does the work. A fill takes 8 to 10 minutes, and the ship floats up. Three locks in a row lift the ship to the lake. To go down, water is let out of the lock and the ship floats down. Small electric trains called mules hold the ship in the middle with ropes; a big ship gets 8. The trip takes about 10 hours. The canal opened on August 15, 1914, and the first official ship was the Ancon.',
+  chips: ['Why does the canal need locks?', 'How does a lock work?', 'Why are there no pumps?', 'What is a mule?', 'How long is the trip?'],
+  helperQA: [
+    { q: 'Why does the canal need locks?', a: 'The middle of the canal is a lake 85 feet above the sea. A ship cannot sail uphill, so the locks lift it up like steps.' },
+    { q: 'Why are there no pumps?', a: 'The lake is higher than the locks, so the water runs downhill by itself. That pull is called gravity.' }
+  ],
+  dinner: [
+    'Ships cross Panama by climbing a staircase made of water, up to a lake 85 feet above the sea.',
+    'The locks of the Panama Canal use no pumps: the water runs downhill from the lake by gravity.',
+    'A big ship in a lock is held steady by 8 little trains called mules.'
+  ],
+  notes: [
+    'This game is about the original locks of the Panama Canal, opened on August 15, 1914 (first official transit: the SS Ancon; the SS Cristobal had made a trial crossing on August 3). Bigger locks opened next to them in 2016; they work on the same idea but use sliding gates, tugboats and water-saving basins, and are left out. Left out on purpose: the building of the canal was very hard and dangerous for the workers, and many of them died of disease and accidents. None of that is in the child\'s text. Also left out: the history of who built and ran the canal.',
+    'Numbers: Gatun Lake is 85 feet (26 meters) above sea level (Panama Canal Authority, Linda Hall Library, University of Florida). The canal is given as 51 miles (82 km) or about 50 miles; the game says "about 50". An older fact sheet kept by the University of Florida gives 8 to 10 hours for a transit; the measured average in 2017 was 11.38 hours between the outer locks, and waiting can add much more. The game says "about 10 hours". Gates are 47 to 82 feet high, 7 feet thick and hollow, so they float a little. A chamber is 110 feet wide and 1,000 feet long (usable) and takes about 26.7 million gallons. Fill time: Linda Hall Library says 8 minutes, other sources "as little as ten" or "less than 10"; the game says 8 to 10. The main tunnels (culverts) are 18 feet across (one source says they start at 22 feet and narrow to 18). Sources count 6 or 8 mules for a ship; 8 is the number for a large ship. The mules keep the ship centered and brake it; the ship moves with its own engine. 965 feet is the longest ship (container and passenger ships) allowed in the original locks.',
+    'Simplified: the story follows a ship from the Atlantic side: three steps up at Gatun, then Gatun Lake and a long cut through the hills, then three steps down (one at Pedro Miguel, a small lake, two at Miraflores). The game shows the three steps down in one row. Water for the lowest lock comes from the lock above it, and that water comes from the lake; the game says "from the lake above". Each lock has two lanes side by side, which the pictures do not show. The lake is filled by rain and the Chagres River; every ship that crosses sends about 52 million gallons of fresh water out to sea. "Thousands of extra miles" around South America: for a trip between the two coasts of the United States, sources give a saving of roughly 8,000 nautical miles (15,000 km).',
+    'Toys and made-up numbers: the "fill the lock" toy shows one lock in five taps. The "try the valves" toy starts with a half-full lock so that both valves can be tried; in real life a lock is filled all the way or emptied all the way. The "ocean to ocean" toy counts 50 miles by tens, and the places of the locks along the way are rough. Made up for the math: 36 and 38 ships on two days (the canal normally handles about 36 to 38 ships a day, fewer in dry years when the lake is low), 3 fills of 8 minutes, a 728-foot ship, two ships of 478 and 367 feet sharing a lock (small ships really do share a lock) and 4 big ships with 8 mules each.'
+  ],
+  sources: [
+    { t: 'Panama Canal Authority: Design of the locks', u: 'https://pancanal.com/en/design-of-the-locks/' },
+    { t: 'Linda Hall Library: The Land Divided, The World United (the locks)', u: 'https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks' },
+    { t: 'University of Florida, Panama Canal Museum Collection: Interesting facts', u: 'https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf' },
+    { t: 'Wikipedia: Panama Canal locks', u: 'https://en.wikipedia.org/wiki/Panama_Canal_locks' },
+    { t: 'Marine Insight: How the water locks of the Panama Canal work', u: 'https://www.marineinsight.com/guidelines/how-the-water-locks-of-panama-canal-work/' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#A9AEC2', DARK = '#3A3F63', CREAM = '#FFF6DD', WATER = '#4A90D9', LIGHT = '#8FC4F0', LAND = '#9CCB86', CONC = '#C9CCD6', ORANGE = '#F08A3C';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function rect(x, y, w, h, fill, stroke){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"'+(stroke ? ' stroke="'+stroke+'" stroke-width="2.5"' : '')+'/>'; }
+  /* water from x1 to x2, its top at y, down to b */
+  function water(x1, x2, y, b){ return rect(x1, y, x2 - x1, b - y, WATER) + line(x1, y, x2, y, 3, WHITE); }
+  /* an arrow from (x1,y1) to (x2,y2) */
+  function arrow(x1, y1, x2, y2, color, w){
+    const a = Math.atan2(y2 - y1, x2 - x1), c = color || INK, h = 11;
+    const p = (d) => (x2 - h*Math.cos(a + d)).toFixed(1)+' '+(y2 - h*Math.sin(a + d)).toFixed(1);
+    return line(x1, y1, x2, y2, w || 4, c) + '<path d="M'+x2+' '+y2+'L'+p(0.5)+'L'+p(-0.5)+'z" fill="'+c+'" stroke="'+c+'" stroke-width="2" stroke-linejoin="round"/>';
+  }
+  /* a ship seen from the side, its middle at x, floating on the water line y, facing right */
+  function ship(x, y, k){
+    let s = '<g transform="translate('+x+' '+y+') scale('+(k||1)+')">';
+    s += '<rect x="-34" y="-36" width="46" height="22" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/><rect x="-26" y="-30" width="9" height="8" fill="'+LIGHT+'"/><rect x="-10" y="-30" width="9" height="8" fill="'+LIGHT+'"/>';
+    s += '<rect x="-24" y="-54" width="14" height="18" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3"/>';
+    s += '<rect x="18" y="-26" width="16" height="12" fill="'+BLUE+'" stroke="'+INK+'" stroke-width="2"/><rect x="36" y="-26" width="16" height="12" fill="'+GREEN+'" stroke="'+INK+'" stroke-width="2"/>';
+    s += '<path d="M-62 -14h124l-16 24h-94z" fill="'+RED+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    return s + '</g>';
+  }
+  /* a lock gate standing at x from top to bot; open = swung out of the way (dashed) */
+  function gate(x, top, bot, open){
+    return open ? '<rect x="'+(x - 5)+'" y="'+top+'" width="10" height="'+(bot - top)+'" fill="none" stroke="'+DARK+'" stroke-width="2.5" stroke-dasharray="6 6"/>'
+                : '<rect x="'+(x - 6)+'" y="'+top+'" width="12" height="'+(bot - top)+'" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2.5"/>';
+  }
+
+  /* One lock seen from the side. Low water on the left, the lock in the middle, high water on the right.
+     o.level 0 to 1 (water in the lock), o.ship = x of the ship, o.shipY (optional), o.g1 / o.g2 = 'open' gates,
+     o.fill = water runs in from above, o.drain = water runs out below, o.tunnel = show the tunnel */
+  const LO = 226, HI = 146, FLOOR = 256, X1 = 200, X2 = 440;
+  function lockPic(o){
+    const y = LO - o.level*(LO - HI);
+    let s = '';
+    s += water(0, X1, LO, 300) + water(X2, 640, HI, 300);
+    s += water(X1, X2, y, FLOOR);
+    s += rect(0, FLOOR, X2, 44, CONC) + rect(X2, 190, 200, 110, CONC) + line(0, FLOOR, X2, FLOOR, 3, INK) + line(X2, 190, 640, 190, 3, INK) + line(X2, 190, X2, FLOOR, 3, INK);
+    if(o.tunnel){
+      const c1 = o.fill ? WATER : WHITE, c2 = o.drain ? WATER : WHITE;
+      s += '<path d="M150 256V278H240" fill="none" stroke="'+INK+'" stroke-width="20" stroke-linejoin="round"/><path d="M150 254V278H240" fill="none" stroke="'+c2+'" stroke-width="14" stroke-linejoin="round"/>';
+      s += '<path d="M500 190V278H236" fill="none" stroke="'+INK+'" stroke-width="20" stroke-linejoin="round"/><path d="M500 188V278H236" fill="none" stroke="'+c1+'" stroke-width="14" stroke-linejoin="round"/>';
+      [260, 320, 380].forEach(x => { s += rect(x - 7, FLOOR - 2, 14, 16, o.fill || o.drain ? WATER : WHITE) + line(x - 8, FLOOR, x - 8, FLOOR + 12, 3, INK) + line(x + 8, FLOOR, x + 8, FLOOR + 12, 3, INK); });
+      if(o.fill){ s += arrow(500, 206, 500, 262, WHITE, 3); [260, 320, 380].forEach(x => { s += arrow(x, FLOOR - 4, x, FLOOR - 30, WHITE, 3); }); }
+      if(o.drain){ s += arrow(150, 274, 150, 244, WHITE, 3); [260, 320, 380].forEach(x => { s += arrow(x, FLOOR - 30, x, FLOOR - 6, WHITE, 3); }); }
+    }
+    s += gate(X1, HI - 14, FLOOR, o.g1 === 'open') + gate(X2, HI - 14, FLOOR, o.g2 === 'open');
+    if(o.ship !== undefined) s += ship(o.ship, o.shipY !== undefined ? o.shipY : y, o.k || 1);
+    return s;
+  }
+  /* toy 1 picture: c = taps (0 to 5) */
+  function fillPic(c){
+    const st = [
+      { level: 0, ship: 100, shipY: LO, g1: 'open', tunnel: true },
+      { level: 0, ship: 320, g1: 'open', tunnel: true },
+      { level: 0, ship: 320, tunnel: true },
+      { level: 0.5, ship: 320, tunnel: true, fill: true },
+      { level: 1, ship: 320, tunnel: true, fill: true },
+      { level: 1, ship: 530, shipY: HI, g2: 'open', tunnel: true }][c];
+    let s = lockPic(st);
+    s += A.tag(20, 14, 300, ['The lock is open. Sail in!', 'The ship is in the lock.', 'The gates are shut.', 'Water runs in from above!', 'The lock is full. Same height!', 'Up one step. Sail on!'][c]);
+    if(c < 5) s += A.text(560, 60, 17, 'high water', INK) + arrow(560, 68, 560, 136, INK, 3);
+    else s += A.text(530, 60, 17, 'high water', INK);
+    if(c === 0) s += A.text(100, 150, 17, 'low water', INK);
+    else if(c < 5) s += A.text(60, 150, 17, 'low water', INK) + arrow(60, 158, 60, 214, INK, 3);
+    else s += A.text(90, 200, 17, 'low water', INK);
+    return s;
+  }
+  /* toy 2 picture: m = 0 not tried, 1 top valve, 2 bottom valve, 3 both shut */
+  function updownPic(m){
+    const st = [
+      { level: 0.5, ship: 320, tunnel: true },
+      { level: 1, ship: 320, tunnel: true, fill: true },
+      { level: 0, ship: 320, tunnel: true, drain: true },
+      { level: 0.5, ship: 320, tunnel: true }][m];
+    let s = lockPic(st);
+    s += A.tag(20, 14, 330, ['A ship in a half-full lock', 'Water runs IN: the ship floats up!', 'Water runs OUT: the ship floats down!', 'Both shut: nothing moves.'][m]);
+    s += A.text(556, 60, 17, 'high water', INK) + arrow(556, 68, 556, 136, INK, 3);
+    s += A.text(64, 150, 17, 'low water', INK) + arrow(64, 158, 64, 214, INK, 3);
+    s += A.text(574, 250, 16, 'top valve', INK) + arrow(540, 244, 514, 236, INK, 3);
+    s += A.text(70, 288, 16, 'bottom valve', INK) + arrow(120, 284, 138, 276, INK, 3);
+    if(m === 1) s += arrow(390, 120, 390, 76, GREEN, 6) + A.text(430, 104, 22, 'UP', GREEN);
+    if(m === 2) s += arrow(236, 150, 236, 200, RED, 6) + A.text(290, 150, 22, 'DOWN', RED);
+    return s;
+  }
+  /* toy 3 picture: c = taps (0 to 5), each tap is 10 miles. The whole canal seen from the side. */
+  function tripPic(c){
+    const SEA = 232, TOP = 148, st = (SEA - TOP)/3;
+    let s = '';
+    s += water(0, 110, SEA, 300) + water(530, 640, SEA, 300);
+    for(let i = 0; i < 3; i++){
+      s += water(110 + i*30, 140 + i*30, SEA - (i + 1)*st, 300) + water(500 - i*30, 530 - i*30, SEA - (i + 1)*st, 300);
+    }
+    s += water(200, 440, TOP, 300);
+    s += '<path d="M110 300V250h30v-28h30v-28h30v-22h240v22h30v28h30v28h30V300z" fill="'+CONC+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    s += rect(0, 262, 110, 38, CONC) + rect(530, 262, 110, 38, CONC) + line(0, 262, 110, 262, 3, INK) + line(530, 262, 640, 262, 3, INK);
+    [110, 140, 170, 470, 500, 530].forEach((x, i) => { const k = i < 3 ? i : 5 - i; s += rect(x - 3, SEA - (k + 1)*st - 8, 6, st + 8, DARK); });
+    const pos = [[52, SEA], [240, TOP], [320, TOP], [400, TOP], [485, SEA - 2*st], [588, SEA]][c];
+    s += ship(pos[0], pos[1], 0.5);
+    s += A.tag(170, 12, 300, c === 0 ? 'Start: 0 miles' : (c < 5 ? c*10 + ' miles' : 'About 50 miles. You made it!'));
+    s += A.text(56, 290, 15, 'Atlantic', INK) + A.text(584, 290, 15, 'Pacific', INK) + A.text(320, 206, 17, 'Gatun Lake', INK);
+    s += A.text(150, 120, 16, '3 steps up', INK) + A.text(490, 120, 16, '3 steps down', INK);
+    for(let i = 0; i < 5; i++) s += '<rect x="'+(250 + i*30)+'" y="54" width="24" height="24" rx="5" fill="'+(i < c ? GOLD : WHITE)+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    return s;
+  }
+
+  window.SCENES = {
+    map(){
+      let s = rect(0, 0, 640, 300, WATER);
+      s += '<path d="M0 96C90 70 150 120 230 150C320 184 400 110 480 96C540 86 600 110 640 150V230C590 190 540 170 480 180C400 194 330 262 230 232C150 208 80 150 0 176z" fill="'+LAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M330 150L352 232" stroke="'+WATER+'" stroke-width="9" stroke-linecap="round"/><ellipse cx="338" cy="184" rx="24" ry="15" fill="'+WATER+'"/>';
+      s += A.text(320, 44, 19, 'Atlantic Ocean', WHITE) + A.text(320, 284, 19, 'Pacific Ocean', WHITE) + A.text(150, 166, 20, 'PANAMA', INK);
+      s += ship(250, 96, 0.55) + A.text(300, 82, 26, '?', RED);
+      s += A.text(480, 146, 16, 'the shortcut', INK) + arrow(430, 150, 372, 172, INK, 3);
+      s += A.tag(20, 14, 190, 'Land in the way!');
+      return A.frame(s);
+    },
+    hill(){
+      const SEA = 240, LAKE = 130;
+      let s = A.sun(585, 44) + water(0, 250, SEA, 300) + water(360, 640, LAKE, 300);
+      s += '<path d="M0 300V276H230L330 '+(LAKE - 14)+'H366V176H640V300z" fill="'+LAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += ship(110, SEA, 0.9) + A.text(196, 196, 30, '?', RED);
+      s += '<path d="M190 170Q250 90 330 96" fill="none" stroke="'+RED+'" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/><path d="M336 96l-14 -8l2 15z" fill="'+RED+'"/>';
+      s += A.text(500, 162, 18, 'the lake, high up', WHITE) + A.text(80, 268, 17, 'the sea', WHITE);
+      s += A.tag(20, 14, 250, 'Can a ship sail up a hill?');
+      return A.frame(s);
+    },
+    lockin(){
+      let s = lockPic({ level: 0, ship: 320 });
+      s += A.tag(20, 14, 230, 'The gates shut behind it');
+      s += A.text(130, 112, 17, 'gate', INK) + arrow(150, 118, 190, 136, INK, 3) + A.text(505, 104, 17, 'gate', INK) + arrow(490, 110, 452, 130, INK, 3);
+      s += A.text(320, 284, 17, 'the lock: a giant water box', INK);
+      s += A.text(560, 60, 17, 'high water', INK) + arrow(560, 68, 560, 136, INK, 3) + A.text(70, 180, 17, 'low water', INK) + arrow(70, 188, 70, 216, INK, 3);
+      return A.frame(s);
+    },
+    tunnel(){
+      let s = lockPic({ level: 0.5, ship: 320, tunnel: true, fill: true });
+      s += A.tag(20, 14, 150, 'No pumps!');
+      s += A.text(560, 60, 17, 'water from above', INK) + arrow(560, 68, 560, 136, INK, 3);
+      s += A.text(574, 252, 16, 'tunnel', INK) + arrow(548, 246, 516, 240, INK, 3);
+      s += A.text(90, 150, 17, 'It runs downhill', INK) + A.text(90, 172, 17, 'by itself.', INK);
+      s += A.text(320, 124, 17, 'The ship floats up!', GREEN);
+      return A.frame(s);
+    },
+    stairs(){
+      const SEA = 262, st = 38, TOP = SEA - 3*st;
+      let s = A.sun(585, 40) + water(0, 150, SEA, 300);
+      for(let i = 0; i < 3; i++) s += water(150 + i*110, 260 + i*110, SEA - (i + 1)*st, 300);
+      s += water(480, 640, TOP, 300);
+      s += '<path d="M150 300V286h110v-38h110v-38h110v-34h160V300z" fill="'+CONC+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += rect(0, 286, 150, 14, CONC) + line(0, 286, 150, 286, 3, INK);
+      [150, 260, 370].forEach((x, i) => { s += gate(x, SEA - (i + 1)*st - 12, 286 - i*38); });
+      s += ship(560, TOP, 0.75);
+      [205, 315, 425].forEach((x, i) => { s += A.text(x, SEA - (i + 1)*st + 28, 20, String(i + 1), WHITE); });
+      s += line(40, SEA, 40, TOP, 3, INK, '6 6') + line(40, TOP, 150, TOP, 3, INK, '6 6') + '<path d="M40 '+TOP+'l-7 12h14z" fill="'+INK+'"/><path d="M40 '+SEA+'l-7 -12h14z" fill="'+INK+'"/>';
+      s += A.text(54, 210, 18, '85 feet', INK, 'start') + A.text(74, 284, 16, 'the sea', WHITE) + A.text(548, 94, 17, 'Gatun Lake', INK);
+      s += A.tag(20, 14, 230, 'A staircase of water');
+      return A.frame(s);
+    },
+    mules(){
+      let s = rect(0, 0, 640, 300, CREAM);
+      s += rect(0, 70, 640, 44, CONC, INK) + rect(0, 206, 640, 44, CONC, INK) + rect(0, 114, 640, 92, WATER);
+      s += line(0, 92, 640, 92, 3, DARK, '10 8') + line(0, 228, 640, 228, 3, DARK, '10 8');
+      s += '<path d="M150 132H430L500 160L430 188H150z" fill="'+RED+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><rect x="180" y="144" width="60" height="32" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="3"/><rect x="270" y="146" width="40" height="28" fill="'+BLUE+'" stroke="'+INK+'" stroke-width="2"/><rect x="320" y="146" width="40" height="28" fill="'+GREEN+'" stroke="'+INK+'" stroke-width="2"/><rect x="370" y="146" width="40" height="28" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2"/>';
+      [[110, 160], [170, 160], [450, 430], [510, 430]].forEach(p => {
+        [[92, 132], [228, 188]].forEach(q => {
+          s += line(p[0], q[0], p[1], q[1], 2.5, INK);
+          s += '<rect x="'+(p[0] - 20)+'" y="'+(q[0] - 12)+'" width="40" height="24" rx="6" fill="'+ORANGE+'" stroke="'+INK+'" stroke-width="3"/>';
+        });
+      });
+      s += A.tag(20, 14, 250, '8 mules hold a big ship');
+      s += A.text(560, 40, 17, 'mule', INK) + arrow(548, 46, 522, 74, INK, 3) + A.text(320, 284, 16, 'seen from above', INK) + A.text(596, 170, 16, 'rope', INK) + arrow(572, 158, 486, 120, INK, 2.5);
+      return A.frame(s);
+    },
+    tub(){
+      let s = rect(0, 0, 640, 300, CREAM) + rect(0, 262, 640, 38, '#E7D9B8');
+      s += '<path d="M110 120V230q0 30 30 30H500q30 0 30 -30V120" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/>';
+      s += '<path d="M114 170H526V230q0 26 -26 26H140q-26 0 -26 -26z" fill="'+WATER+'"/>' + line(114, 170, 526, 170, 3, WHITE);
+      s += line(114, 220, 526, 220, 3, WHITE, '8 8') + A.text(600, 226, 16, 'before', INK, 'end') + A.text(590, 176, 16, 'now', INK, 'end');
+      s += '<path d="M470 60h40v24h-22v14h-18z" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + line(479, 100, 479, 166, 7, LIGHT);
+      s += '<g transform="translate(290 170)"><path d="M-46 -8h92l-14 22h-64z" fill="'+RED+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M0 -8v-46l30 34h-30" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/></g>';
+      s += arrow(210, 216, 210, 176, GREEN, 6) + A.text(160, 150, 20, 'UP!', GREEN);
+      s += A.tag(20, 14, 220, 'Your own little lock');
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    fill: {
+      title: 'Your turn: fill the lock', cap: 'Tap to lift the ship one step, the way the lock workers do.', hint: 'Keep tapping until the ship sails out at the top.',
+      init: counter(5, fillPic, c => ['Sail in', 'Shut the gates', 'Open the valve', 'Keep filling', 'Open the front gates', 'Done!'][c], c => [
+        'The ship waits on the low water. The lake is up above.',
+        'The ship is inside the lock. The gates behind it are still open.',
+        'The gates are shut. Now the lock is a giant water box.',
+        'The valve is open! Water runs down the tunnel and bubbles up from the floor.',
+        'The water in the lock is as high as the water above. The ship floated up with it!',
+        'The front gates open and the ship sails on. One step up!'][c])
+    },
+    updown: {
+      title: 'Your turn: try the valves', cap: 'One lock can lift a ship or lower it. Try all three!', hint: 'Try all three buttons.',
+      init: three(['Open the top valve', 'Open the bottom valve', 'Keep both shut'], updownPic, [
+        'The lock is half full. What should the water do?',
+        'Water runs in from the high side. The lock fills, and the ship floats UP.',
+        'Water runs out to the low side. The lock empties, and the ship floats DOWN.',
+        'No water runs in and no water runs out. The ship stays right where it is.'])
+    },
+    trip: {
+      title: 'Your turn: sail from ocean to ocean', cap: 'Each tap is 10 miles. Count by 10s!', hint: 'Keep tapping until the ship gets to the other ocean.',
+      init: counter(5, tripPic, c => c < 5 ? 'Sail 10 miles' : 'Done!', c => [
+        'The ship starts in the Atlantic Ocean. 0 miles!',
+        '10 miles! Three steps up, and the ship is on Gatun Lake.',
+        '20 miles! Sailing across the lake, high above the sea.',
+        '30 miles! Still up high. Next come the steps down.',
+        '40 miles! Going down the water steps, one at a time.',
+        'About 50 miles! The ship is in the Pacific Ocean. What a shortcut!'][c])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
