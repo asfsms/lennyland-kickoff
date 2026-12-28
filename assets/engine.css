@@ -97,9 +97,11 @@ textarea{min-height:130px;resize:vertical;line-height:1.5}
 
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#1E2140;border:0;border-radius:999px;padding:13px 26px;font-weight:800;font-size:1.1rem;cursor:pointer;box-shadow:0 3px 0 var(--sun-deep);transition:transform .08s}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-deep)}
-.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--sand);box-shadow:none}
-.btn.small{padding:9px 16px;font-size:1rem}
+.btn.small{padding:9px 16px;font-size:1rem;font-weight:800}
+.btn.small:not(.ghost){color:#1E2140}
+.btn:disabled,.btn.small:disabled{background:var(--sand);color:var(--muted);cursor:not-allowed;box-shadow:none}
+.btn.ghost:disabled{background:transparent}
 .next{margin:22px 0 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .next .hintline{color:var(--muted);font-size:.95rem;font-weight:700}
 
