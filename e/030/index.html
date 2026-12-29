@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #30 · The Giant Puzzle Under Your Feet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 30: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 30, code: 'LDK-030', date: '2026-12-29', week: '2026-W53',
+  title: 'The Giant Puzzle Under Your Feet',
+  theme: 'Earth and space',
+  pw: 'c2VjZWlQIGVsenp1UCBsaWFucmVnbmlGIGVrb3B3b2xT',
+  lede: 'The ground under your feet is moving right now. It is just so slow that nobody can feel it!',
+  guess: { q: 'Sometimes the ground wiggles. That is an earthquake, and most are tiny. How many earthquakes happen in the whole world in one year?', answer: 500000, close: 75000 },
+  pages: [
+    { scene: 'puzzle', text: 'The outside of the Earth is cracked into giant pieces of rock called {plates|The giant pieces of rock that make up the outside of the Earth.}. There are about a dozen big ones, and they fit together like a puzzle.' },
+    { scene: 'nail',   text: 'In California, two plates slide past each other about 56 {millimeters|Tiny steps on a ruler. Ten of them make one centimeter.} a year. That is about 2 inches, as fast as your fingernails grow. A turtle would win that race!',
+      quick: { q: 'The plates slide 56 millimeters in a year. Then they slide 37 more. How many millimeters is that in all?', expr: '56 + 37 =', answer: 93,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[56 + 37 = 93]] millimeters. Still shorter than your hand!' } },
+    { toy: 'slip',     text: 'But the edges are rough, so two plates get STUCK. They push and push, and then they slip! That quick slip makes the ground wiggle: an earthquake. Your turn: push the plates!' },
+    { scene: 'small',  text: 'Here is the surprise: most earthquakes are tiny. About 4 out of every 5 are too small for anyone to feel. Only a {seismometer|A machine that feels tiny wiggles of the ground and draws them.} notices them.' },
+    { scene: 'after',  text: 'After a bigger earthquake come {aftershocks|Smaller shakes that follow an earthquake while the ground settles.}. They are smaller, and they come less and less often as the days go by. The ground is settling down.' },
+    { scene: 'count',  text: 'So how many earthquakes are there? Scientists think about **500,000** every year! One part of California gets about 27 small ones a day, and people do not feel most of them.', guessBack: true,
+      quick: { q: 'That place gets about 27 small earthquakes a day. Say a busy day brings 46. How many more is that?', expr: '46 − 27 =', answer: 19,
+               hint: 'Start with the ones. You cannot take 7 from 6, so trade one ten for ten ones.', fb: '[[46 − 27 = 19]] more. And most were too small to feel!' } },
+    { toy: 'drill',    text: 'And if you DO feel shaking? Do three steps. **Drop** onto your hands and knees. **Cover** your head and neck, under a sturdy table if one is near. **Hold on** until the shaking stops. Inside? Stay in until the shaking stops. Your turn: practice!' },
+    { scene: 'where',  text: 'Outside? Move to an open space, away from buildings, trees and wires, then drop. Near the sea? When strong or long shaking stops, go quickly with your grown-ups to high ground or away from the water, without waiting to be told. A {tsunami|Big waves that can follow a strong earthquake under the sea.} could follow.' },
+    { toy: 'sway',     text: 'Buildings get ready too. {Engineers|People who design buildings, bridges and machines.} design them to sway a little, and some sit on big rubber pads. Your turn: wiggle the ground under three towers!' },
+    { scene: 'home',   text: '**Try it at home!** Practice the 3 steps with a grown-up: Drop, Cover, Hold On. Then pick the safe spot in each room. Now YOU are the expert!',
+      bonus: 'Bonus fact: If the ground wiggles again later, just do the three steps again.',
+      quick: { q: 'The drill has 3 steps. Say you practice it in 6 rooms. How many steps do you do?', expr: '3 × 6 =', answer: 18,
+               hint: 'Count by 3s, six times.', fb: '[[3 × 6 = 18]] steps. That is a lot of practice!' } }
+  ],
+  riddle: { q: 'I grow about as slowly as the giant plates move. I ride on your hand, and when you cut me I never say ouch. What am I?', accept: ['nail', 'fingernale', 'fingernial', 'nale', 'nayl'], answer: 'a fingernail',
+            hint: 'Look at the tip of your finger. A grown-up trims me with clippers.', explain: 'A fingernail! It grows about as fast as two plates slide past each other in California: about 2 inches a year.' },
+  shots: {
+    1: { q: 'Why does the ground wiggle in an earthquake?',
+         opts: ['The plates speed up and race each other', 'Two plates were stuck at their rough edges, and then they slip', 'A plate gets tired and sits down', 'The plates stop moving for a while, and the sudden stop makes a bump'], a: 1,
+         hint: 'Think about the rough edges. What happens after all the pushing?', fb: 'The plates always move slowly. At rough edges they get stuck, push and push, and then slip. The quick slip makes the ground wiggle.' },
+    2: { q: 'How do rubber pads help a building when the ground wiggles?',
+         opts: ['They glue the building to the ground so nothing can move', 'They are so heavy that they press down and hold the ground under them still', 'They bounce the building up like a trampoline', 'They squish from side to side, so the ground moves but the building hardly does'], a: 3,
+         hint: 'Think about the tower on rubber pads. What moved, and what stayed calm?', fb: 'The ground wiggles and the pads squish from side to side. The building on top hardly moves.' },
+    order: { q: 'You feel the ground shake. What do you do? Tap the cards in order, from first to last.',
+             cards: ['The ground starts to shake.', 'Drop onto your hands and knees.', 'Cover your head and neck, under a sturdy table if one is near.', 'Hold on until the shaking stops.', 'If the ground shakes again later, do the three steps again.'],
+             hint: 'The three steps go in the order you say them: Drop, Cover, Hold On.', fb: 'Drop, Cover, Hold On until the shaking stops. And if it shakes again later, you do the three steps again.' },
+    math: { q: 'In California, the plates slide 224 millimeters in 4 years. In the next 7 years they slide 392 more. How many millimeters is that in all?',
+            stack: ['224', '+ 392'], answer: 616,
+            hint: 'Start with the ones. Then add the tens: if they make ten or more, one hundred moves over.',
+            fb: '[[224 + 392 = 616]] millimeters in 11 years. That is about as long as your arm!' },
+    coach: { q: 'You are the coach! Tell your team: Why does the ground shake in an earthquake, and why is it good to know the three steps?', starter: 'The ground shakes because...',
+             ideas: ['the outside of the Earth is made of giant plates that move very slowly, get stuck at their rough edges and then slip, and the slip makes the ground shake', 'if you feel shaking you drop, cover your head and neck and hold on until it stops, and knowing what to do is how people stay safe'],
+             rubric: ['I said the Earth is made of giant plates that move very slowly.', 'I said two plates get stuck and then slip, and that makes the ground shake.', 'I said the three steps: Drop, Cover, Hold On.'],
+             model: 'The Earth is made of giant plates that move very slowly. Sometimes two plates get stuck and then slip, and that makes the ground shake. If I feel it, I drop, cover my head and neck, and hold on until it stops, because knowing what to do is how people stay safe.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! The plates slide 168 millimeters in 3 years and 336 millimeters in the next 6 years. How many millimeters is that in all?', stack: ['168', '+ 336'], answer: 504,
+        hint: 'Start with the ones: [[8 + 6 = 14]]. Write the 4 and carry 1 ten.', fb: '[[168 + 336 = 504]] millimeters in 9 years.' },
+      { kind: 'tap', q: 'Brain teaser! Aftershocks come less and less often. One day a seismometer counts 8, the next day 6, then 4. If the pattern goes on, how many come the day after?', opts: ['5', '3', '2', '6'], a: 2,
+        hint: 'How much smaller does the number get each day? Count down on your fingers.', fb: 'It goes down by 2 each day: 8, 6, 4, and then 2.' }
+    ],
+    golden: { q: 'A sturdy table has 4 legs. A classroom has 7 sturdy tables. How many table legs is that?', expr: '4 × 7 =', answer: 28,
+              hint: 'Count by 4s, seven times. Or start from [[4 × 5]] and add two more 4s.', fb: '[[4 × 7 = 28]] legs. GOAL!' }
+  },
+  lesson: 'The outside of the Earth is cracked into about a dozen giant plates that fit like a puzzle. They move very slowly: in California two plates slide past each other about 56 millimeters (2 inches) a year, as fast as fingernails grow. Rough edges get stuck, then slip, and the quick slip shakes the ground: an earthquake. There are about 500,000 a year, and 4 out of 5 are too small to feel. After a bigger one come aftershocks: smaller shakes that come less and less often. If you feel shaking: Drop onto your hands and knees, Cover your head and neck (under a sturdy table if one is near; if not, next to an inside wall, away from windows) and Hold On until the shaking stops. Inside, stay inside. Outside, move to an open space away from buildings, trees and wires, then Drop, Cover and Hold On. Near the sea, when strong or long shaking stops, go quickly with your grown-ups to high ground or away from the water. If it shakes again, do the three steps again. Engineers design buildings to sway; some sit on rubber pads. Knowing what to do is how people stay safe.',
+  chips: ['Why does the ground shake?', 'What are the three steps?', 'What is an aftershock?', 'How fast do the plates move?', 'What do I do if I am outside?'],
+  helperQA: [
+    { q: 'Why does the ground shake?', a: 'The Earth is made of giant plates that move very slowly. When two stuck plates slip, the ground wiggles.' },
+    { q: 'What are the three steps?', a: 'Drop onto your hands and knees. Cover your head and neck, and hold on until the shaking stops.' }
+  ],
+  dinner: [
+    'The ground we live on is a giant puzzle piece that moves about as fast as a fingernail grows.',
+    'Scientists think there are about 500,000 earthquakes a year, and about 4 out of every 5 are too small to feel.',
+    'If you feel the ground shake, the three steps are Drop, Cover and Hold On.'
+  ],
+  notes: [
+    'This game was planned for children who may have felt a small earthquake, so that they end up feeling like the expert. Left out on purpose: any damage, injuries or real earthquakes. The game does not promise that nothing can happen; it says what is true: most earthquakes are small, buildings are designed for them, and knowing what to do is how people stay safe. It is worth practicing the drill together and choosing the safe spots at home, as the last page suggests.',
+    'Safety steps, checked against the official wording. ShakeOut: "DROP where you are, onto your hands and knees", "COVER your head and neck with one arm and hand" (crawl under a sturdy table or desk if one is nearby; if not, crawl next to an inside wall), "HOLD ON until the shaking stops". Ready.gov: "If inside, stay there until the shaking stops. DO NOT run outside"; do not stand in a doorway; "If in bed, stay there and cover your head and neck with a pillow" (left out of the child\'s text). Outside: the CDC says to go to an open area away from trees, telephone poles and buildings, then get down low and stay there until the shaking stops; the Red Cross says to drop, then crawl toward open space if you can, away from buildings, power lines and trees. The game says "move to an open space ... then drop". Aftershocks (Red Cross): "Expect aftershocks. Drop, Cover, and Hold On whenever you feel shaking."',
+    'Near the sea: the sources say to protect yourself first, and when the shaking stops to go to high ground or inland immediately, without waiting for an official warning (Ready.gov, the National Weather Service, the Red Cross, the CDC). The game says "go quickly with your grown-ups to high ground or away from the water, without waiting to be told", so it uses the sources\' "quickly" and not a slow walk. The game says "strong or long shaking", the Weather Service\'s wording for a tsunami zone; for someone standing on the beach or at the water, the Weather Service says to move to high ground or inland after any earthquake, however big. The CDC suggests land at least 100 feet above the sea or 2 miles inland. The word tsunami appears once.',
+    'Numbers: the U.S. Geological Survey (USGS) estimates 500,000 detectable earthquakes in the world each year, of which 100,000 can be felt; that is the "about 4 out of every 5 are too small to feel". The USGS says southern California has about 10,000 earthquakes a year, most of them not felt; 10,000 divided by 365 is the "about 27 a day". The 56 millimeters (2 inches) a year is the USGS average for the San Andreas Fault zone, "about the same rate at which your fingernails grow". Other plates are slower or faster (NOAA gives an average of about 1.5 centimeters a year; the fastest move about 10). "About a dozen big plates": NOAA says roughly a dozen major plates; counts run from 7 very large ones to 15 or 20 with the smaller ones. Aftershocks (USGS): smaller than the main shock, and their frequency decreases with time; they can go on for weeks, months or years.',
+    'Simplified and made up: the "push the plates" toy shows two plates sliding past each other with a chalk line across them; real slips happen deep in the rock, and the bend is far too small to see. The towers toy shows three ideas in a simple way: a stiff building moves with the ground, a building designed to bend sways and straightens again (engineers call this ductile design), and a building on rubber pads (base isolation) hardly moves; the real movement is small and base isolation suits low and middle-height buildings best. Made up for the math: 37 more millimeters, a day with 46 small earthquakes, the 8, 6, 4 aftershock pattern (real aftershocks thin out, but not in such a tidy pattern), 6 rooms and 7 tables. The millimeters for 3, 4, 6 and 7 years are 56 times the years.'
+  ],
+  sources: [
+    { t: 'Great ShakeOut: Drop, Cover, and Hold On', u: 'https://shakeout.org/dropcoverholdon' },
+    { t: 'Ready.gov: Earthquakes', u: 'https://www.ready.gov/earthquakes' },
+    { t: 'U.S. Geological Survey: Cool Earthquake Facts', u: 'https://www.usgs.gov/programs/earthquake-hazards/cool-earthquake-facts' },
+    { t: 'American Red Cross: Earthquake Preparedness Checklist', u: 'https://www.redcross.org/content/dam/redcross/get-help/pdfs/earthquake/EN_Earthquake-Preparedness-Checklist.pdf' },
+    { t: 'National Weather Service: During a Tsunami', u: 'https://www.weather.gov/safety/tsunami-during' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#A9AEC2', DARK = '#3A3F63', CREAM = '#FFF6DD', WATER = '#4A90D9', LIGHT = '#8FC4F0', LAND = '#9CCB86', SAND = '#E9CF9A', ORANGE = '#F08A3C', WOOD = '#B9814A', SKIN = '#F1C9A5', DIRT = '#C9A574';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function rect(x, y, w, h, fill, stroke, rx){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"'+(rx ? ' rx="'+rx+'"' : '')+(stroke ? ' stroke="'+stroke+'" stroke-width="2.5"' : '')+'/>'; }
+  function arrow(x1, y1, x2, y2, color, w){
+    const a = Math.atan2(y2 - y1, x2 - x1), c = color || INK, h = 11;
+    const p = (d) => (x2 - h*Math.cos(a + d)).toFixed(1)+' '+(y2 - h*Math.sin(a + d)).toFixed(1);
+    return line(x1, y1, x2, y2, w || 4, c) + '<path d="M'+x2+' '+y2+'L'+p(0.5)+'L'+p(-0.5)+'z" fill="'+c+'" stroke="'+c+'" stroke-width="2" stroke-linejoin="round"/>';
+  }
+  /* a gentle wiggle line from x1 to x2 at height y; amp = how tall */
+  function wiggle(x1, x2, y, amp, color, w){
+    let d = 'M'+x1+' '+y, up = true;
+    for(let x = x1; x < x2; x += 12){ d += 'Q'+(x + 6)+' '+(y + (up ? -amp : amp))+' '+Math.min(x + 12, x2)+' '+y; up = !up; }
+    return '<path d="'+d+'" fill="none" stroke="'+(color||ORANGE)+'" stroke-width="'+(w||3)+'" stroke-linecap="round"/>';
+  }
+  /* a sturdy table standing on the floor line y, its middle at x */
+  function table(x, y, k){
+    k = k || 1;
+    return '<g transform="translate('+x+' '+y+') scale('+k+')">' + rect(-44, -54, 8, 54, WOOD, INK) + rect(36, -54, 8, 54, WOOD, INK) + rect(-52, -62, 104, 10, WOOD, INK, 3) + '</g>';
+  }
+  /* a child on hands and knees, knees at (x, y), looking right. cover = one arm over head and neck, hold = other hand reaches forward */
+  function kneel(x, y, k, color, cover, hold){
+    let s = '<g transform="translate('+x+' '+y+') scale('+(k||1)+')">';
+    s += '<path d="M-14 -10V-2H-30" fill="none" stroke="'+color+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<rect x="-20" y="-24" width="38" height="14" rx="7" fill="'+color+'"/>';
+    s += hold ? '<path d="M12 -14L40 -8" stroke="'+color+'" stroke-width="5" stroke-linecap="round"/>' : '<path d="M12 -12V-1" stroke="'+color+'" stroke-width="5" stroke-linecap="round"/>';
+    s += '<circle cx="23" cy="-25" r="8" fill="'+SKIN+'"/>';
+    if(cover) s += '<path d="M10 -22Q16 -40 31 -32" fill="none" stroke="'+color+'" stroke-width="5" stroke-linecap="round"/>';
+    return s + '</g>';
+  }
+  /* a plain tower: left x, top y, width w, height h */
+  function tower(x, top, w, h, color, ghost){
+    if(ghost) return '<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+h+'" fill="none" stroke="'+DARK+'" stroke-width="2.5" stroke-dasharray="7 6"/>';
+    let s = rect(x, top, w, h, color, INK);
+    for(let r = 0; r < 5; r++) for(let c = 0; c < 3; c++) s += rect(x + 12 + c*((w - 24 - 14)/2), top + 14 + r*((h - 28 - 14)/4), 14, 14, CREAM);
+    return s;
+  }
+  function tree(x, y){ return rect(x - 4, y - 30, 8, 30, WOOD) + '<circle cx="'+x+'" cy="'+(y - 42)+'" r="20" fill="'+GREEN+'"/>'; }
+
+  /* toy 1 picture: two plates seen from above, c = taps (0 to 4) */
+  function slipPic(c){
+    const b = c < 4 ? c*12 : 0, off = c === 4 ? 30 : 0;
+    let s = rect(0, 0, 640, 300, CREAM);
+    s += rect(70, 56, 250, 216, LAND, INK) + rect(320, 56, 250, 216, SAND, INK);
+    s += '<path d="M320 56l-6 24l10 22l-10 24l10 22l-10 24l10 22l-10 24l6 30" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/>';
+    /* the chalk line across both plates */
+    if(c < 4) s += '<path d="M70 '+(164 - b)+'C200 '+(164 - b)+' 290 '+(164 - b*0.6)+' 320 164C350 '+(164 + b*0.6)+' 440 '+(164 + b)+' 570 '+(164 + b)+'" fill="none" stroke="'+WHITE+'" stroke-width="7" stroke-linecap="round"/>';
+    else s += line(70, 164 - off, 316, 164 - off, 7, WHITE) + line(324, 164 + off, 570, 164 + off, 7, WHITE);
+    s += arrow(36, 220, 36, 110, GREEN, 6) + arrow(604, 110, 604, 220, ORANGE, 6);
+    s += A.text(195, 250, 17, 'plate', INK) + A.text(445, 96, 17, 'plate', INK);
+    if(c === 0) s += A.text(195, 150, 16, 'a chalk line', INK);
+    if(c > 0 && c < 4) s += A.text(195, 110, 20, 'STUCK!', RED) + A.text(445, 250, 16, 'The line bends...', INK);
+    if(c === 4){
+      [22, 38, 54].forEach(r => { s += '<circle cx="320" cy="164" r="'+r+'" fill="none" stroke="'+ORANGE+'" stroke-width="3" stroke-dasharray="5 7"/>'; });
+      s += A.text(445, 250, 17, 'wiggle, wiggle', RED);
+    }
+    s += A.tag(180, 8, 280, ['Two plates, stuck at the edge', 'Push! The edge stays stuck.', 'Push! Still stuck.', 'Push! It cannot hold on...', 'SLIP! The ground wiggles.'][c]);
+    return s;
+  }
+  /* toy 2 picture: the drill, c = taps (0 to 4) */
+  function drillPic(c){
+    const F = 262;
+    let s = rect(0, 0, 640, 300, CREAM) + rect(0, F, 640, 38, '#E7D9B8') + line(0, F, 640, F, 3, INK);
+    s += table(400, F, 2.3);
+    if(c < 4) s += wiggle(40, 250, F + 20, 6) + wiggle(520, 610, F + 20, 6);
+    if(c === 0) s += '<g transform="translate(150 '+F+') scale(2.3)">' + A.person(0, 0, BLUE) + '</g>' + A.text(150, 130, 18, 'A wiggle!', ORANGE);
+    if(c === 1) s += kneel(150, F, 2.3, BLUE) + A.text(150, 170, 20, '1. DROP', BLUE);
+    if(c === 2) s += kneel(385, F, 2.3, BLUE, true) + A.text(140, 170, 20, '2. COVER', BLUE) + A.text(140, 196, 16, 'head and neck', INK);
+    if(c === 3) s += kneel(385, F, 2.3, BLUE, true, true) + A.text(140, 170, 20, '3. HOLD ON', BLUE) + A.text(140, 196, 16, 'to the table leg', INK);
+    if(c === 4) s += '<g transform="translate(150 '+F+') scale(2.3)">' + A.person(0, 0, BLUE, true) + '</g>' + A.text(150, 130, 18, 'All calm.', GREEN);
+    s += A.text(400, 100, 16, 'a sturdy table', INK);
+    s += A.tag(170, 8, 300, ['You feel the ground shake.', 'Drop onto your hands and knees.', 'Cover your head and neck.', 'Hold on until the shaking stops.', 'The shaking has stopped.'][c]);
+    return s;
+  }
+  /* toy 3 picture: m = 0 not tried, 1 stiff tower, 2 bendy tower, 3 tower on rubber pads */
+  function swayPic(m){
+    const G = 236, X = 270, W = 100, H = 170, T = G - H;
+    let s = m === 0 ? '' : A.sun(585, 44);
+    if(m === 0){
+      [[90, '#C7CBD8', 'stiff'], [270, '#F6C97B', 'bendy'], [450, '#A9D6F5', 'on rubber pads']].forEach((t, i) => {
+        s += tower(t[0], T + 30, W, H - 30 - (i === 2 ? 12 : 0), t[1]);
+        if(i === 2) s += rect(458, G - 12, 26, 12, DARK, INK, 3) + rect(516, G - 12, 26, 12, DARK, INK, 3);
+        s += A.text(t[0] + 50, 60, 17, t[2], INK);
+      });
+      s += rect(0, G, 640, 64, DIRT) + line(0, G, 640, G, 3, INK) + A.text(320, 276, 17, 'The ground is calm. Pick a tower!', INK);
+      return s;
+    }
+    const shift = 22;
+    if(m === 1){
+      s += tower(X - shift, T, W, H, null, true) + tower(X + shift, T, W, H, null, true) + tower(X, T, W, H, '#C7CBD8');
+      s += A.text(X + 50, 44, 17, 'The whole tower goes along.', INK);
+    }
+    if(m === 2){
+      [-1, 1].forEach(d => { s += '<path d="M'+X+' '+G+'Q'+(X + d*6)+' '+(T + 80)+' '+(X + d*34)+' '+T+'h'+W+'Q'+(X + W + d*6)+' '+(T + 80)+' '+(X + W)+' '+G+'" fill="none" stroke="'+DARK+'" stroke-width="2.5" stroke-dasharray="7 6"/>'; });
+      s += tower(X, T, W, H, '#F6C97B');
+      s += A.text(X + 50, 44, 17, 'It sways, then stands straight.', INK);
+    }
+    if(m === 3){
+      s += tower(X, T, W, H - 14, '#A9D6F5');
+      s += '<path d="M'+(X + 8)+' '+(G - 14)+'h26l8 14h-26z" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M'+(X + 60)+' '+(G - 14)+'h26l8 14h-26z" fill="'+DARK+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      s += A.text(X + 50, 44, 17, 'The tower hardly moves!', GREEN) + A.text(X + 190, G - 24, 16, 'rubber pads', INK) + arrow(X + 150, G - 20, X + 104, G - 8, INK, 3);
+    }
+    s += rect(0, G, 640, 64, DIRT) + line(0, G, 640, G, 3, INK);
+    s += arrow(300, 268, 200, 268, CREAM, 6) + arrow(340, 268, 440, 268, CREAM, 6) + A.text(520, 274, 17, 'wiggle', CREAM) + A.text(120, 274, 17, 'wiggle', CREAM);
+    return s;
+  }
+
+  window.SCENES = {
+    puzzle(){
+      let s = '<circle cx="320" cy="162" r="118" fill="'+WATER+'" stroke="'+INK+'" stroke-width="4"/>';
+      s += '<path d="M250 96q30 -18 52 6q14 22 -8 44q-12 30 -34 14q-26 -28 -10 -64z" fill="'+LAND+'"/><path d="M344 150q34 -12 46 20q4 36 -22 54q-30 4 -32 -30q-6 -26 8 -44z" fill="'+LAND+'"/><path d="M262 206q22 -6 30 16q-4 26 -22 30q-18 -14 -8 -46z" fill="'+LAND+'"/>';
+      const crack = (d) => '<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+      s += crack('M320 44l-12 40l18 34l-14 40l16 38l-10 44l4 40') + crack('M206 130l40 22l34 -10l32 16') + crack('M326 118l42 -22l40 12l22 -18') + crack('M312 196l-44 -6l-36 26l-22 -4') + crack('M328 196l44 26l36 -6l18 14');
+      s += A.text(272, 86, 16, 'plate', WHITE) + A.text(386, 134, 16, 'plate', WHITE) + A.text(236, 180, 16, 'plate', WHITE) + A.text(404, 186, 16, 'plate', WHITE) + A.text(284, 250, 16, 'plate', WHITE);
+      s += A.text(96, 150, 17, 'the cracks', INK) + A.text(96, 172, 17, 'between', INK) + arrow(150, 150, 204, 134, INK, 3);
+      s += A.text(548, 160, 18, 'the Earth', INK);
+      s += A.tag(20, 14, 230, 'A giant puzzle of rock');
+      return A.frame(s);
+    },
+    nail(){
+      let s = rect(0, 0, 640, 300, CREAM);
+      /* a finger with a nail */
+      s += '<rect x="60" y="120" width="210" height="76" rx="38" fill="'+SKIN+'" stroke="'+INK+'" stroke-width="3"/><rect x="186" y="132" width="74" height="52" rx="22" fill="#FBE3E0" stroke="'+INK+'" stroke-width="3"/>';
+      s += arrow(210, 104, 262, 104, GREEN, 5) + A.text(165, 86, 17, 'grows about 2 inches a year', INK) + A.text(165, 230, 18, 'your fingernail', INK);
+      /* two plates sliding past each other */
+      s += rect(380, 90, 100, 130, LAND, INK) + rect(480, 90, 100, 130, SAND, INK);
+      s += arrow(430, 196, 430, 120, GREEN, 5) + arrow(530, 114, 530, 190, ORANGE, 5);
+      s += A.text(480, 76, 17, 'slide about 2 inches a year', INK) + A.text(480, 246, 18, 'two plates', INK);
+      s += A.text(330, 164, 26, '=', INK);
+      s += A.tag(20, 14, 240, 'Slower than a turtle!');
+      return A.frame(s);
+    },
+    small(){
+      let s = rect(0, 0, 640, 300, CREAM) + rect(0, 250, 640, 50, '#E7D9B8') + line(0, 250, 640, 250, 3, INK);
+      /* the seismometer: a box with a roll of paper */
+      s += rect(60, 150, 290, 100, GRAY, INK, 8) + rect(84, 96, 242, 96, WHITE, INK, 4);
+      s += wiggle(98, 312, 126, 3, RED, 2.5) + wiggle(98, 312, 150, 5, RED, 2.5) + wiggle(98, 312, 174, 2, RED, 2.5);
+      s += '<circle cx="110" cy="222" r="9" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="140" cy="222" r="9" fill="'+GREEN+'" stroke="'+INK+'" stroke-width="2.5"/>';
+      s += A.text(205, 78, 17, 'seismometer', INK) + A.text(230, 226, 16, 'tiny wiggles', WHITE);
+      s += '<g transform="translate(470 250) scale(2)">' + A.person(0, 0, BLUE) + '</g><g transform="translate(540 250) scale(2)">' + A.person(0, 0, GREEN) + '</g>' + A.text(505, 150, 18, 'We felt nothing!', INK);
+      s += wiggle(400, 620, 274, 2, ORANGE, 2.5);
+      s += A.tag(20, 14, 210, 'Too small to feel');
+      return A.frame(s);
+    },
+    after(){
+      let s = rect(0, 0, 640, 300, CREAM);
+      const Y = 180;
+      s += line(40, Y, 600, Y, 3, INK);
+      const bump = (x, a, c) => '<path d="M'+(x - 16)+' '+Y+'l8 '+(-a)+'l8 '+(2*a)+'l8 '+(-2*a)+'l8 '+a+'" fill="none" stroke="'+c+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+      s += bump(90, 56, RED);
+      [[150, 26], [196, 22], [250, 18], [320, 14], [410, 10], [530, 7]].forEach(p => { s += bump(p[0], p[1], ORANGE); });
+      s += A.text(90, 96, 17, 'a bigger one', RED);
+      s += A.text(360, 120, 18, 'aftershocks: smaller,', INK) + A.text(360, 144, 18, 'and less and less often', INK);
+      s += arrow(60, 250, 580, 250, INK, 4) + A.text(320, 280, 17, 'the days go by', INK);
+      s += A.tag(20, 14, 250, 'The ground settles down');
+      return A.frame(s);
+    },
+    count(){
+      let s = '<circle cx="150" cy="170" r="96" fill="'+WATER+'" stroke="'+INK+'" stroke-width="4"/>';
+      s += '<path d="M96 120q26 -16 44 6q10 20 -8 38q-10 26 -30 12q-22 -24 -6 -56z" fill="'+LAND+'"/><path d="M168 166q28 -10 38 16q4 30 -18 46q-26 4 -28 -26q-4 -22 8 -36z" fill="'+LAND+'"/>';
+      [[90, 130], [120, 190], [150, 110], [176, 150], [200, 200], [110, 226], [160, 236], [214, 140], [130, 150], [72, 180], [188, 100], [146, 200]].forEach(p => { s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2"/>'; });
+      s += A.text(440, 150, 58, '500,000', RED) + A.text(440, 188, 22, 'earthquakes a year', INK);
+      s += A.text(440, 232, 18, 'Most are too small to feel.', INK);
+      s += A.text(150, 60, 16, 'dots: tiny earthquakes', INK);
+      s += A.tag(330, 60, 220, 'Scientists think about');
+      return A.frame(s);
+    },
+    where(){
+      let s = rect(0, 0, 640, 300, CREAM);
+      const F = 250;
+      s += line(213, 20, 213, 290, 3, GRAY, '8 8') + line(426, 20, 426, 290, 3, GRAY, '8 8');
+      /* inside */
+      s += rect(0, F, 213, 50, '#E7D9B8') + table(106, F, 1.4) + kneel(100, F, 1.4, BLUE, true, true);
+      s += A.text(106, 44, 19, 'Inside?', INK) + A.text(106, 70, 16, 'Stay in until it stops.', INK);
+      /* outside */
+      s += rect(214, F, 212, 50, LAND) + rect(218, 214, 16, 36, GRAY, INK) + '<g transform="translate(410 '+F+') scale(0.5)">' + tree(0, 0) + '</g>' + kneel(318, F, 1.4, GREEN, true);
+      s += A.text(320, 44, 19, 'Outside?', INK) + A.text(320, 70, 16, 'Open space. Get down.', INK);
+      /* near the sea */
+      s += rect(427, 262, 213, 38, WATER) + line(427, 262, 640, 262, 3, WHITE);
+      s += '<path d="M427 300V262L500 250Q560 200 640 150V300z" fill="'+LAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += A.person(566, 206, RED) + A.person(588, 190, BLUE);
+      s += arrow(510, 236, 548, 212, INK, 3);
+      s += A.text(534, 44, 19, 'Near the sea?', INK) + A.text(534, 70, 16, 'High ground, or away', INK) + A.text(534, 90, 16, 'from the water.', INK) + A.text(604, 140, 16, 'high', INK) + A.text(470, 288, 15, 'sea', WHITE);
+      return A.frame(s);
+    },
+    home(){
+      const F = 250;
+      let s = rect(0, 0, 640, 300, CREAM) + rect(0, F, 640, 50, '#E7D9B8') + line(0, F, 640, F, 3, INK);
+      s += table(330, F, 1.9);
+      s += '<path d="M330 150l8 17l19 2l-14 13l4 19l-17 -10l-17 10l4 -19l-14 -13l19 -2z" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      s += A.text(330, 216, 17, 'safe spot', INK);
+      s += '<g transform="translate(520 '+F+') scale(2.1)">' + A.person(0, 0, GREEN) + '</g>' + '<g transform="translate(580 '+F+') scale(1.5)">' + A.person(0, 0, BLUE, true) + '</g>';
+      s += A.text(530, 120, 17, 'Drop, Cover, Hold On!', INK);
+      s += A.tag(180, 14, 300, 'Pick the safe spot in each room');
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    slip: {
+      title: 'Your turn: push the plates', cap: 'Two plates slide past each other, seen from above. Watch the chalk line!', hint: 'Keep tapping until the plates slip.',
+      init: counter(4, slipPic, c => c < 3 ? 'Push the plates' : (c === 3 ? 'Push once more' : 'Done!'), c => [
+        'The two plates want to slide past each other. But the rough edge holds them.',
+        'The plates moved a little, but the edge is stuck. The chalk line bends.',
+        'More pushing. The edge is still stuck, and the line bends more.',
+        'The rock is bent like a ruler you push on. One more push!',
+        'The stuck edge slips, and the ground wiggles for a moment. That is an earthquake. Then the slow push starts all over again.'][c])
+    },
+    drill: {
+      title: 'Your turn: practice the three steps', cap: 'Tap the steps in order, just like the real drill.', hint: 'Keep tapping until the shaking has stopped.',
+      init: counter(4, drillPic, c => ['Drop', 'Cover', 'Hold on', 'The shaking stops', 'Done!'][c], c => [
+        'You feel the ground shake. You know what to do!',
+        'Step 1: Drop where you are, onto your hands and knees.',
+        'Step 2: Cover your head and neck with one arm. A sturdy table is near, so crawl under it.',
+        'Step 3: Hold on to the table until the shaking stops.',
+        'The shaking has stopped. You did all three steps like an expert!'][c])
+    },
+    sway: {
+      title: 'Your turn: wiggle three towers', cap: 'Wiggle the ground under each tower. What does the tower do?', hint: 'Try all three towers.',
+      init: three(['Stiff tower', 'Bendy tower', 'Tower on rubber pads'], swayPic, [
+        'Three towers stand on calm ground. Which one will you wiggle first?',
+        'The stiff tower goes along with every wiggle of the ground. A bumpy ride!',
+        'The bendy tower sways like a tall tree in the wind. Then it stands straight again.',
+        'The ground wiggles and the rubber pads squish from side to side. The tower hardly moves!'])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
