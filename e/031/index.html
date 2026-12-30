@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #31 · The Wave That Traveled a Week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 31: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 31, code: 'LDK-031', date: '2026-12-30', week: '2026-W53',
+  title: 'The Wave That Traveled a Week',
+  theme: 'Sports science',
+  pw: 'c2xsdWdhZVMgbXVpZGF0UyBtcm90UyBnbml6ZWVuUw==',
+  lede: 'The sky is blue and there is no wind at all. So who made these big waves?',
+  guess: { q: 'A wave can roll across the ocean for a whole week before it reaches a beach. How many miles can it travel in that week?', answer: 4000, close: 600 },
+  pages: [
+    { scene: 'calm',    text: 'A surfer waits on her board on a calm, sunny day. Smooth, big waves roll in, one after another. But wind makes waves, and there is NO wind here!' },
+    { toy: 'wind',      text: 'The answer is far away. Days ago, a storm blew over the {open sea|The part of the sea that is far away from land.}. Wind pushes on the water and piles it up into waves. Your turn: be the wind!' },
+    { scene: 'race',    text: 'The waves roll away from the storm in smooth rows called {swell|Smooth, even waves that have left the storm that made them.}. Long waves race ahead at about 24 miles an hour. Shorter ones do only 17 and fall behind.',
+      quick: { q: 'Long waves go 24 miles in an hour. Shorter waves go 17. How many more miles do the long waves go?', expr: '24 − 17 =', answer: 7,
+               hint: 'Start with the ones. You cannot take 7 from 4, so trade one ten for ten ones.', fb: '[[24 − 17 = 7]] miles more, every single hour. No wonder the long waves get there first!' } },
+    { toy: 'ball',      text: 'Big surprise: the water does not travel! A floating ball goes up, forward, down and back, in a circle. The wave moves on, and the water stays home. Your turn: watch the ball!' },
+    { scene: 'stadium', text: 'It is like the wave in a stadium. Fans in 5 rows stand up and sit down, and the wave runs on. Nobody leaves their seat! A wave carries {energy|The push that makes things move.}, not water.',
+      quick: { q: 'The stadium wave passes 5 rows with 7 fans in each row. How many fans stand up?', expr: '5 × 7 =', answer: 35,
+               hint: 'Count by 5s, seven times.', fb: '[[5 × 7 = 35]] fans stand up. And all 35 sit back down in their own seats.' } },
+    { scene: 'map',     text: 'The swell rolls on, 24 hours a day, with no wind to push it. In one week it can cross about **4,000** miles of ocean! That is farther than from New York to California.', guessBack: true,
+      quick: { q: 'The swell rolls for 24 hours. Then it rolls for 48 hours more. How many hours is that in all?', expr: '24 + 48 =', answer: 72,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[24 + 48 = 72]] hours. That is three whole days, and the swell is not tired at all!' } },
+    { scene: 'shallow', text: 'At last, the beach! The sea gets {shallow|Not deep. You can stand on the bottom.}. The bottom of the wave drags on the sand and slows down. The waves squeeze together and grow TALL.' },
+    { toy: 'break',     text: 'Soon the water is only a little deeper than the wave is tall. The top, called the {crest|The very top of a wave.}, runs ahead and tips over. The wave breaks! Your turn: bring it in!' },
+    { scene: 'ride',    text: 'That is the moment the surfer waited for. She rides a wave that was born in a storm a week ago and 4,000 miles away. Thank you, far-away wind!' },
+    { scene: 'beach',   text: '**Spot it at the beach!** Stand on the sand and count the seconds from one wave to the next. More than 10? Those waves came from a storm far away.',
+      bonus: 'Bonus fact: A bird sitting on the sea goes up and down with each wave, and stays in the same spot.' }
+  ],
+  riddle: { q: 'Shake one end of me and a bump runs all the way along, but I stay in your hands. Two kids can turn me while a third one jumps. What am I?', accept: ['rope', 'jumprope', 'roap', 'skipping', 'jump rop'], answer: 'a jump rope',
+            hint: 'You can find me on the playground. Kids hop over me again and again.', explain: 'A jump rope! Shake it and a wave runs along it, but the rope itself stays with you. Just like the sea: the wave travels, the water stays.' },
+  shots: {
+    1: { q: 'Why does a wave break when it gets close to the beach?',
+         opts: ['All the water that came along with the wave piles up at the beach', 'The wind at the beach pushes the top of the wave over', 'The bottom of the wave drags on the sand and slows down, and the top runs ahead and tips over', 'The wave is sleepy after its long trip and lies down'], a: 2,
+         hint: 'Think about what the sandy sea floor does to the wave.', fb: 'In shallow water the bottom of the wave drags on the sand and slows. The top runs ahead and tips over. No wind is needed, and no water came along.' },
+    2: { q: 'How does a wave get all the way across the ocean?',
+         opts: ['The water goes round in circles and stays where it is, and the energy moves on', 'The same water flows all the way from the storm to the beach', 'The storm wind follows the wave and keeps pushing it the whole way', 'Dolphins push it with their noses'], a: 0,
+         hint: 'Think about the floating ball. Where was it after the wave went by?', fb: 'The water only goes round in circles, like the ball. What crosses the ocean is the energy the wind put in.' },
+    order: { q: 'How does a wave get to the surfer? Tap the cards in order, from first to last.',
+             cards: ['Wind in a far-away storm piles the water up into waves.', 'The waves leave the storm in smooth rows called swell.', 'The swell crosses the ocean for days, with no wind to push it.', 'Near the beach the sea gets shallow, and the wave slows down and grows tall.', 'The top tips over, the wave breaks, and the surfer rides it.'],
+             hint: 'Think about where a wave is born, and where its trip ends.', fb: 'Storm wind, swell, days across the ocean, shallow water, and then the wave breaks for the surfer.' },
+    math: { q: 'The swell goes 576 miles in one whole day. After 16 hours it has gone 384 miles. How many more miles will it go that day?',
+            stack: ['576', '− 384'], answer: 192,
+            hint: 'Start with the ones. Then look at the tens: you cannot take 8 tens from 7 tens, so trade one hundred for ten tens.',
+            fb: '[[576 − 384 = 192]] miles still to go that day. The swell never takes a break!' },
+    coach: { q: 'You are the coach! Tell your team: How can a beach have big waves on a day with no wind? And what is it that really travels across the ocean?', starter: 'There can be big waves with no wind because...',
+             ideas: ['the waves were made days ago by the wind of a storm far away, and they crossed the ocean as swell', 'the water does not travel, it only goes round in circles; the energy from the wind is what moves on'],
+             rubric: ['I said the wind of a far-away storm made the waves.', 'I said the waves crossed the ocean for days as swell.', 'I said the water stays where it is and the energy travels.'],
+             model: 'The waves were made days ago by the wind of a storm far away. They crossed the ocean as swell, with no wind to push them. The water did not come along. It only went round in circles, and the energy from the wind moved on.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! The swell goes 264 miles in 11 hours and 456 miles in the next 19 hours. How many miles is that in all?', stack: ['264', '+ 456'], answer: 720,
+        hint: 'Start with the ones: [[4 + 6 = 10]]. Write the 0 and carry 1 ten.', fb: '[[264 + 456 = 720]] miles in 30 hours.' },
+      { kind: 'tap', q: 'Brain teaser! Three swells leave the same storm. The long swell is faster than the middle swell. The middle swell is faster than the short swell. Which one gets to the beach last?', opts: ['The long swell', 'The middle swell', 'The short swell', 'They all arrive together'], a: 2,
+        hint: 'Put the three in a line, from fastest to slowest. The slowest one arrives last.', fb: 'Long is fastest, then middle, then short. So the short swell is the slowest and arrives last.' }
+    ],
+    golden: { q: 'Big waves often come in groups called sets. Say each set has 3 waves, and a surfer watches 9 sets roll in. How many waves is that?', expr: '3 × 9 =', answer: 27,
+              hint: 'Count by 3s, nine times. Or take [[3 × 10]] and go back one 3.', fb: '[[3 × 9 = 27]] waves. GOAL!' }
+  },
+  lesson: 'Wind makes ocean waves by pushing on the water. A strong wind that blows for a long time over a lot of open sea makes big waves. The waves leave the storm as swell: smooth, even rows that can travel thousands of miles with no wind. Long swell is faster than short swell: about 24 miles an hour against 17, so the long waves arrive first. In a week a long swell can cross about 4,000 miles. The water itself does not travel. It goes round in a circle (up, forward, down and back) and ends up almost where it started, like fans doing the wave in a stadium. What travels is energy. Near the beach the sea gets shallow. The bottom of the wave drags on the sand and slows down, the waves squeeze together and grow taller, and when the water is only a little deeper than the wave is tall, the top (the crest) runs ahead and tips over: the wave breaks. At the beach you can count the seconds between waves. More than about 10 seconds means the waves came from far away.',
+  chips: ['Who made the waves?', 'Does the water travel?', 'What is swell?', 'Why does a wave break?', 'How far can a wave go?'],
+  helperQA: [
+    { q: 'Does the water travel?', a: 'No. The water goes round in a circle and stays where it is. Only the energy moves on.' },
+    { q: 'Why does a wave break?', a: 'In shallow water the bottom of the wave slows down. The top runs ahead and tips over.' }
+  ],
+  dinner: [
+    'The waves at a beach can be made by a storm thousands of miles away, days before they arrive.',
+    'The water in a wave does not travel: it goes round in a circle, like fans doing the wave in a stadium.',
+    'A wave breaks when the water is only a little deeper than the wave is tall.'
+  ],
+  notes: [
+    'Game 28 already covered why a board floats, how to stand up and how to fall, so this game is only about where the wave comes from. Nothing dark had to be left out. The game does not talk about big-wave danger; the usual beach rule (swim and surf with a grown-up) is worth saying out loud.',
+    'Wind and waves: NOAA names three things that decide how big wind waves get: how strong the wind is, how long it blows, and the fetch (the distance of open water it blows over). The "be the wind" toy shows the first two; the fetch is left out of the child\'s text. Swell (NOAA): waves that have left the storm, smooth and regular, "able to travel thousands of miles unchanged in height and period", with the long ones ahead of the short ones. In truth swell does get lower as it spreads out; the story does not say so.',
+    'Speed: no single number is exact. Forecasters use the rule that swell travels at about 1.5 times its period in knots (the time between two crests, in seconds). A 14-second swell then moves at 21 knots, about 24 miles an hour; a 10-second swell at 15 knots, about 17. At 24 miles an hour a swell covers 576 miles a day and about 4,030 miles in a week, rounded to "about 4,000". This is the speed of the group of waves; a single crest moves about twice as fast and fades at the front of the group while new crests form behind, so "the wave that traveled a week" is really the swell, a simplification. New York to California is about 2,500 miles in a straight line.',
+    'The water stays: NOAA says "Waves transmit energy, not water, across the ocean", and the University of Hawaii describes a buoy that moves "first up and forward, then down, and finally back to a place near the original position". Simplified: the water does drift forward a tiny bit with each wave, and the circles get smaller deeper down. The ball toy draws the circle bigger than life, and the bird in the bonus fact drifts a tiny bit too.',
+    'Breaking: waves start to feel the bottom where the depth is half the distance between two crests; they slow down, bunch up and grow taller. "The bottom of the wave drags on the sand" is the usual textbook wording (friction with the sea floor); strictly, the whole wave slows as the water gets shallower, the lower part most. They break when the wave is about 0.8 times as tall as the water is deep, which is the "water only a little deeper than the wave is tall" (about 1.3 times). The 10-second rule on the last page is a rough guide: surf forecasters call waves with gaps of roughly 10 to 12 seconds and more ground swell from distant storms, and gaps of a few seconds wind waves made nearby. The breaking-wave toy is not drawn to scale.',
+    'Made up for the math: the stadium with 5 rows of 7 fans, the 24 and 48 hours, and 9 sets of 3 waves (sets are real, their size varies). The miles for 11, 16, 19 and 24 hours are 24 times the hours.'
+  ],
+  sources: [
+    { t: 'NOAA JetStream: Waves', u: 'https://www.noaa.gov/jetstream/ocean/waves' },
+    { t: 'NOAA Ocean Service: Why does the ocean have waves?', u: 'https://oceanservice.noaa.gov/facts/wavesinocean.html' },
+    { t: 'University of Hawaii, Exploring Our Fluid Earth: Wave Energy and Wave Changes with Depth', u: 'https://manoa.hawaii.edu/exploringourfluidearth/physical/waves/wave-energy-and-wave-changes-depth' },
+    { t: 'Roger Williams University, Introduction to Oceanography: Breaking Waves', u: 'https://rwu.pressbooks.pub/oceanhydro/chapter/breaking-waves/' },
+    { t: 'SurferToday: Tracking waves and swell in surf forecasting', u: 'https://www.surfertoday.com/surfing/tracking-waves-and-swell-in-surf-forecasting' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#8E94AD', DARK = '#3A3F63', CREAM = '#FFF6DD', WATER = '#3F8FD6', DEEP = '#2A6FB5', LIGHT = '#BFE3FA', SAND = '#E9CF9A', ORANGE = '#F08A3C', SKIN = '#F1C9A5';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function rect(x, y, w, h, fill, stroke, rx){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"'+(rx ? ' rx="'+rx+'"' : '')+(stroke ? ' stroke="'+stroke+'" stroke-width="2.5"' : '')+'/>'; }
+  function arrow(x1, y1, x2, y2, color, w){
+    const a = Math.atan2(y2 - y1, x2 - x1), c = color || INK, h = 11;
+    const p = (d) => (x2 - h*Math.cos(a + d)).toFixed(1)+' '+(y2 - h*Math.sin(a + d)).toFixed(1);
+    return line(x1, y1, x2, y2, w || 4, c) + '<path d="M'+x2+' '+y2+'L'+p(0.5)+'L'+p(-0.5)+'z" fill="'+c+'" stroke="'+c+'" stroke-width="2" stroke-linejoin="round"/>';
+  }
+  /* the sea with a wavy top: from x1 to x2, middle height y, waves amp tall and len long, shifted by ph (0 to 1), filled down to bottom */
+  function sea(x1, x2, y, amp, len, ph, bottom, fill){
+    let d = 'M'+x1+' '+bottom;
+    for(let x = x1; x <= x2; x += 4) d += 'L'+x+' '+(y - amp*Math.cos(2*Math.PI*((x - x1)/len - (ph||0)))).toFixed(1);
+    d += 'L'+x2+' '+(y - amp*Math.cos(2*Math.PI*((x2 - x1)/len - (ph||0)))).toFixed(1)+'L'+x2+' '+bottom+'z';
+    return '<path d="'+d+'" fill="'+(fill||WATER)+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  /* just the wavy line */
+  function wavy(x1, x2, y, amp, len, color, w){
+    let d = '';
+    for(let x = x1; x <= x2; x += 3) d += (d ? 'L' : 'M')+x+' '+(y - amp*Math.cos(2*Math.PI*(x - x1)/len)).toFixed(1);
+    return '<path d="'+d+'" fill="none" stroke="'+(color||WHITE)+'" stroke-width="'+(w||3)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function cloud(x, y, k, fill){
+    return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><circle cx="-34" cy="6" r="22" fill="'+fill+'"/><circle cx="0" cy="-10" r="30" fill="'+fill+'"/><circle cx="36" cy="6" r="24" fill="'+fill+'"/><rect x="-40" y="4" width="84" height="26" rx="12" fill="'+fill+'"/></g>';
+  }
+  /* wind: n short arrows blowing right, starting at (x, y) */
+  function gusts(x, y, n, len, color){
+    let s = '';
+    for(let i = 0; i < n; i++) s += arrow(x + (i % 2)*24, y + i*22, x + (i % 2)*24 + len, y + i*22, color || DARK, 4);
+    return s;
+  }
+  /* a surfboard lying flat, middle at (x, y) */
+  function board(x, y, k, rot){ return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+') scale('+(k||1)+')"><ellipse cx="0" cy="0" rx="46" ry="7" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2.5"/></g>'; }
+  /* a simple bird sitting on the water at (x, y) */
+  function bird(x, y){ return '<g transform="translate('+x+' '+y+')"><ellipse cx="0" cy="-8" rx="15" ry="9" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="13" cy="-18" r="7" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M19 -19l10 3l-10 2z" fill="'+ORANGE+'"/><circle cx="15" cy="-20" r="1.6" fill="'+INK+'"/></g>'; }
+
+  /* toy 1 picture: m = 0 not tried, 1 soft breeze, 2 strong wind, 3 strong wind for days */
+  function windPic(m){
+    const amp = [0, 3, 14, 38][m], len = [200, 26, 70, 150][m], Y = 200;
+    let s = '';
+    if(m === 0) s += A.sun(570, 60);
+    if(m === 1) s += cloud(110, 70, 0.8, WHITE) + gusts(180, 60, 2, 50, GRAY);
+    if(m === 2) s += cloud(110, 70, 1, '#9AA0B8') + gusts(190, 50, 3, 110, DARK);
+    if(m === 3) s += cloud(110, 70, 1.15, '#6B7190') + gusts(200, 44, 3, 130, DARK) + A.text(505, 52, 17, 'day 1, day 2, day 3...', INK);
+    s += m === 0 ? rect(0, Y, 640, 100, WATER) + line(0, Y, 640, Y, 3, INK) : sea(0, 640, Y, amp, len, 0, 300, WATER);
+    if(m > 0) s += A.text(320, 280, 19, ['', 'tiny ripples', 'choppy waves', 'GIANT waves!'][m], WHITE);
+    if(m === 0) s += A.text(320, 256, 18, 'The sea is flat. Pick a wind!', WHITE);
+    s += A.tag(170, 8, 300, ['No wind, no waves', 'A soft breeze', 'A strong wind', 'A strong wind that blows for days'][m]);
+    return s;
+  }
+  /* toy 2 picture: c = taps (0 to 4). The wave moves to the right, the ball goes round a circle. */
+  function ballPic(c){
+    const Y = 170, R = 34, L = 320, X0 = 320, k = 2*Math.PI/L;
+    const th = (270 + 90*c) * Math.PI/180;
+    let s = '', d = 'M-60 300';
+    for(let X = -60; X <= 700; X += 6){ const t = th - k*(X - X0); d += 'L'+(X + R*Math.sin(t)).toFixed(1)+' '+(Y - R*Math.cos(t)).toFixed(1); }
+    d += 'L700 300z';
+    s += '<path d="'+d+'" fill="'+WATER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    /* the circle the ball goes round, and where it started */
+    s += '<circle cx="'+X0+'" cy="'+Y+'" r="'+R+'" fill="none" stroke="'+WHITE+'" stroke-width="3" stroke-dasharray="6 6"/>';
+    s += '<circle cx="'+(X0 - R)+'" cy="'+Y+'" r="6" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/>';
+    const bx = X0 + R*Math.sin(th), by = Y - R*Math.cos(th);
+    s += '<circle cx="'+bx.toFixed(1)+'" cy="'+(by - 9).toFixed(1)+'" r="13" fill="'+RED+'" stroke="'+INK+'" stroke-width="3"/><path d="M'+(bx - 12).toFixed(1)+' '+(by - 9).toFixed(1)+'h24" stroke="'+WHITE+'" stroke-width="4"/>';
+    /* a marker on the crest of the wave */
+    const cx = X0 + L*(c - 1)/4;
+    if(cx > 40 && cx < 600) s += A.text(cx, Y - R - 62, 17, 'the wave', INK) + arrow(cx - 26, Y - R - 50, cx + 30, Y - R - 50, INK, 3);
+    s += A.text(X0, 262, 17, c === 0 ? 'white dot: where the ball starts' : (c === 4 ? 'The ball is back at the white dot!' : 'The ball goes round the circle.'), WHITE);
+    s += A.tag(190, 8, 260, ['A ball floats on the sea', 'Up and forward...', '...forward and down...', '...down and back...', '...and back where it started!'][c]);
+    return s;
+  }
+  /* toy 3 picture: c = taps (0 to 4). The wave comes in over a sea floor that slopes up to the beach. */
+  function breakPic(c){
+    const Y = 150;
+    const floor = (x) => x < 150 ? 290 : 290 - (x - 150)*150/490;      /* reaches the water line at x = 640 */
+    let s = '';
+    const wx = [110, 250, 370, 440, 520][c], h = [22, 30, 40, 46, 40][c], w = [100, 78, 60, 48, 60][c], lean = [0, 0, 10, 40, 0][c];
+    /* the water with one hump */
+    let d = 'M0 300L0 '+Y+'L'+(wx - w)+' '+Y;
+    if(c < 4) d += 'C'+(wx - w/2 + lean)+' '+Y+' '+(wx - w/3 + lean)+' '+(Y - h)+' '+(wx + lean)+' '+(Y - h)+'C'+(wx + w/3 + lean*1.4)+' '+(Y - h)+' '+(wx + w/2)+' '+Y+' '+(wx + w)+' '+Y;
+    else d += 'C'+(wx - 30)+' '+Y+' '+(wx - 20)+' '+(Y - h)+' '+wx+' '+(Y - h)+'L'+(wx + w)+' '+Y;
+    d += 'L640 '+Y+'L640 300z';
+    s += '<path d="'+d+'" fill="'+WATER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    if(c === 4){ [[0, -30, 20], [26, -22, 22], [52, -12, 18], [74, -4, 14], [16, -6, 16], [-14, -14, 14]].forEach(p => { s += '<circle cx="'+(wx + p[0])+'" cy="'+(Y + p[1])+'" r="'+p[2]+'" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2.5"/>'; }); }
+    /* the sandy sea floor */
+    s += '<path d="M0 300V290H150L640 140V300z" fill="'+SAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    s += A.text(70, 250, 17, 'deep', WHITE) + A.text(585, 200, 17, 'beach', INK) + A.text(330, 282, 16, 'sandy sea floor', INK);
+    /* how deep is the water under the wave? */
+    if(c > 0 && c < 4){ const f = floor(wx); s += line(wx, Y + 6, wx, f - 6, 3, WHITE, '5 5'); }
+    if(c === 3) s += A.text(wx - 60, 76, 17, 'the crest', INK) + arrow(wx - 30, 82, wx + 26, 92, INK, 3);
+    s += A.tag(150, 8, 340, ['Deep water: a low, wide wave', 'The wave feels the bottom and slows', 'Slower, and taller!', 'The crest runs ahead...', 'It tips over. The wave breaks!'][c]);
+    return s;
+  }
+
+  window.SCENES = {
+    calm(){
+      let s = A.sun(560, 58);
+      s += sea(0, 640, 196, 16, 200, 0.1, 300, WATER);
+      s += wavy(40, 600, 244, 5, 200, LIGHT, 3);
+      /* the surfer sits on her board on the back of a wave */
+      s += '<g transform="translate(430 188) scale(1.9)">' + A.person(0, 0, RED, false, true) + '</g>' + board(430, 190, 1.5, 4);
+      s += A.text(150, 120, 18, 'smooth, big waves', INK) + arrow(150, 130, 150, 168, INK, 3);
+      s += A.text(330, 62, 18, 'no wind at all', INK);
+      s += A.tag(20, 14, 250, 'Who made these waves?');
+      return A.frame(s);
+    },
+    race(){
+      let s = rect(0, 0, 640, 300, LIGHT);
+      s += rect(0, 96, 640, 204, WATER) + line(0, 96, 640, 96, 3, INK);
+      s += cloud(86, 60, 1, '#6B7190') + A.text(86, 118, 17, 'the storm', WHITE);
+      /* the long waves, far ahead */
+      s += wavy(300, 600, 150, 12, 100, WHITE, 5) + arrow(380, 186, 590, 186, GOLD, 6);
+      s += A.text(450, 216, 18, 'long waves: 24 miles an hour', WHITE);
+      /* the shorter waves, behind */
+      s += wavy(70, 250, 240, 8, 45, WHITE, 4) + arrow(90, 270, 210, 270, GOLD, 6);
+      s += A.text(330, 276, 18, 'shorter waves: 17', WHITE, 'start');
+      s += A.tag(330, 14, 290, 'The long waves win the race');
+      return A.frame(s);
+    },
+    stadium(){
+      let s = rect(0, 0, 640, 300, CREAM);
+      const up = { 2: 1, 3: 1 };
+      for(let r = 0; r < 5; r++){
+        const y = 96 + r*42;
+        s += rect(40, y, 560, 8, GRAY, null, 3);
+        for(let c = 0; c < 7; c++){
+          const x = 110 + c*70;
+          s += up[c] ? A.person(x, y - 10, [RED, BLUE, GREEN][(r + c) % 3], true) : A.person(x, y + 2, [RED, BLUE, GREEN][(r + c) % 3]).replace('height="22"', 'height="14"');
+        }
+      }
+      s += arrow(240, 40, 420, 40, ORANGE, 6) + A.text(520, 46, 18, 'the wave runs on', INK) + A.text(320, 290, 16, '5 rows, 7 fans in each row', INK);
+      s += A.tag(20, 14, 200, 'Nobody leaves a seat');
+      return A.frame(s);
+    },
+    map(){
+      let s = rect(0, 0, 640, 300, WATER);
+      /* the beach, top right */
+      s += '<path d="M470 0H640V150Q560 120 520 60Q500 30 470 0z" fill="'+SAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>' + A.text(580, 50, 18, 'the beach', INK);
+      /* the storm, bottom left */
+      s += cloud(90, 226, 1, '#6B7190') + A.text(90, 282, 18, 'the storm', WHITE);
+      /* seven days on the way */
+      const pts = [[160, 206], [215, 188], [270, 170], [325, 152], [380, 134], [435, 116], [490, 98]];
+      s += line(140, 212, 500, 94, 4, WHITE, '3 12');
+      pts.forEach((p, i) => { s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" fill="'+GOLD+'" stroke="'+INK+'" stroke-width="2.5"/>' + A.text(p[0], p[1] + 6, 16, String(i + 1), INK); });
+      s += A.text(240, 236, 17, 'day 1, day 2, day 3...', WHITE, 'start');
+      s += A.text(210, 96, 46, '4,000', WHITE) + A.text(210, 124, 20, 'miles in a week', WHITE);
+      s += A.tag(20, 14, 220, 'Across the whole ocean');
+      return A.frame(s);
+    },
+    shallow(){
+      const Y = 150;
+      let s = '';
+      /* waves get closer together and taller toward the beach */
+      let d = 'M0 300L0 '+Y;
+      [[90, 70, 16], [240, 55, 24], [360, 42, 36], [455, 32, 50]].forEach(p => { d += 'L'+(p[0] - p[1])+' '+Y+'Q'+p[0]+' '+(Y - 2*p[2])+' '+(p[0] + p[1])+' '+Y; });
+      d += 'L640 '+Y+'L640 300z';
+      s += '<path d="'+d+'" fill="'+WATER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M0 300V290H150L640 140V300z" fill="'+SAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += A.text(70, 240, 18, 'deep', WHITE) + A.text(585, 200, 17, 'beach', INK) + A.text(330, 282, 16, 'sandy sea floor', INK);
+      s += A.text(90, 108, 17, 'low', INK) + A.text(455, 82, 18, 'TALL', RED);
+      s += arrow(200, 60, 420, 60, INK, 4) + A.text(310, 46, 17, 'slower and closer together', INK);
+      s += A.text(330, 216, 17, 'shallow', WHITE);
+      return A.frame(s);
+    },
+    ride(){
+      let s = A.sun(80, 56);
+      /* a big wave with a curling top */
+      s += '<path d="M0 300V230C120 230 220 210 300 120C340 76 400 50 470 70C430 76 410 96 420 124C440 180 540 210 640 216V300z" fill="'+WATER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M470 70C500 78 520 96 524 118" fill="none" stroke="'+WHITE+'" stroke-width="8" stroke-linecap="round"/>';
+      [[452, 62, 10], [436, 56, 8], [488, 80, 9]].forEach(p => { s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'" fill="'+WHITE+'"/>'; });
+      s += wavy(40, 250, 262, 4, 80, LIGHT, 3);
+      /* the surfer on the face of the wave */
+      s += board(250, 186, 1.3, -38) + '<g transform="translate(250 180) rotate(-12) scale(1.8)">' + A.person(0, 0, RED, true) + '</g>';
+      s += A.text(520, 258, 18, 'born 4,000 miles away', WHITE);
+      s += A.tag(190, 14, 260, 'The wave she waited for');
+      return A.frame(s);
+    },
+    beach(){
+      let s = sea(0, 640, 150, 14, 250, 0.3, 300, WATER);
+      s += '<path d="M0 300V250Q320 220 640 250V300z" fill="'+SAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      /* from one crest to the next */
+      s += line(75, 104, 75, 130, 3, INK) + line(325, 104, 325, 130, 3, INK) + arrow(200, 112, 318, 112, INK, 3) + arrow(200, 112, 82, 112, INK, 3);
+      s += A.text(200, 96, 18, 'count the seconds', INK);
+      s += bird(450, 150);
+      s += '<g transform="translate(200 268) scale(1.7)">' + A.person(0, 0, GREEN) + '</g>';
+      s += A.text(330, 224, 19, '1, 2, 3 ... 10, 11!', INK);
+      s += A.tag(390, 14, 230, 'More than 10? From far!');
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    wind: {
+      title: 'Your turn: be the wind', cap: 'Blow on the sea in three ways. What happens to the waves?', hint: 'Try all three winds.',
+      init: three(['Soft breeze', 'Strong wind', 'Strong wind for days'], windPic, [
+        'The sea is flat. Which wind will you try first?',
+        'A soft breeze only makes tiny ripples. No surfing on those!',
+        'A strong wind makes choppy waves. But it has only just started to blow.',
+        'A strong wind that blows for days makes GIANT waves. Storms far out at sea do exactly this.'])
+    },
+    ball: {
+      title: 'Your turn: watch the ball', cap: 'Send one wave past the ball. Where does the ball end up?', hint: 'Keep tapping until the wave has gone by.',
+      init: counter(4, ballPic, c => c < 4 ? 'Move the wave' : 'Done!', c => [
+        'A ball floats on the sea. A wave is coming from the left.',
+        'The wave lifts the ball up and carries it a little bit forward.',
+        'The top of the wave has passed. The ball slides forward and down.',
+        'Now the ball sinks into the dip and slides back.',
+        'The wave has moved on, but the ball is back where it started! The water under it did the same.'][c])
+    },
+    'break': {
+      title: 'Your turn: bring the wave in', cap: 'Move the wave toward the beach. Watch the sea floor under it!', hint: 'Keep tapping until the wave breaks.',
+      init: counter(4, breakPic, c => c < 3 ? 'Move the wave in' : (c === 3 ? 'One more push' : 'Done!'), c => [
+        'Out in deep water the wave is low and wide. It does not feel the sea floor at all.',
+        'The sea gets shallow. The bottom of the wave drags on the sand and slows down.',
+        'The wave is slower now, so it is squeezed. It grows taller and steeper.',
+        'The water is only a little deeper than the wave is tall. The crest runs ahead of the bottom.',
+        'The crest tips over. The wave breaks into white foam. Surf is up!'][c])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
