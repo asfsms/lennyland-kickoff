@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny's Daily Kickoff #32 · The Beach That Grows and Shrinks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../../assets/common.js"></script>
+<script>
+/* ===== Game 32: the content for this day. The engine (assets/engine.js) does everything else. ===== */
+window.GAME = {
+  n: 32, code: 'LDK-032', date: '2026-12-31', week: '2026-W53',
+  title: 'The Beach That Grows and Shrinks',
+  theme: 'Physics you can feel',
+  pw: 'c25vb00gYnV0aHRhQiBnbmloc29sUyBlZXJoVC15dGZpRg==',
+  lede: 'Mia builds a sand castle far from the sea. After lunch, the water is licking its walls! Who moved the ocean?',
+  guess: { q: 'One bay in Canada has the biggest tide in the world. On its biggest days, how many feet does the sea climb from its lowest to its highest?', answer: 53, close: 8 },
+  pages: [
+    { scene: 'castle', text: 'Nobody pushed it. The sea creeps up the beach and slides back down, every day. That is the {tide|The slow rise and fall of the sea, every day.}. And the one who pulls it is far away: the Moon!' },
+    { toy: 'moon',     text: 'The Moon\'s {gravity|The pull that every big thing has on other things.} tugs on the sea. The water heaps up in a {bulge|A bump that sticks out.} under the Moon. A second bulge sticks out on the far side. Your turn: move the Moon!' },
+    { scene: 'spin',   text: 'The Earth spins once a day, and your beach rides along. Into a bulge: high tide! Out of it: low tide. Into the other bulge: high tide AGAIN.' },
+    { toy: 'clock',    text: 'So most beaches get two high tides and two low tides each day. From high to low takes about 6 hours. Your turn: turn the clock!' },
+    { scene: 'pools',  text: 'Low tide is treasure time! The sea leaves {tide pools|Little pools of sea water left in the rocks at low tide.} in the rocks. Mia counts 6, full of crabs, snails and sea stars.',
+      quick: { q: 'Mia counts 6 tide pools. Each one has 5 sea stars in it. How many sea stars is that?', expr: '5 × 6 =', answer: 30,
+               hint: 'Count by 5s, six times.', fb: '[[5 × 6 = 30]] sea stars, all waiting for the sea to come back.' } },
+    { scene: 'panama', text: 'But tides are not the same everywhere. On the Pacific coast of Panama the sea goes up and down about 13 feet, and 22 on the biggest days. On the other coast, 40 miles away: mostly under 1 foot!',
+      quick: { q: 'A big tide there is 22 feet. A usual tide is 13 feet. How many feet more is the big one?', expr: '22 − 13 =', answer: 9,
+               hint: 'Start with the ones. You cannot take 3 from 2, so trade one ten for ten ones.', fb: '[[22 − 13 = 9]] feet more. And the other coast gets less than 1 foot!' } },
+    { toy: 'coast',    text: 'Why? The shape of the coast! When the tide flows into a bay shaped like a {funnel|A shape that is wide at one end and narrow at the other.}, the water is squeezed. It must go UP. Your turn: pick a coast!' },
+    { scene: 'fundy',  text: 'The champion is the Bay of Fundy in Canada, a giant funnel. The water sloshes in and out like in a bathtub, in step with the tide. On the biggest days the sea climbs **53** feet. Taller than a four-story house!', guessBack: true,
+      quick: { q: 'At low tide you can walk on the sea floor here! Mia takes 53 steps, then 38 more. How many steps?', expr: '53 + 38 =', answer: 91,
+               hint: 'Add the ones first. If they make ten or more, one ten moves over.', fb: '[[53 + 38 = 91]] steps on the bottom of the sea. Six hours later, boats float high above that spot.' } },
+    { scene: 'times',  text: 'One beach rule: the tide always comes back in. So before a long walk on the wet sand, check the {tide times|A list that tells when the sea will be high and low each day.} with a grown-up.' },
+    { scene: 'stick',  text: '**Spot it at the beach!** With a grown-up, push a stick into the sand at the edge of the water. Look again in one hour. Did the sea come up or go down?',
+      bonus: 'Bonus fact: The Sun makes tides too, about half as big as the Moon\'s. When both pull in one line, the tides are extra big.' }
+  ],
+  riddle: { q: 'I am far away and have no hands, but I lift the sea. Some nights I am round, some nights a thin smile. What am I?', accept: ['moon', 'mune', 'moun', 'luna'], answer: 'the Moon',
+            hint: 'Look up at night. I change my shape a little every day.', explain: 'The Moon! Its gravity pulls the sea into two bulges. And it looks round or thin on different nights of the month.' },
+  shots: {
+    1: { q: 'Why do most beaches get TWO high tides every day?',
+         opts: ['The Moon goes around the Earth two times every day', 'The sea has two bulges, and the spinning Earth carries the beach through both of them', 'The Sun pulls up one high tide by day and the Moon pulls up one by night', 'All the fish jump at the same time, two times a day'], a: 1,
+         hint: 'Think about the two bumps of water, and what the Earth does once a day.', fb: 'The sea has two bulges: one under the Moon and one on the far side. The Earth spins once a day, so a beach rides through both.' },
+    2: { q: 'How does the Bay of Fundy get the biggest tide in the world?',
+         opts: ['It is the place on Earth that is closest to the Moon', 'It is the deepest part of the ocean, so more water fits in', 'Whales splash the water higher', 'It is shaped like a funnel, so the tide is squeezed and piles up high'], a: 3,
+         hint: 'Think about the coast toy. What happened to the water when it had less and less room?', fb: 'The bay is a giant funnel. The tide flows in, gets squeezed and can only go up. The water also sloshes in step with the tide, like in a bathtub.' },
+    order: { q: 'One day at the beach. Tap the cards in order, from first to last.',
+             cards: ['The Moon\'s gravity heaps the sea up into two bulges.', 'The spinning Earth carries the beach into a bulge: high tide.', 'About 6 hours later the beach is out of the bulge: low tide.', 'The beach rides into the second bulge: high tide again.', 'The beach leaves that bulge too: the second low tide of the day.'],
+             hint: 'The bulges come first. Then the beach rides in and out, two times.', fb: 'Two bulges, then high, low, high, low: the beach rides through both bulges in one day.' },
+    math: { q: 'The sea takes about 373 minutes to go from high tide down to low tide. Then it takes about 372 minutes to come back up. How many minutes is that in all?',
+            stack: ['373', '+ 372'], answer: 745,
+            hint: 'Start with the ones. Then look at the tens: if they make ten or more, one hundred moves over.',
+            fb: '[[373 + 372 = 745]] minutes from one high tide to the next. That is 12 hours and 25 minutes.' },
+    coach: { q: 'You are the coach! Tell your team: Why does the sea go up and down two times a day? And why is the tide giant in some places and tiny in others?', starter: 'The sea goes up and down because...',
+             ideas: ['the Moon\'s gravity pulls the sea into two bulges, and the spinning Earth carries each beach through both of them every day', 'the shape of the coast changes the size of the tide: a bay shaped like a funnel squeezes the water so it piles up high'],
+             rubric: ['I said the Moon\'s gravity pulls the sea into two bulges.', 'I said the Earth spins, so a beach goes through both bulges each day.', 'I said the shape of the coast, like a funnel, makes a tide big or small.'],
+             model: 'The Moon\'s gravity pulls the sea into two bulges. The Earth spins once a day, so a beach rides through both bulges and gets two high tides. The tide is giant where the coast is shaped like a funnel, because the water is squeezed and piles up.' },
+    extra: [
+      { kind: 'num', q: 'Hard numbers! The biggest tide in Panama is 264 inches tall. The biggest tide in the Bay of Fundy is 636 inches tall. If you stacked the two tides, how many inches tall is the stack?', stack: ['264', '+ 636'], answer: 900,
+        hint: 'Start with the ones: [[4 + 6 = 10]]. Write the 0 and carry 1 ten.', fb: '[[264 + 636 = 900]] inches. That is 22 feet and 53 feet, stacked up.' },
+      { kind: 'tap', q: 'Brain teaser! The tide goes high, low, high, low, again and again. Mia sees a HIGH tide at breakfast. What are the next two tides?', opts: ['Low, then high', 'High, then low', 'Low, then low', 'High, then high'], a: 0,
+        hint: 'Say the pattern out loud and stop at the first high. Then keep going for two more.', fb: 'After a high tide comes a low tide, and then a high tide again.' }
+    ],
+    golden: { q: 'The tide turns 4 times a day: high, low, high, low. Each turn takes about 6 hours. About how many hours is that in all?', expr: '4 × 6 =', answer: 24,
+              hint: 'Count by 4s, six times. Or double [[2 × 6]].', fb: '[[4 × 6 = 24]] hours: one whole day. (It is really 50 minutes more, so the tides come a little later each day.) GOAL!' }
+  },
+  lesson: 'A tide is the slow rise and fall of the sea. The Moon\'s gravity pulls on the sea and heaps the water up into two bulges: one under the Moon and one on the far side. The Earth spins once a day, so a beach rides through both bulges. That is why most coasts get two high tides and two low tides each day. The sea takes about 6 hours to go from high to low. At low tide the sea leaves tide pools, little pools of sea water in the rocks. Tides are not the same size everywhere, because the shape of the coast matters. On the Pacific coast of Panama the tide is about 13 feet, and up to about 22. On the Caribbean coast, about 40 miles away, it is mostly under 1 foot. A bay shaped like a funnel squeezes the tide higher. The Bay of Fundy in Canada has the biggest tide in the world: up to 53 feet. The water there also sloshes like in a bathtub. The tide always comes back in, so check the tide times with a grown-up. The Sun makes tides too, about half as big as the Moon\'s.',
+  chips: ['Who moves the sea?', 'Why two high tides?', 'Where is the biggest tide?', 'What is a tide pool?', 'Does the Sun pull too?'],
+  helperQA: [
+    { q: 'Why two high tides?', a: 'The sea has two bulges, one under the Moon and one on the far side. The spinning Earth carries a beach through both each day.' },
+    { q: 'Where is the biggest tide?', a: 'In the Bay of Fundy in Canada. On the biggest days the sea climbs 53 feet there.' }
+  ],
+  dinner: [
+    'The Moon pulls the sea into two bulges, and that is why most beaches get two high tides a day.',
+    'In the Bay of Fundy in Canada the sea can climb 53 feet, taller than a four-story house.',
+    'Panama has a tide of about 13 feet on one coast and less than 1 foot on the other, only 40 miles away.'
+  ],
+  notes: [
+    'This is a planned winter-break game about tides. Nothing dark had to be left out. The one safety line is calm on purpose: the tide comes back in, so check the tide times with a grown-up. The game does not talk about people being cut off by a rising tide.',
+    'The two bulges: NASA says the Moon\'s pull makes the oceans bulge on the side closest to the Moon and on the side farthest from it, and that the Earth\'s land passes through both bulges as it turns. The story does not explain why there is a far-side bulge (the Moon pulls the near water more than the Earth, and the Earth more than the far water). The bulges are drawn far bigger than life (in the open ocean they are only a few feet high), and the Moon\'s size and distance are not to scale either. The Moon toy shows the Moon going round the Earth in about four weeks, with the bulges following it; in truth the bulges run a little ahead of the Moon and real tides are bent by the continents.',
+    'Timing (NOAA): two high and two low tides every lunar day of 24 hours and 50 minutes; high tides 12 hours and 25 minutes apart; 6 hours and 12.5 minutes from high to low. The story says "about 6 hours". 373 and 372 minutes are that time rounded up and down, and add up to 745 minutes, which is 12 hours 25 minutes. The clock toy uses round clock times. "Most beaches": some coasts, such as parts of the Gulf of Mexico, get only one high and one low tide a day.',
+    'Panama: older Panama Canal figures give an average range of about 12.6 to 12.8 feet at Balboa on the Pacific, with a largest range of 22.3 to 22.7 feet, and an average of 0.6 to 0.9 feet at Cristobal on the Caribbean, with a largest range of about 3 feet. The story says "about 13", "22 on the biggest days" and "mostly under 1 foot". The two canal entrances are 40 to 42 miles apart in a straight line (the canal itself is about 50 miles long). The story gives the coast\'s shape as the reason. The fuller reason: the Caribbean is a nearly closed-in sea where the tide is small, and the wide, shallow Gulf of Panama makes the Pacific tide bigger.',
+    'Bay of Fundy: NOAA says the water level in the Minas Basin "can be as much as 53 feet (16 meters)" and gives the reason as the funnel shape and depth of the bay, plus the fact that the bay\'s own sloshing time (about 12 to 13 hours) nearly matches the tide. Guinness lists Burntcoat Head with the greatest average spring range, 47 feet 6 inches. So 53 feet is the top figure, not an everyday tide, and the story says "on the biggest days". A four-story house is roughly 40 to 45 feet tall. People really do walk on the sea floor there at low tide.',
+    'The coast toy is a simple picture of one true idea (NOAA: funnel-shaped bays can greatly change the size of a tide). It shows no numbers, and real coasts depend on depth and the size of the sea as well. Sun: NASA puts the Sun\'s tide-making pull at a little less than half of the Moon\'s. Made up for the math: Mia, her 6 tide pools with 5 sea stars each, and her 53 and 38 steps. 264 and 636 inches are 22 and 53 feet. The tide times on the sign are made up.'
+  ],
+  sources: [
+    { t: 'NASA Science: Tides', u: 'https://science.nasa.gov/moon/tides' },
+    { t: 'NOAA Tides and Water Levels tutorial: Frequency of tides, the lunar day', u: 'https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html' },
+    { t: 'NOAA: The Bay of Fundy, the highest tides', u: 'https://www.noaa.gov/ocean/fundy-max' },
+    { t: 'U.S. Naval Institute Proceedings (1926): Panama Tides, by the canal\'s chief hydrographer', u: 'https://www.usni.org/magazines/proceedings/1926-04/panama-tides' },
+    { t: 'Guinness World Records: Greatest tidal range', u: 'https://www.guinnessworldrecords.com/world-records/73813-highest-tide-average' }
+  ]
+};
+
+/* ===== pictures for this story (original drawings made of simple shapes) ===== */
+(function(){
+  const A = window.ART;
+  const INK = '#1E2140', RED = '#C8452D', BLUE = '#1D4ED8', GREEN = '#1F9D6B', GOLD = '#F2B632', WHITE = '#FFFFFF', GRAY = '#8E94AD', DARK = '#3A3F63', CREAM = '#FFF6DD', WATER = '#3F8FD6', DEEP = '#2A6FB5', LIGHT = '#BFE3FA', SAND = '#E9CF9A', ORANGE = '#F08A3C', LAND = '#7CC47F', MOON = '#E9EAF2', SPACE = '#0E1838', ROCK = '#A9AEC2', BROWN = '#8A5A3C';
+  function line(x1, y1, x2, y2, w, color, dash){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(color||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>'; }
+  function rect(x, y, w, h, fill, stroke, rx){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"'+(rx ? ' rx="'+rx+'"' : '')+(stroke ? ' stroke="'+stroke+'" stroke-width="2.5"' : '')+'/>'; }
+  function circ(x, y, r, fill, stroke, w){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"'+(stroke ? ' stroke="'+stroke+'" stroke-width="'+(w||2.5)+'"' : '')+'/>'; }
+  function arrow(x1, y1, x2, y2, color, w){
+    const a = Math.atan2(y2 - y1, x2 - x1), c = color || INK, h = 11;
+    const p = (d) => (x2 - h*Math.cos(a + d)).toFixed(1)+' '+(y2 - h*Math.sin(a + d)).toFixed(1);
+    return line(x1, y1, x2, y2, w || 4, c) + '<path d="M'+x2+' '+y2+'L'+p(0.5)+'L'+p(-0.5)+'z" fill="'+c+'" stroke="'+c+'" stroke-width="2" stroke-linejoin="round"/>';
+  }
+  /* an arrow with a head at both ends */
+  function both(x1, y1, x2, y2, color, w){ const mx = (x1 + x2)/2, my = (y1 + y2)/2; return arrow(mx, my, x1, y1, color, w) + arrow(mx, my, x2, y2, color, w); }
+  function wavy(x1, x2, y, amp, len, color, w){
+    let d = '';
+    for(let x = x1; x <= x2; x += 3) d += (d ? 'L' : 'M')+x+' '+(y - amp*Math.cos(2*Math.PI*(x - x1)/len)).toFixed(1);
+    return '<path d="'+d+'" fill="none" stroke="'+(color||WHITE)+'" stroke-width="'+(w||3)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  /* a sand castle standing on the line y, middle at x */
+  function castle(x, y){
+    return rect(x - 30, y - 30, 60, 30, GOLD, INK) + rect(x - 40, y - 46, 18, 46, GOLD, INK) + rect(x + 22, y - 46, 18, 46, GOLD, INK)
+      + '<path d="M'+(x - 8)+' '+y+'v-14a8 8 0 0 1 16 0v14z" fill="'+BROWN+'"/>' + line(x, y - 30, x, y - 62, 3, INK) + '<path d="M'+x+' '+(y - 62)+'l18 7l-18 7z" fill="'+RED+'"/>';
+  }
+  /* the Earth with its two bulges of sea; rot = which way the bulges point, in degrees */
+  function earth(x, y, r, rot, label){
+    return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(r*1.72).toFixed(1)+'" ry="'+(r*1.18).toFixed(1)+'" fill="'+WATER+'" stroke="'+LIGHT+'" stroke-width="2.5" transform="rotate('+(rot||0)+' '+x+' '+y+')"/>'
+      + circ(x, y, r, LAND, INK, 3) + (label ? A.text(x, y + 6, 16, label, INK) : '');
+  }
+  function moon(x, y, r){ return circ(x, y, r, MOON, INK, 3) + circ(x - r*0.3, y - r*0.25, r*0.18, '#C9CBDA') + circ(x + r*0.3, y + r*0.2, r*0.24, '#C9CBDA') + circ(x - r*0.1, y + r*0.45, r*0.13, '#C9CBDA'); }
+  function star(x, y, r, fill){
+    let d = '';
+    for(let i = 0; i < 10; i++){ const a = Math.PI*i/5 - Math.PI/2, q = i % 2 ? r*0.45 : r; d += (i ? 'L' : 'M')+(x + q*Math.cos(a)).toFixed(1)+' '+(y + q*Math.sin(a)).toFixed(1); }
+    return '<path d="'+d+'z" fill="'+(fill||ORANGE)+'" stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"/>';
+  }
+  function crab(x, y){
+    let s = '';
+    [-1, 1].forEach(k => { s += line(x + k*12, y, x + k*26, y + 10, 3, INK) + line(x + k*10, y + 4, x + k*22, y + 16, 3, INK) + line(x + k*14, y - 6, x + k*26, y - 18, 3, INK) + circ(x + k*28, y - 21, 6, RED, INK, 2); });
+    return s + '<ellipse cx="'+x+'" cy="'+y+'" rx="18" ry="12" fill="'+RED+'" stroke="'+INK+'" stroke-width="2.5"/>' + circ(x - 6, y - 5, 2.4, INK) + circ(x + 6, y - 5, 2.4, INK);
+  }
+  function boat(x, y, tilt){
+    return '<g transform="translate('+x+' '+y+') rotate('+(tilt||0)+')"><path d="M-44 -20H44L30 0H-30z" fill="'+RED+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>' + line(0, -20, 0, -64, 3, INK) + '<path d="M3 -62L30 -28H3z" fill="'+WHITE+'" stroke="'+INK+'" stroke-width="2"/></g>';
+  }
+  function big(x, y, k, color, up, q){ return '<g transform="translate('+x+' '+y+') scale('+k+')">' + A.person(0, 0, color, up, q) + '</g>'; }
+
+  /* toy 1 picture: c = taps (0 to 4). Seen from above: the Moon goes round the Earth, the two bulges follow it. */
+  function moonPic(c){
+    const X = 320, Y = 160, R = 112, deg = -90*c, a = deg*Math.PI/180;
+    let s = rect(0, 0, 640, 300, SPACE);
+    [[40, 60], [96, 210], [150, 120], [520, 40], [590, 130], [560, 230], [70, 240], [610, 30]].forEach(p => { s += circ(p[0], p[1], 1.9, '#FFF6C9'); });
+    s += '<circle cx="'+X+'" cy="'+Y+'" r="'+R+'" fill="none" stroke="'+GRAY+'" stroke-width="2" stroke-dasharray="4 8"/>';
+    s += earth(X, Y, 44, deg, 'Earth');
+    const mx = X + R*Math.cos(a), my = Y + R*Math.sin(a);
+    s += moon(mx, my, 19);
+    s += A.text(mx + (Math.abs(Math.cos(a)) > 0.5 ? 0 : 56), my + (Math.abs(Math.cos(a)) > 0.5 ? 40 : 6), 17, 'Moon', WHITE);
+    s += rect(22, 262, 22, 14, WATER, LIGHT) + A.text(52, 275, 16, 'the sea (drawn extra big)', WHITE, 'start');
+    s += A.text(618, 275, 17, ['start', 'about 1 week later', 'about 2 weeks later', 'about 3 weeks later', 'about 4 weeks later'][c], GOLD, 'end');
+    s += A.tag(16, 10, 250, c === 0 ? 'Looking down from space' : 'The bulges follow the Moon');
+    return s;
+  }
+  /* toy 2 picture: c = taps (0 to 4). One day at the beach, about 6 hours for each tap. */
+  function clockPic(c){
+    const high = c % 2 === 0, L = high ? 178 : 240;
+    const slope = (x) => 270 - x*160/640;                 /* the sand goes up from left to right */
+    const edge = (270 - L)*640/160;                        /* where the water meets the sand */
+    let s = '';
+    s += '<path d="M0 300V'+L+'H'+(edge + 6).toFixed(0)+'V300z" fill="'+WATER+'"/>' + line(0, L, edge, L, 3, INK);
+    s += '<path d="M0 300V270L640 110V300z" fill="'+SAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<path d="M0 270V'+L+'H'+edge.toFixed(0)+'z" fill="'+WATER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    if(!high) s += A.text(300, 168, 17, 'wet sand', DARK) + crab(190, 244) + star(330, 208, 10) + star(260, 226, 9, GOLD);
+    s += castle(420, slope(420) + 4);
+    s += high ? A.text(78, L + 26, 18, 'HIGH tide', WHITE) : A.text(70, L - 12, 18, 'LOW tide', INK);
+    /* a small Earth: where is the beach now? */
+    const ex = 540, ey = 54, a = -90*c*Math.PI/180;
+    s += rect(446, 8, 186, 104, SPACE, INK, 12);
+    s += earth(ex - 20, ey, 22, 0) + moon(614, ey, 9);
+    s += circ(ex - 20 + 22*Math.cos(a), ey + 22*Math.sin(a), 6, RED, WHITE, 2);
+    s += A.text(539, 102, 15, 'red dot: this beach', WHITE);
+    s += A.tag(16, 10, 250, ['6 in the morning', 'About 12 noon', 'About 6 in the evening', 'About midnight', 'About 7 the next morning'][c]);
+    return s;
+  }
+  /* toy 3 picture: m = 0 not tried, 1 straight coast, 2 wide bay, 3 funnel bay. Seen from above. */
+  function coastPic(m){
+    let s = rect(0, 0, 640, 300, WATER);
+    const land = ['M0 0H510V130H0z', 'M0 0H510V130H0z', 'M0 0H510V150H430Q255 10 80 150H0z', 'M0 0H510V200H400L272 44H238L110 200H0z'][m];
+    s += '<path d="'+land+'" fill="'+SAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    s += A.text(60, 60, 18, 'land', INK) + A.text(60, 284, 18, 'sea', WHITE);
+    if(m === 0) s += A.text(255, 220, 19, 'The tide is coming in. Pick a coast!', WHITE);
+    if(m === 1) s += arrow(130, 280, 130, 150, WHITE, 5) + arrow(255, 280, 255, 150, WHITE, 5) + arrow(380, 280, 380, 150, WHITE, 5) + circ(255, 131, 8, RED, WHITE, 2);
+    if(m === 2) s += arrow(150, 284, 190, 150, WHITE, 5) + arrow(255, 284, 255, 110, WHITE, 5) + arrow(360, 284, 320, 150, WHITE, 5) + circ(255, 82, 8, RED, WHITE, 2);
+    if(m === 3) s += arrow(170, 288, 215, 170, WHITE, 5) + arrow(255, 288, 255, 80, WHITE, 5) + arrow(340, 288, 295, 170, WHITE, 5) + circ(255, 48, 8, RED, WHITE, 2) + A.text(360, 262, 17, 'squeezed!', WHITE, 'start');
+    /* how high does the sea rise at the red dot? */
+    s += rect(520, 8, 112, 284, CREAM, INK, 10) + A.text(576, 32, 15, 'at the red dot', INK);
+    const h = [0, 22, 80, 200][m];
+    s += rect(556, 50, 40, 210, WHITE, INK) + (h ? rect(558, 258 - h, 36, h, WATER) : '');
+    s += A.text(576, 282, 17, ['?', 'small tide', 'big tide', 'GIANT tide'][m], m === 3 ? RED : INK);
+    s += A.tag(16, 10, 250, ['Three coasts to try', 'A straight coast', 'A wide bay', 'A bay like a funnel'][m]);
+    return s;
+  }
+
+  window.SCENES = {
+    castle(){
+      let s = '';
+      /* left: the morning */
+      s += A.sun(250, 70) + rect(0, 220, 318, 80, SAND) + rect(0, 212, 66, 88, WATER) + line(0, 212, 66, 212, 3, INK) + line(66, 220, 318, 220, 3, INK);
+      s += castle(230, 222) + both(74, 250, 196, 250, INK, 3) + A.text(135, 276, 17, 'far away', INK);
+      s += A.tag(16, 12, 150, 'In the morning');
+      /* right: after lunch */
+      s += rect(322, 220, 318, 80, SAND) + rect(322, 206, 172, 94, WATER) + line(322, 206, 494, 206, 3, INK) + line(494, 220, 640, 220, 3, INK);
+      s += wavy(336, 480, 240, 4, 60, LIGHT, 3);
+      s += castle(520, 222) + big(588, 224, 1.5, GREEN, false, true);
+      s += A.tag(338, 12, 150, 'After lunch');
+      s += A.text(408, 276, 17, 'the sea came up!', WHITE);
+      s += rect(316, 0, 8, 300, WHITE);
+      return A.frame(s);
+    },
+    spin(){
+      let s = rect(0, 0, 640, 300, SPACE);
+      [[40, 80], [110, 250], [470, 40], [610, 240], [520, 270], [30, 200], [600, 60], [200, 280]].forEach(p => { s += circ(p[0], p[1], 1.9, '#FFF6C9'); });
+      s += line(385, 160, 530, 160, 3, GRAY, '4 9');
+      s += earth(270, 160, 62, 0) + A.text(270, 156, 16, 'Earth spins', INK) + A.text(270, 176, 16, 'once a day', INK);
+      s += '<path d="M306 126A50 50 0 0 0 234 126" fill="none" stroke="'+INK+'" stroke-width="3"/><path d="M230 131l2 -14l10 9z" fill="'+INK+'"/>';
+      s += moon(566, 160, 28) + A.text(566, 214, 18, 'Moon', WHITE);
+      s += circ(332, 160, 7, RED, WHITE, 2) + line(340, 166, 392, 204, 2, WHITE) + A.text(396, 222, 16, 'your beach', WHITE, 'start');
+      s += A.text(430, 136, 17, 'high tide', GOLD) + A.text(96, 166, 17, 'high tide', GOLD);
+      s += A.text(270, 74, 17, 'low tide', LIGHT) + A.text(270, 258, 17, 'low tide', LIGHT);
+      s += A.tag(16, 10, 230, 'Two bulges of sea');
+      return A.frame(s);
+    },
+    pools(){
+      let s = A.sun(570, 44);
+      s += rect(0, 70, 640, 34, WATER) + line(0, 70, 640, 70, 3, INK) + A.text(120, 93, 16, 'the sea, far out', WHITE);
+      s += rect(0, 104, 640, 196, SAND) + line(0, 104, 640, 104, 3, INK);
+      s += '<path d="M30 300V170Q60 120 150 130Q320 100 480 128Q600 120 620 180V300z" fill="'+ROCK+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      [[130, 182], [320, 170], [510, 182], [130, 256], [320, 250], [510, 256]].forEach(p => {
+        s += '<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="70" ry="27" fill="'+WATER+'" stroke="'+INK+'" stroke-width="2.5"/>';
+        [[-46, 2], [-23, -9], [0, 6], [23, -9], [46, 2]].forEach((q, i) => { s += star(p[0] + q[0], p[1] + q[1], 10, i % 2 ? GOLD : ORANGE); });
+      });
+      s += crab(224, 216) + crab(416, 214);
+      s += A.tag(16, 12, 250, 'Low tide: 6 tide pools');
+      return A.frame(s);
+    },
+    panama(){
+      let s = '';
+      /* Pacific side: a tall tide */
+      s += rect(0, 120, 250, 100, WATER) + rect(0, 220, 250, 80, DEEP) + line(0, 120, 250, 120, 3, INK) + line(0, 220, 250, 220, 3, WHITE, '6 7');
+      s += both(60, 126, 60, 214, WHITE, 4) + A.text(76, 164, 22, '13 feet', WHITE, 'start') + A.text(76, 186, 15, '(22 on big days)', WHITE, 'start');
+      s += A.text(150, 112, 15, 'high tide', INK) + A.text(150, 242, 15, 'low tide', WHITE);
+      /* Caribbean side: a tiny tide */
+      s += rect(390, 166, 250, 10, WATER) + rect(390, 176, 250, 124, DEEP) + line(390, 166, 640, 166, 3, INK) + line(390, 176, 640, 176, 2, WHITE, '6 7');
+      s += arrow(520, 120, 520, 160, INK, 3) + A.text(530, 110, 19, 'less than 1 foot', INK);
+      s += A.text(524, 240, 15, 'high and low: almost the same', WHITE);
+      /* the land in between */
+      s += '<path d="M222 300L262 112Q320 64 378 112L418 300z" fill="'+LAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += A.text(320, 150, 18, 'Panama', INK) + both(266, 200, 374, 200, INK, 3) + A.text(320, 226, 17, '40 miles', INK);
+      s += A.tag(16, 10, 180, 'The Pacific coast') + A.tag(444, 10, 180, 'The other coast');
+      return A.frame(s);
+    },
+    fundy(){
+      let s = '';
+      /* low tide: a little water and the bare sea floor */
+      s += rect(0, 266, 640, 34, SAND) + line(0, 266, 640, 266, 3, INK) + rect(0, 276, 150, 24, WATER);
+      /* the harbor wall */
+      s += rect(560, 58, 80, 242, BROWN, INK) + line(580, 70, 580, 262, 3, INK) + line(604, 70, 604, 262, 3, INK);
+      for(let y = 86; y < 262; y += 22) s += line(580, y, 604, y, 3, INK);
+      /* a four-story house for size */
+      s += rect(170, 110, 104, 156, CREAM, INK) + '<path d="M162 110L222 84L282 110z" fill="'+RED+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      for(let r = 0; r < 4; r++) for(let c = 0; c < 3; c++) s += rect(182 + c*30, 122 + r*36, 18, 22, LIGHT, INK);
+      s += A.text(222, 290, 15, 'a four-story house', INK);
+      /* a boat resting on the sea floor */
+      s += boat(486, 266, 8);
+      /* where high tide will be */
+      s += line(0, 66, 560, 66, 4, BLUE, '10 8') + A.text(150, 56, 17, 'high tide comes up to here', BLUE);
+      s += both(372, 74, 372, 258, INK, 4) + A.text(386, 160, 30, '53', RED, 'start') + A.text(386, 184, 18, 'feet', RED, 'start');
+      s += A.text(74, 258, 16, 'low tide', INK);
+      s += A.tag(350, 10, 200, 'The Bay of Fundy');
+      return A.frame(s);
+    },
+    times(){
+      let s = A.sun(80, 56);
+      s += rect(0, 150, 640, 40, WATER) + line(0, 150, 640, 150, 3, INK) + wavy(20, 620, 170, 3, 70, LIGHT, 3);
+      s += rect(0, 190, 640, 110, SAND) + line(0, 190, 640, 190, 3, INK);
+      /* the sign */
+      s += rect(452, 200, 14, 80, BROWN, INK) + rect(340, 50, 240, 156, CREAM, INK, 12);
+      s += A.text(460, 84, 22, 'TIDE TIMES', RED) + line(360, 96, 560, 96, 3, INK);
+      s += A.text(364, 132, 20, 'High tide', INK, 'start') + A.text(556, 132, 20, '9:10', BLUE, 'end');
+      s += A.text(364, 168, 20, 'Low tide', INK, 'start') + A.text(556, 168, 20, '3:23', BLUE, 'end');
+      s += A.text(460, 194, 15, '(made-up times)', GRAY);
+      s += big(170, 272, 3, BLUE) + big(240, 272, 2, GREEN, true);
+      s += A.tag(120, 12, 190, 'Check before you walk');
+      return A.frame(s);
+    },
+    stick(){
+      let s = A.sun(560, 54);
+      s += '<path d="M0 300V250L640 150V300z" fill="'+SAND+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M0 250V214H230z" fill="'+WATER+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+      /* the stick at the edge of the water */
+      s += line(232, 216, 232, 140, 5, BROWN) + '<path d="M232 140l30 10l-30 10z" fill="'+RED+'" stroke="'+INK+'" stroke-width="2"/>';
+      s += A.text(232, 124, 17, 'the stick', INK);
+      s += arrow(250, 236, 340, 222, BLUE, 4) + A.text(352, 244, 17, 'coming up?', BLUE, 'start');
+      s += arrow(200, 250, 110, 264, INK, 4) + A.text(96, 288, 17, 'going down?', INK, 'start');
+      s += big(470, 178, 2.2, GREEN, false, true);
+      s += A.tag(16, 12, 230, 'Look again in one hour');
+      return A.frame(s);
+    }
+  };
+
+  /* ===== the three things to play with ===== */
+  function three(names, picFn, msgs){
+    return function(box, api){
+      let last=0; const tried={};
+      box.innerHTML='<div class="pic"></div><div class="controls">'+names.map((n, i)=>'<button class="btn small toybtn" data-n="'+(i+1)+'">'+n+'</button>').join('')+'</div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), bs=box.querySelectorAll('.toybtn');
+      function draw(){
+        pic.innerHTML = A.frame(picFn(last));
+        bs.forEach(b=>{ b.disabled = !!tried[b.dataset.n]; });
+        msg.textContent = msgs[last];
+      }
+      bs.forEach(b=>{ b.onclick=()=>{
+        const n=+b.dataset.n; if(tried[n]) return;
+        tried[n]=true; last=n; draw();
+        if(tried[1] && tried[2] && tried[3]) api.done();
+      }; });
+      draw();
+    };
+  }
+  function counter(max, picFn, label, msgFn){
+    return function(box, api){
+      let c=0;
+      box.innerHTML='<div class="pic"></div><div class="controls"><button class="btn small toybtn"></button></div><p class="cap msg" style="margin-top:12px"></p>';
+      const pic=box.querySelector('.pic'), msg=box.querySelector('.msg'), b=box.querySelector('.toybtn');
+      function draw(){ pic.innerHTML = A.frame(picFn(c)); b.textContent = label(c); b.disabled = c >= max; msg.textContent = msgFn(c); }
+      b.onclick=()=>{ if(c >= max) return; c++; draw(); if(c === max) api.done(); };
+      draw();
+    };
+  }
+  window.TOYS = {
+    moon: {
+      title: 'Your turn: move the Moon', cap: 'Send the Moon around the Earth. Watch the blue sea!', hint: 'Keep tapping until the Moon is back where it started.',
+      init: counter(4, moonPic, c => c < 4 ? 'Move the Moon' : 'Done!', c => [
+        'You are looking down from space. The sea bulges toward the Moon, and on the far side too.',
+        'The Moon has moved. Both bulges turned to follow it!',
+        'The Moon is on the other side now. There are still two bulges: one under it and one far from it.',
+        'Wherever the Moon goes, the two bulges of sea go too.',
+        'Once around takes the Moon about four weeks. The bulges followed it the whole way.'][c])
+    },
+    clock: {
+      title: 'Your turn: turn the clock', cap: 'Jump about 6 hours with each tap. Watch the sea and the red dot!', hint: 'Keep tapping until it is the next morning.',
+      init: counter(4, clockPic, c => c < 4 ? 'About 6 hours later' : 'Done!', c => [
+        'Morning. The beach (the red dot) is inside a bulge, so the tide is HIGH.',
+        'The Earth made a quarter turn. The beach is out of the bulge: LOW tide. Look what the sea left behind!',
+        'Another quarter turn. The beach is inside the far bulge: HIGH tide again.',
+        'Out of the bulge again: the second LOW tide of the day.',
+        'Back in the first bulge: HIGH tide. That was two high tides and two low tides in about one day.'][c])
+    },
+    coast: {
+      title: 'Your turn: pick a coast', cap: 'The same tide comes in from the sea. Try all three coasts!', hint: 'Try all three coasts.',
+      init: three(['Straight coast', 'Wide bay', 'Funnel bay'], coastPic, [
+        'The tide is coming in from the sea. Which coast will you try first?',
+        'On a straight coast the water has lots of room. The sea rises only a little.',
+        'A wide bay gathers the water in. The sea rises more.',
+        'The funnel squeezes the water into a smaller and smaller space. It can only go UP. A giant tide!'])
+    }
+  };
+})();
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>
